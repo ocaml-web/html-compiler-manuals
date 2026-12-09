@@ -1,213 +1,211 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"
-            "http://www.w3.org/TR/REC-html40/loose.dtd">
-<HTML>
-<HEAD>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
 
-<META http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<META name="GENERATOR" content="hevea 1.10">
-<LINK rel="stylesheet" type="text/css" href="manual.css">
-<TITLE>The runtime system (ocamlrun)</TITLE>
-</HEAD>
-<BODY >
-<A HREF="manual023.html"><IMG SRC="previous_motif.gif" ALT="Previous"></A>
-<A HREF="index.html"><IMG SRC="contents_motif.gif" ALT="Up"></A>
-<A HREF="manual025.html"><IMG SRC="next_motif.gif" ALT="Next"></A>
-<HR>
-<H1 CLASS="chapter"><A NAME="htoc126">Chapter†10</A>††The runtime system (ocamlrun)</H1><UL>
-<LI><A HREF="manual024.html#toc95">Overview</A>
-</LI><LI><A HREF="manual024.html#toc96">Options</A>
-</LI><LI><A HREF="manual024.html#toc97">Dynamic loading of shared libraries</A>
-</LI><LI><A HREF="manual024.html#toc98">Common errors</A>
-</LI></UL>
-<P> <A NAME="c:runtime"></A>
-</P><P>The <TT>ocamlrun</TT> command executes bytecode files produced by the
-linking phase of the <TT>ocamlc</TT> command.</P><H2 CLASS="section"><A NAME="toc95"></A><A NAME="htoc127">10.1</A>††Overview</H2><P>The <TT>ocamlrun</TT> command comprises three main parts: the bytecode
+
+<meta name="GENERATOR" content="hevea 1.10">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - The runtime system (ocamlrun)</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>‚ò∞</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.12</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">The runtime system (ocamlrun)</a></li><li><a href="manual024.html#toc95">Overview</a>
+</li><li><a href="manual024.html#toc96">Options</a>
+</li><li><a href="manual024.html#toc97">Dynamic loading of shared libraries</a>
+</li><li><a href="manual024.html#toc98">Common errors</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter"><a name="htoc126">Chapter&nbsp;10</a>&nbsp;&nbsp;The runtime system (ocamlrun)</h1><ul>
+<li><a href="manual024.html#toc95">Overview</a>
+</li><li><a href="manual024.html#toc96">Options</a>
+</li><li><a href="manual024.html#toc97">Dynamic loading of shared libraries</a>
+</li><li><a href="manual024.html#toc98">Common errors</a>
+</li></ul>
+<p> <a name="c:runtime"></a>
+</p><p>The <span class="font-tt">ocamlrun</span> command executes bytecode files produced by the
+linking phase of the <span class="font-tt">ocamlc</span> command.</p><h2 class="section"><a name="toc95"></a><a name="htoc127">10.1</a>&nbsp;&nbsp;Overview</h2><p>The <span class="font-tt">ocamlrun</span> command comprises three main parts: the bytecode
 interpreter, that actually executes bytecode files; the memory
 allocator and garbage collector; and a set of C functions that
-implement primitive operations such as input/output.</P><P>The usage for <TT>ocamlrun</TT> is:
-</P><PRE>
-        ocamlrun <I>options bytecode-executable arg</I><SUB>1</SUB> ... <I>arg<SUB>n</SUB></I>
-</PRE><P>
+implement primitive operations such as input/output.</p><p>The usage for <span class="font-tt">ocamlrun</span> is:
+</p><pre>        ocamlrun <span class="font-it">options bytecode-executable arg</span><sub>1</sub> ... <span class="font-it">arg<sub>n</sub></span>
+</pre><p>
 The first non-option argument is taken to be the name of the file
 containing the executable bytecode. (That file is searched in the
 executable path as well as in the current directory.) The remaining
 arguments are passed to the Caml program, in the string array
-<TT>Sys.argv</TT>. Element 0 of this array is the name of the
-bytecode executable file; elements 1 to <I>n</I> are the remaining
-arguments <I>arg</I><SUB>1</SUB> to <I>arg<SUB>n</SUB></I>.</P><P>As mentioned in chapter†<A HREF="manual022.html#c:camlc">8</A>, the bytecode executable files
-produced by the <TT>ocamlc</TT> command are self-executable, and manage to
-launch the <TT>ocamlrun</TT> command on themselves automatically. That is,
-assuming <TT>caml.out</TT> is a bytecode executable file,
-</P><PRE>
-        caml.out <I>arg</I><SUB>1</SUB> ... <I>arg<SUB>n</SUB></I>
-</PRE><P>
+<span class="font-tt">Sys.argv</span>. Element 0 of this array is the name of the
+bytecode executable file; elements 1 to <span class="font-it">n</span> are the remaining
+arguments <span class="font-it">arg</span><sub>1</sub> to <span class="font-it">arg<sub>n</sub></span>.</p><p>As mentioned in chapter&nbsp;<a href="manual022.html#c:camlc">8</a>, the bytecode executable files
+produced by the <span class="font-tt">ocamlc</span> command are self-executable, and manage to
+launch the <span class="font-tt">ocamlrun</span> command on themselves automatically. That is,
+assuming <span class="font-tt">caml.out</span> is a bytecode executable file,
+</p><pre>        caml.out <span class="font-it">arg</span><sub>1</sub> ... <span class="font-it">arg<sub>n</sub></span>
+</pre><p>
 works exactly as
-</P><PRE>
-        ocamlrun caml.out <I>arg</I><SUB>1</SUB> ... <I>arg<SUB>n</SUB></I>
-</PRE><P>
-Notice that it is not possible to pass options to <TT>ocamlrun</TT> when
-invoking <TT>caml.out</TT> directly.</P><BLOCKQUOTE CLASS="quote"><FONT COLOR=purple>Windows:</FONT>††
+</p><pre>        ocamlrun caml.out <span class="font-it">arg</span><sub>1</sub> ... <span class="font-it">arg<sub>n</sub></span>
+</pre><p>
+Notice that it is not possible to pass options to <span class="font-tt">ocamlrun</span> when
+invoking <span class="font-tt">caml.out</span> directly.</p><blockquote class="quote"><span>Windows:</span>&nbsp;&nbsp;
 Under several versions of Windows, bytecode executable files are
-self-executable only if their name ends in <TT>.exe</TT>. It is recommended
-to always give <TT>.exe</TT> names to bytecode executables, e.g. compile
-with <TT>ocamlc -o myprog.exe ...</TT> rather than <TT>ocamlc -o myprog ...</TT>.
-</BLOCKQUOTE><H2 CLASS="section"><A NAME="toc96"></A><A NAME="htoc128">10.2</A>††Options</H2><P> <A NAME="ocamlrun-options"></A></P><P>The following command-line options are recognized by <TT>ocamlrun</TT>.</P><DL CLASS="description"><DT CLASS="dt-description"><TT><B>-b</B></TT></DT><DD CLASS="dd-description">
+self-executable only if their name ends in <span class="font-tt">.exe</span>. It is recommended
+to always give <span class="font-tt">.exe</span> names to bytecode executables, e.g. compile
+with <span class="font-tt">ocamlc -o myprog.exe ...</span> rather than <span class="font-tt">ocamlc -o myprog ...</span>.
+</blockquote><h2 class="section"><a name="toc96"></a><a name="htoc128">10.2</a>&nbsp;&nbsp;Options</h2><p> <a name="ocamlrun-options"></a></p><p>The following command-line options are recognized by <span class="font-tt">ocamlrun</span>.</p><dl class="description"><dt class="dt-description"><span class="font-tt"><span class="font-bold">-b</span></span></dt><dd class="dd-description">
 When the program aborts due to an uncaught exception, print a detailed
-&#X201C;back trace&#X201D; of the execution, showing where the exception was
+‚Äúback trace‚Äù of the execution, showing where the exception was
 raised and which function calls were outstanding at this point. The
 back trace is printed only if the bytecode executable contains
-debugging information, i.e. was compiled and linked with the <TT>-g</TT>
-option to <TT>ocamlc</TT> set. This is equivalent to setting the <TT>b</TT> flag
-in the <TT>OCAMLRUNPARAM</TT> environment variable (see below).
-</DD><DT CLASS="dt-description"><B><TT>-I</TT> <I>dir</I></B></DT><DD CLASS="dd-description">
-Search the directory <I>dir</I> for dynamically-loaded libraries,
+debugging information, i.e. was compiled and linked with the <span class="font-tt">-g</span>
+option to <span class="font-tt">ocamlc</span> set. This is equivalent to setting the <span class="font-tt">b</span> flag
+in the <span class="font-tt">OCAMLRUNPARAM</span> environment variable (see below).
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-I</span> <span class="font-it">dir</span></span></dt><dd class="dd-description">
+Search the directory <span class="font-it">dir</span> for dynamically-loaded libraries,
 in addition to the standard search path (see
-section†<A HREF="#s-ocamlrun-dllpath">10.3</A>).
-</DD><DT CLASS="dt-description"><TT><B>-p</B></TT></DT><DD CLASS="dd-description">
+section&nbsp;<a href="#s-ocamlrun-dllpath">10.3</a>).
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-p</span></span></dt><dd class="dd-description">
 Print the names of the primitives known to this version of
-<TT>ocamlrun</TT> and exit.
-</DD><DT CLASS="dt-description"><TT><B>-v</B></TT></DT><DD CLASS="dd-description"> 
+<span class="font-tt">ocamlrun</span> and exit.
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-v</span></span></dt><dd class="dd-description"> 
 Direct the memory manager to print some progress messages on
-standard error. This is equivalent to setting <TT>v=63</TT> in the
-<TT>OCAMLRUNPARAM</TT> environment variable (see below).
-</DD><DT CLASS="dt-description"><TT><B>-version</B></TT></DT><DD CLASS="dd-description"> 
+standard error. This is equivalent to setting <span class="font-tt">v=63</span> in the
+<span class="font-tt">OCAMLRUNPARAM</span> environment variable (see below).
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-version</span></span></dt><dd class="dd-description"> 
 Print version string and exit.
-</DD><DT CLASS="dt-description"><TT><B>-vnum</B></TT></DT><DD CLASS="dd-description"> 
-Print short version number and exit.</DD></DL><P>The following environment variables are also consulted:</P><DL CLASS="description"><DT CLASS="dt-description">
-<B><TT>CAML_LD_LIBRARY_PATH</TT></B></DT><DD CLASS="dd-description"> Additional directories to search for
-dynamically-loaded libraries (see section†<A HREF="#s-ocamlrun-dllpath">10.3</A>).</DD><DT CLASS="dt-description"><TT><B>OCAMLLIB</B></TT></DT><DD CLASS="dd-description"> The directory containing the OCaml standard
-library. (If <TT>OCAMLLIB</TT> is not set, <TT>CAMLLIB</TT> will be used instead.)
-Used to locate the <TT>ld.conf</TT> configuration file for
-dynamic loading (see section†<A HREF="#s-ocamlrun-dllpath">10.3</A>). If not set,
-default to the library directory specified when compiling OCaml.</DD><DT CLASS="dt-description"><TT><B>OCAMLRUNPARAM</B></TT></DT><DD CLASS="dd-description"> Set the runtime system options 
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-vnum</span></span></dt><dd class="dd-description"> 
+Print short version number and exit.</dd></dl><p>The following environment variables are also consulted:</p><dl class="description"><dt class="dt-description">
+<span class="font-bold"><span class="font-tt">CAML_LD_LIBRARY_PATH</span></span></dt><dd class="dd-description"> Additional directories to search for
+dynamically-loaded libraries (see section&nbsp;<a href="#s-ocamlrun-dllpath">10.3</a>).</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">OCAMLLIB</span></span></dt><dd class="dd-description"> The directory containing the OCaml standard
+library. (If <span class="font-tt">OCAMLLIB</span> is not set, <span class="font-tt">CAMLLIB</span> will be used instead.)
+Used to locate the <span class="font-tt">ld.conf</span> configuration file for
+dynamic loading (see section&nbsp;<a href="#s-ocamlrun-dllpath">10.3</a>). If not set,
+default to the library directory specified when compiling OCaml.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">OCAMLRUNPARAM</span></span></dt><dd class="dd-description"> Set the runtime system options 
 and garbage collection parameters.
-(If <TT>OCAMLRUNPARAM</TT> is not set, <TT>CAMLRUNPARAM</TT> will be used instead.)
+(If <span class="font-tt">OCAMLRUNPARAM</span> is not set, <span class="font-tt">CAMLRUNPARAM</span> will be used instead.)
 This variable must be a sequence of parameter specifications.
-A parameter specification is an option letter followed by an <TT>=</TT>
-sign, a decimal number (or an hexadecimal number prefixed by <TT>0x</TT>),
+A parameter specification is an option letter followed by an <span class="font-tt">=</span>
+sign, a decimal number (or an hexadecimal number prefixed by <span class="font-tt">0x</span>),
 and an optional multiplier. There are
 nine options, six of which correspond to the fields of the
-<TT>control</TT> record documented in 
-<A HREF="libref/Gc.html">Module <TT>Gc</TT></A>.
-<DL CLASS="description"><DT CLASS="dt-description">
-<B>b</B></DT><DD CLASS="dd-description"> (backtrace) Trigger the printing of a stack backtrace 
+<span class="font-tt">control</span> record documented in 
+<a href="api/Gc.html">Module <span class="font-tt">Gc</span></a>.
+<dl class="description"><dt class="dt-description">
+<span class="font-bold">b</span></dt><dd class="dd-description"> (backtrace) Trigger the printing of a stack backtrace 
 when an uncaught exception aborts the program.
 This option takes no argument.
-</DD><DT CLASS="dt-description"><B>p</B></DT><DD CLASS="dd-description"> (parser trace) Turn on debugging support for
-<TT>ocamlyacc</TT>-generated parsers. When this option is on,
+</dd><dt class="dt-description"><span class="font-bold">p</span></dt><dd class="dd-description"> (parser trace) Turn on debugging support for
+<span class="font-tt">ocamlyacc</span>-generated parsers. When this option is on,
 the pushdown automaton that executes the parsers prints a
 trace of its actions. This option takes no argument.
-</DD><DT CLASS="dt-description"><B>s</B></DT><DD CLASS="dd-description"> (<TT>minor_heap_size</TT>) Size of the minor heap. (in words)
-</DD><DT CLASS="dt-description"><B>i</B></DT><DD CLASS="dd-description"> (<TT>major_heap_increment</TT>) Default size increment for the
+</dd><dt class="dt-description"><span class="font-bold">s</span></dt><dd class="dd-description"> (<span class="font-tt">minor_heap_size</span>) Size of the minor heap. (in words)
+</dd><dt class="dt-description"><span class="font-bold">i</span></dt><dd class="dd-description"> (<span class="font-tt">major_heap_increment</span>) Default size increment for the
 major heap. (in words)
-</DD><DT CLASS="dt-description"><B>o</B></DT><DD CLASS="dd-description"> (<TT>space_overhead</TT>) The major GC speed setting.
-</DD><DT CLASS="dt-description"><B>O</B></DT><DD CLASS="dd-description"> (<TT>max_overhead</TT>) The heap compaction trigger setting.
-</DD><DT CLASS="dt-description"><B>v</B></DT><DD CLASS="dd-description"> (<TT>verbose</TT>) What GC messages to print to stderr. This
+</dd><dt class="dt-description"><span class="font-bold">o</span></dt><dd class="dd-description"> (<span class="font-tt">space_overhead</span>) The major GC speed setting.
+</dd><dt class="dt-description"><span class="font-bold">O</span></dt><dd class="dd-description"> (<span class="font-tt">max_overhead</span>) The heap compaction trigger setting.
+</dd><dt class="dt-description"><span class="font-bold">v</span></dt><dd class="dd-description"> (<span class="font-tt">verbose</span>) What GC messages to print to stderr. This
 is a sum of values selected from the following:
-<DL CLASS="description"><DT CLASS="dt-description">
-<B>1 (= 0x001)</B></DT><DD CLASS="dd-description"> Start of major GC cycle.
-</DD><DT CLASS="dt-description"><B>2 (= 0x002)</B></DT><DD CLASS="dd-description"> Minor collection and major GC slice.
-</DD><DT CLASS="dt-description"><B>4 (= 0x004)</B></DT><DD CLASS="dd-description"> Growing and shrinking of the heap.
-</DD><DT CLASS="dt-description"><B>8 (= 0x008)</B></DT><DD CLASS="dd-description"> Resizing of stacks and memory manager tables.
-</DD><DT CLASS="dt-description"><B>16 (= 0x010)</B></DT><DD CLASS="dd-description"> Heap compaction.
-</DD><DT CLASS="dt-description"><B>32 (= 0x020)</B></DT><DD CLASS="dd-description"> Change of GC parameters.
-</DD><DT CLASS="dt-description"><B>64 (= 0x040)</B></DT><DD CLASS="dd-description"> Computation of major GC slice size.
-</DD><DT CLASS="dt-description"><B>128 (= 0x080)</B></DT><DD CLASS="dd-description"> Calling of finalisation functions
-</DD><DT CLASS="dt-description"><B>256 (= 0x100)</B></DT><DD CLASS="dd-description"> Startup messages (loading the bytecode
+<dl class="description"><dt class="dt-description">
+<span class="font-bold">1 (= 0x001)</span></dt><dd class="dd-description"> Start of major GC cycle.
+</dd><dt class="dt-description"><span class="font-bold">2 (= 0x002)</span></dt><dd class="dd-description"> Minor collection and major GC slice.
+</dd><dt class="dt-description"><span class="font-bold">4 (= 0x004)</span></dt><dd class="dd-description"> Growing and shrinking of the heap.
+</dd><dt class="dt-description"><span class="font-bold">8 (= 0x008)</span></dt><dd class="dd-description"> Resizing of stacks and memory manager tables.
+</dd><dt class="dt-description"><span class="font-bold">16 (= 0x010)</span></dt><dd class="dd-description"> Heap compaction.
+</dd><dt class="dt-description"><span class="font-bold">32 (= 0x020)</span></dt><dd class="dd-description"> Change of GC parameters.
+</dd><dt class="dt-description"><span class="font-bold">64 (= 0x040)</span></dt><dd class="dd-description"> Computation of major GC slice size.
+</dd><dt class="dt-description"><span class="font-bold">128 (= 0x080)</span></dt><dd class="dd-description"> Calling of finalisation functions
+</dd><dt class="dt-description"><span class="font-bold">256 (= 0x100)</span></dt><dd class="dd-description"> Startup messages (loading the bytecode
 executable file, resolving shared libraries).
-</DD></DL>
-</DD><DT CLASS="dt-description"><B>l</B></DT><DD CLASS="dd-description"> (<TT>stack_limit</TT>) The limit (in words) of the stack size.
-</DD><DT CLASS="dt-description"><B>h</B></DT><DD CLASS="dd-description"> The initial size of the major heap (in words).
-</DD></DL>
-The multiplier is <TT>k</TT>, <TT>M</TT>, or <TT>G</TT>, for multiplication by 2<SUP>10</SUP>,
-2<SUP>20</SUP>, and 2<SUP>30</SUP> respectively.
-For example, on a 32-bit machine, under <TT>bash</TT> the command
-<PRE>
-        export OCAMLRUNPARAM=&#X2019;b,s=256k,v=0x015&#X2019;
-</PRE>
-tells a subsequent <TT>ocamlrun</TT> to print backtraces for uncaught exceptions,
-set its initial minor heap size to 1†megabyte and
+</dd></dl>
+</dd><dt class="dt-description"><span class="font-bold">l</span></dt><dd class="dd-description"> (<span class="font-tt">stack_limit</span>) The limit (in words) of the stack size.
+</dd><dt class="dt-description"><span class="font-bold">h</span></dt><dd class="dd-description"> The initial size of the major heap (in words).
+</dd></dl>
+The multiplier is <span class="font-tt">k</span>, <span class="font-tt">M</span>, or <span class="font-tt">G</span>, for multiplication by 2<sup>10</sup>,
+2<sup>20</sup>, and 2<sup>30</sup> respectively.
+For example, on a 32-bit machine, under <span class="font-tt">bash</span> the command
+<pre>        export OCAMLRUNPARAM=‚Äôb,s=256k,v=0x015‚Äô
+</pre>
+tells a subsequent <span class="font-tt">ocamlrun</span> to print backtraces for uncaught exceptions,
+set its initial minor heap size to 1&nbsp;megabyte and
 print a message at the start of each major GC cycle, when the heap
-size changes, and when compaction is triggered.</DD><DT CLASS="dt-description"><TT><B>CAMLRUNPARAM</B></TT></DT><DD CLASS="dd-description"> If <TT>OCAMLRUNPARAM</TT> is not found in the
-environment, then <TT>CAMLRUNPARAM</TT> will be used instead. If
-<TT>CAMLRUNPARAM</TT> is not found, then the default values will be used.</DD><DT CLASS="dt-description"><TT><B>PATH</B></TT></DT><DD CLASS="dd-description"> List of directories searched to find the bytecode
+size changes, and when compaction is triggered.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">CAMLRUNPARAM</span></span></dt><dd class="dd-description"> If <span class="font-tt">OCAMLRUNPARAM</span> is not found in the
+environment, then <span class="font-tt">CAMLRUNPARAM</span> will be used instead. If
+<span class="font-tt">CAMLRUNPARAM</span> is not found, then the default values will be used.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">PATH</span></span></dt><dd class="dd-description"> List of directories searched to find the bytecode
 executable file.
-</DD></DL><H2 CLASS="section"><A NAME="toc97"></A><A NAME="htoc129">10.3</A>††Dynamic loading of shared libraries</H2><P> <A NAME="s-ocamlrun-dllpath"></A></P><P>On platforms that support dynamic loading, <TT>ocamlrun</TT> can link
+</dd></dl><h2 class="section"><a name="toc97"></a><a name="htoc129">10.3</a>&nbsp;&nbsp;Dynamic loading of shared libraries</h2><p> <a name="s-ocamlrun-dllpath"></a></p><p>On platforms that support dynamic loading, <span class="font-tt">ocamlrun</span> can link
 dynamically with C shared libraries (DLLs) providing additional C primitives
 beyond those provided by the standard runtime system. The names for
 these libraries are provided at link time as described in
-section†<A HREF="manual032.html#dynlink-c-code">18.1.4</A>), and recorded in the bytecode executable
-file; <TT>ocamlrun</TT>, then, locates these libraries and resolves references
-to their primitives when the bytecode executable program starts.</P><P>The <TT>ocamlrun</TT> command searches shared libraries in the following
+section&nbsp;<a href="manual032.html#dynlink-c-code">18.1.4</a>), and recorded in the bytecode executable
+file; <span class="font-tt">ocamlrun</span>, then, locates these libraries and resolves references
+to their primitives when the bytecode executable program starts.</p><p>The <span class="font-tt">ocamlrun</span> command searches shared libraries in the following
 directories, in the order indicated:
-</P><OL CLASS="enumerate" type=1><LI CLASS="li-enumerate">
-Directories specified on the <TT>ocamlrun</TT> command line with the
-<TT>-I</TT> option.
-</LI><LI CLASS="li-enumerate">Directories specified in the <TT>CAML_LD_LIBRARY_PATH</TT> environment
+</p><ol class="enumerate" type="1"><li class="li-enumerate">
+Directories specified on the <span class="font-tt">ocamlrun</span> command line with the
+<span class="font-tt">-I</span> option.
+</li><li class="li-enumerate">Directories specified in the <span class="font-tt">CAML_LD_LIBRARY_PATH</span> environment
 variable.
-</LI><LI CLASS="li-enumerate">Directories specified at link-time via the <TT>-dllpath</TT> option to
-<TT>ocamlc</TT>. (These directories are recorded in the bytecode executable
+</li><li class="li-enumerate">Directories specified at link-time via the <span class="font-tt">-dllpath</span> option to
+<span class="font-tt">ocamlc</span>. (These directories are recorded in the bytecode executable
 file.)
-</LI><LI CLASS="li-enumerate">Directories specified in the file <TT>ld.conf</TT>. This file resides
+</li><li class="li-enumerate">Directories specified in the file <span class="font-tt">ld.conf</span>. This file resides
 in the OCaml standard library directory, and lists directory
 names (one per line) to be searched. Typically, it contains only one
-line naming the <TT>stublibs</TT> subdirectory of the OCaml standard
+line naming the <span class="font-tt">stublibs</span> subdirectory of the OCaml standard
 library directory. Users can add there the names of other directories
 containing frequently-used shared libraries; however, for consistency
 of installation, we recommend that shared libraries are installed
-directly in the system <TT>stublibs</TT> directory, rather than adding lines
-to the <TT>ld.conf</TT> file.
-</LI><LI CLASS="li-enumerate">Default directories searched by the system dynamic loader.
-Under Unix, these generally include <TT>/lib</TT> and <TT>/usr/lib</TT>, plus the
-directories listed in the file <TT>/etc/ld.so.conf</TT> and the environment
-variable <TT>LD_LIBRARY_PATH</TT>. Under Windows, these include the Windows
-system directories, plus the directories listed in the <TT>PATH</TT>
+directly in the system <span class="font-tt">stublibs</span> directory, rather than adding lines
+to the <span class="font-tt">ld.conf</span> file.
+</li><li class="li-enumerate">Default directories searched by the system dynamic loader.
+Under Unix, these generally include <span class="font-tt">/lib</span> and <span class="font-tt">/usr/lib</span>, plus the
+directories listed in the file <span class="font-tt">/etc/ld.so.conf</span> and the environment
+variable <span class="font-tt">LD_LIBRARY_PATH</span>. Under Windows, these include the Windows
+system directories, plus the directories listed in the <span class="font-tt">PATH</span>
 environment variable.
-</LI></OL><H2 CLASS="section"><A NAME="toc98"></A><A NAME="htoc130">10.4</A>††Common errors</H2><P>This section describes and explains the most frequently encountered
-error messages.</P><DL CLASS="description"><DT CLASS="dt-description"><B><I>filename</I><TT>: no such file or directory</TT></B></DT><DD CLASS="dd-description">
-If <I>filename</I> is the name of a self-executable bytecode file, this
+</li></ol><h2 class="section"><a name="toc98"></a><a name="htoc130">10.4</a>&nbsp;&nbsp;Common errors</h2><p>This section describes and explains the most frequently encountered
+error messages.</p><dl class="description"><dt class="dt-description"><span class="font-bold"><span class="font-it">filename</span><span class="font-tt">: no such file or directory</span></span></dt><dd class="dd-description">
+If <span class="font-it">filename</span> is the name of a self-executable bytecode file, this
 means that either that file does not exist, or that it failed to run
-the <TT>ocamlrun</TT> bytecode interpreter on itself. The second possibility
+the <span class="font-tt">ocamlrun</span> bytecode interpreter on itself. The second possibility
 indicates that OCaml has not been properly installed on your
-system.</DD><DT CLASS="dt-description"><TT><B>Cannot exec ocamlrun</B></TT></DT><DD CLASS="dd-description">
-(When launching a self-executable bytecode file.) The <TT>ocamlrun</TT>
+system.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">Cannot exec ocamlrun</span></span></dt><dd class="dd-description">
+(When launching a self-executable bytecode file.) The <span class="font-tt">ocamlrun</span>
 could not be found in the executable path. Check that OCaml
-has been properly installed on your system.</DD><DT CLASS="dt-description"><TT><B>Cannot find the bytecode file</B></TT></DT><DD CLASS="dd-description">
-The file that <TT>ocamlrun</TT> is trying to execute (e.g. the file given as
-first non-option argument to <TT>ocamlrun</TT>) either does not exist, or is
-not a valid executable bytecode file.</DD><DT CLASS="dt-description"><TT><B>Truncated bytecode file</B></TT></DT><DD CLASS="dd-description">
-The file that <TT>ocamlrun</TT> is trying to execute is not a valid executable
+has been properly installed on your system.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">Cannot find the bytecode file</span></span></dt><dd class="dd-description">
+The file that <span class="font-tt">ocamlrun</span> is trying to execute (e.g. the file given as
+first non-option argument to <span class="font-tt">ocamlrun</span>) either does not exist, or is
+not a valid executable bytecode file.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">Truncated bytecode file</span></span></dt><dd class="dd-description">
+The file that <span class="font-tt">ocamlrun</span> is trying to execute is not a valid executable
 bytecode file. Probably it has been truncated or mangled since
-created. Erase and rebuild it.</DD><DT CLASS="dt-description"><TT><B>Uncaught exception</B></TT></DT><DD CLASS="dd-description">
-The program being executed contains a &#X201C;stray&#X201D; exception. That is,
+created. Erase and rebuild it.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">Uncaught exception</span></span></dt><dd class="dd-description">
+The program being executed contains a ‚Äústray‚Äù exception. That is,
 it raises an exception at some point, and this exception is never
 caught. This causes immediate termination of the program. The name of
 the exception is printed, along with its string and integer arguments
 (arguments of more complex types are not correctly printed).
 To locate the context of the uncaught exception, compile the program
-with the <TT>-g</TT> option and either run it again under the <TT>ocamldebug</TT>
-debugger (see chapter†<A HREF="manual030.html#c:debugger">16</A>), or run it with <TT>ocamlrun -b</TT>
-or with the <TT>OCAMLRUNPARAM</TT> environment variable set to <TT>b=1</TT>.</DD><DT CLASS="dt-description"><TT><B>Out of memory</B></TT></DT><DD CLASS="dd-description">
+with the <span class="font-tt">-g</span> option and either run it again under the <span class="font-tt">ocamldebug</span>
+debugger (see chapter&nbsp;<a href="manual030.html#c:debugger">16</a>), or run it with <span class="font-tt">ocamlrun -b</span>
+or with the <span class="font-tt">OCAMLRUNPARAM</span> environment variable set to <span class="font-tt">b=1</span>.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">Out of memory</span></span></dt><dd class="dd-description">
 The program being executed requires more memory than available. Either
 the program builds excessively large data structures; or the program
 contains too many nested function calls, and the stack overflows. In
 some cases, your program is perfectly correct, it just requires more
-memory than your machine provides. In other cases, the &#X201C;out of
-memory&#X201D; message reveals an error in your program: non-terminating
+memory than your machine provides. In other cases, the ‚Äúout of
+memory‚Äù message reveals an error in your program: non-terminating
 recursive function, allocation of an excessively large array or
 string, attempts to build an infinite list or other data structure,
-&#X2026;<P>To help you diagnose this error, run your program with the <TT>-v</TT> option
-to <TT>ocamlrun</TT>, or with the <TT>OCAMLRUNPARAM</TT> environment variable set to
-<TT>v=63</TT>. If it displays lots of &#X201C;<TT>Growing stack</TT>&#X2026;&#X201D;
+‚Ä¶<p>To help you diagnose this error, run your program with the <span class="font-tt">-v</span> option
+to <span class="font-tt">ocamlrun</span>, or with the <span class="font-tt">OCAMLRUNPARAM</span> environment variable set to
+<span class="font-tt">v=63</span>. If it displays lots of ‚Äú<span class="font-tt">Growing stack</span>‚Ä¶‚Äù
 messages, this is probably a looping recursive function. If it
-displays lots of &#X201C;<TT>Growing heap</TT>&#X2026;&#X201D; messages, with the heap size
+displays lots of ‚Äú<span class="font-tt">Growing heap</span>‚Ä¶‚Äù messages, with the heap size
 growing slowly, this is probably an attempt to construct a data
 structure with too many (infinitely many?) cells. If it displays few 
-&#X201C;<TT>Growing heap</TT>&#X2026;&#X201D; messages, but with a huge increment in the
+‚Äú<span class="font-tt">Growing heap</span>‚Ä¶‚Äù messages, but with a huge increment in the
 heap size, this is probably an attempt to build an excessively large
-array or string.</P></DD></DL><HR>
-<A HREF="manual023.html"><IMG SRC="previous_motif.gif" ALT="Previous"></A>
-<A HREF="index.html"><IMG SRC="contents_motif.gif" ALT="Up"></A>
-<A HREF="manual025.html"><IMG SRC="next_motif.gif" ALT="Next"></A>
-</BODY>
-</HTML>
+array or string.</p></dd></dl>
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual023.html">¬´ system (ocaml)</a><a class="next" href="manual025.html">(ocamlopt) ¬ª</a></div></section></div></body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.06">
+<title>OCaml - The graphics library</title>
+<link href="manual.css" type="text/css" rel="stylesheet"><script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content" text="black" bgcolor="white"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.08</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">The graphics library</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#2de52d"><div align="center"><table>
+<tbody><tr><td><span size="6"><span class="font-bold"><a name="htoc256">Chapter&nbsp;25</a></span></span></td>
+<td width="100%" align="center"><span size="6"><span class="font-bold">The graphics library</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<br>
+The <span class="font-tt">graphics</span> library provides a set of portable drawing primitives.
+Drawing takes place
+in a separate window that is created when <span class="font-tt">open_graph</span> is called.<br>
+<br>
+
+&nbsp;&nbsp;<span>Unix:</span>
+<blockquote>
+This library is implemented under the X11 windows system. 
+Programs that use the <span class="font-tt">graphics</span> library must be linked as follows:
+<pre>        ocamlc <span class="font-it">other options</span> graphics.cma <span class="font-it">other files</span>
+</pre>
+For interactive use of the <span class="font-tt">graphics</span> library, do:
+<pre>        ocamlmktop -o mytop graphics.cma
+        ./mytop
+</pre>
+or (if dynamic linking of C libraries is supported on your platform),
+start <span class="font-tt">ocaml</span> and type <span class="font-tt">#load "graphics.cma";;</span>.<br>
+<br>
+Here are the graphics mode specifications supported by <span class="font-tt">open_graph</span> on
+the X11 implementation of this library:
+the argument to <span class="font-tt">open_graph</span> has the format
+<span class="font-tt">"</span><span class="font-it">display-name geometry</span><span class="font-tt">"</span>,
+where <span class="font-it">display-name</span> is the name of the X-windows display to
+connect to, and <span class="font-it">geometry</span> is a standard X-windows geometry
+specification. The two components are separated by a space. Either can
+be omitted, or both. Examples:
+<dl compact="compact"><dt>
+<span class="font-tt"><span class="font-bold">open_graph "foo:0"</span></span></dt><dd>
+connects to the display <span class="font-tt">foo:0</span> and creates a window with the default geometry
+</dd><dt><span class="font-tt"><span class="font-bold">open_graph "foo:0 300x100+50-0"</span></span></dt><dd>
+connects to the display <span class="font-tt">foo:0</span> and creates a window 300 pixels wide
+by 100 pixels tall, at location (50,0)
+</dd><dt><span class="font-tt"><span class="font-bold">open_graph " 300x100+50-0"</span></span></dt><dd>
+connects to the default display and creates a window 300 pixels wide
+by 100 pixels tall, at location (50,0)
+</dd><dt><span class="font-tt"><span class="font-bold">open_graph ""</span></span></dt><dd>
+connects to the default display and creates a window with the default
+geometry.
+</dd></dl>
+</blockquote>
+
+&nbsp;&nbsp;<span>Windows:</span>
+<blockquote>
+This library is available both for standalone compiled programs and
+under the toplevel application <span class="font-tt">ocamlwin.exe</span>. For the latter, this
+library must be loaded in-core by typing
+<pre>        #load "graphics.cma";;
+</pre></blockquote>
+The screen coordinates are interpreted as shown in the figure below.
+Notice that the coordinate system used is the same as in mathematics:
+<span class="font-it">y</span> increases from the bottom of the screen to the top of the screen,
+and angles are measured counterclockwise (in degrees).
+Drawing is clipped to the screen.
+<br>
+<br>
+
+<div align="center">
+<img src="libgraph.gif">
+</div>
+
+<br>
+
+<a href="api/Graphics.html"> Module <span class="font-tt">Graphics</span>: machine-independent graphics primitives</a>
+<br>
+<br>
+
+<br>
+<br>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual038.html">« manual038.html</a><a class="next" href="manual040.html">manual040.html »</a></div></section></div></body></html>

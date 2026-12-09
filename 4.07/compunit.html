@@ -1,60 +1,59 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+
 <meta name="generator" content="hevea 2.32">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>7.12&#XA0;&#XA0;Compilation units</title>
-</head>
-<body>
-<a href="modules.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="language.html"><img src="contents_motif.svg" alt="Up"></a>
-<hr>
-<h2 class="section" id="sec231">7.12&#XA0;&#XA0;Compilation units</h2>
-<div class="syntax"><table class="display dcenter"><tr class="c019"><td class="dcell"><table class="c001 cellpading0"><tr><td class="c018">
-<a class="syntax" id="unit-interface"><span class="c010">unit-interface</span></a></td><td class="c015">::=</td><td class="c017">&#XA0;{&#XA0;<a class="syntax" href="modtypes.html#specification"><span class="c010">specification</span></a>&#XA0;&#XA0;[<span class="c004">;;</span>]&#XA0;}
-&#XA0;</td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" id="unit-implementation"><span class="c010">unit-implementation</span></a></td><td class="c015">::=</td><td class="c017">&#XA0;[&#XA0;<a class="syntax" href="modules.html#module-items"><span class="c010">module-items</span></a>&#XA0;]
+<title>OCaml - 7.12&nbsp;&nbsp;Compilation units</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>language</nav><ul id="part-menu"><li><a href="language.html">language</a></li><li><a href="extn.html">extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.07</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">7.12&nbsp;&nbsp;Compilation units</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+<h2 class="section" id="sec231">7.12&nbsp;&nbsp;Compilation units</h2>
+<div class="syntax"><table class="display dcenter"><tbody><tr class="hevea-c019"><td class="dcell"><table class="cellpading0 hevea-c001"><tbody><tr><td class="hevea-c018">
+<a class="syntax" id="unit-interface"><span class="nonterminal">unit-interface</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;{&nbsp;<a class="syntax" href="modtypes.html#specification"><span class="nonterminal">specification</span></a>&nbsp;&nbsp;[<span class="syntax-token">;;</span>]&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" id="unit-implementation"><span class="nonterminal">unit-implementation</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;[&nbsp;<a class="syntax" href="modules.html#module-items"><span class="nonterminal">module-items</span></a>&nbsp;]
 </td></tr>
-</table></td></tr>
-</table></div><p>Compilation units bridge the module system and the separate
+</tbody></table></td></tr>
+</tbody></table></div><p>Compilation units bridge the module system and the separate
 compilation system. A compilation unit is composed of two parts: an
 interface and an implementation. The interface contains a sequence of
-specifications, just as the inside of a <span class="c004">sig</span> &#X2026; <span class="c004">end</span>
+specifications, just as the inside of a <span class="syntax-token">sig</span> … <span class="syntax-token">end</span>
 signature expression. The implementation contains a sequence of
 definitions and expressions, just as the inside of a
-<span class="c004">struct</span> &#X2026; <span class="c004">end</span> module
-expression. A compilation unit also has a name <span class="c010">unit-name</span>, derived
+<span class="syntax-token">struct</span> … <span class="syntax-token">end</span> module
+expression. A compilation unit also has a name <span class="nonterminal">unit-name</span>, derived
 from the names of the files containing the interface and the
-implementation (see chapter&#XA0;<a href="comp.html#c%3Acamlc">9</a> for more details). A
+implementation (see chapter&nbsp;<a href="comp.html#c%3Acamlc">9</a> for more details). A
 compilation unit behaves roughly as the module definition
 </p><div class="center">
-<span class="c002"><span class="c003">module</span> <span class="c010">unit-name</span> <span class="c003">:</span> <span class="c003">sig</span></span> &#XA0;<a class="syntax" href="#unit-interface"><span class="c010">unit-interface</span></a> <span class="c002"><span class="c003">end</span> <span class="c003">=</span>
-<span class="c003">struct</span></span> &#XA0;<a class="syntax" href="#unit-implementation"><span class="c010">unit-implementation</span></a> <span class="c004">end</span>
+<span class="legacy-blue"><span class="font-tt">module</span> <span class="nonterminal">unit-name</span> <span class="font-tt">:</span> <span class="font-tt">sig</span></span> &nbsp;<a class="syntax" href="#unit-interface"><span class="nonterminal">unit-interface</span></a> <span class="legacy-blue"><span class="font-tt">end</span> <span class="font-tt">=</span>
+<span class="font-tt">struct</span></span> &nbsp;<a class="syntax" href="#unit-implementation"><span class="nonterminal">unit-implementation</span></a> <span class="syntax-token">end</span>
 </div><p>A compilation unit can refer to other compilation units by their
-names, as if they were regular modules. For instance, if <span class="c003">U</span> is a
-compilation unit that defines a type <span class="c003">t</span>, other compilation units can
-refer to that type under the name <span class="c003">U.t</span>; they can also refer to <span class="c003">U</span> as
+names, as if they were regular modules. For instance, if <span class="font-tt">U</span> is a
+compilation unit that defines a type <span class="font-tt">t</span>, other compilation units can
+refer to that type under the name <span class="font-tt">U.t</span>; they can also refer to <span class="font-tt">U</span> as
 a whole structure. Except for names of other compilation units, a unit
 interface or unit implementation must not have any other free variables.
 In other terms, the type-checking and compilation of an interface or
 implementation proceeds in the initial environment
 </p><div class="center">
-<span class="c010">name</span><sub>1</sub> <span class="c002"><span class="c003">:</span> <span class="c003">sig</span></span> &#XA0;<a class="syntax" href="modtypes.html#specification"><span class="c010">specification</span></a><sub>1</sub> <span class="c004">end</span> &#X2026;
-&#XA0;<span class="c010">name</span><sub><span class="c009">n</span></sub> <span class="c002"><span class="c003">:</span> <span class="c003">sig</span></span> &#XA0;<a class="syntax" href="modtypes.html#specification"><span class="c010">specification</span></a><sub><span class="c009">n</span></sub> <span class="c004">end</span>
+<span class="nonterminal">name</span><sub>1</sub> <span class="legacy-blue"><span class="font-tt">:</span> <span class="font-tt">sig</span></span> &nbsp;<a class="syntax" href="modtypes.html#specification"><span class="nonterminal">specification</span></a><sub>1</sub> <span class="syntax-token">end</span> …
+&nbsp;<span class="nonterminal">name</span><sub><span class="font-it">n</span></sub> <span class="legacy-blue"><span class="font-tt">:</span> <span class="font-tt">sig</span></span> &nbsp;<a class="syntax" href="modtypes.html#specification"><span class="nonterminal">specification</span></a><sub><span class="font-it">n</span></sub> <span class="syntax-token">end</span>
 </div><p>
-where <span class="c010">name</span><sub>1</sub> &#X2026; &#XA0;<span class="c010">name</span><sub><span class="c009">n</span></sub> are the names of the other
+where <span class="nonterminal">name</span><sub>1</sub> … &nbsp;<span class="nonterminal">name</span><sub><span class="font-it">n</span></sub> are the names of the other
 compilation units available in the search path (see
-chapter&#XA0;<a href="comp.html#c%3Acamlc">9</a> for more details) and <a class="syntax" href="modtypes.html#specification"><span class="c010">specification</span></a><sub>1</sub> &#X2026;
-&#XA0;<a class="syntax" href="modtypes.html#specification"><span class="c010">specification</span></a><sub><span class="c009">n</span></sub> are their respective interfaces.
+chapter&nbsp;<a href="comp.html#c%3Acamlc">9</a> for more details) and <a class="syntax" href="modtypes.html#specification"><span class="nonterminal">specification</span></a><sub>1</sub> …
+&nbsp;<a class="syntax" href="modtypes.html#specification"><span class="nonterminal">specification</span></a><sub><span class="font-it">n</span></sub> are their respective interfaces.
 
-</p><hr>
-<a href="modules.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="language.html"><img src="contents_motif.svg" alt="Up"></a>
-</body>
-</html>
+</p>
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="modules.html">« expressions (module implementations)</a></div></section></div></body></html>

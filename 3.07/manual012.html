@@ -1,0 +1,343 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.06">
+<title>OCaml - Type expressions</title>
+<link href="manual.css" type="text/css" rel="stylesheet"><script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content" text="black" bgcolor="white"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.07</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Type expressions</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc62">6.4</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Type expressions</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<br>
+<a name="@manual.kwd2"></a><br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="syntax-token"><span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">_</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">typexpr</span></span></span> <span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> [[<span class="syntax-token"><span class="font-tt">?</span></span>]<span class="font-tt"><span class="nonterminal"><span class="font-it">label-name</span></span><span class="syntax-token">:</span></span>] &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">typexpr</span></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">*</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> }<span size="2"><sup>+</sup></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">typeconstr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span> &nbsp;<span class="font-tt">typeconstr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">,</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> } <span class="syntax-token"><span class="font-tt">)</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">typeconstr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">typexpr</span></span> <span class="syntax-token"><span class="font-tt">as</span> <span class="font-tt">'</span></span> &nbsp;<span class="font-tt"><span class="font-it">ident</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">[</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">variant-type</span></span></span> <span class="font-tt">]</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">&lt;</span></span> [<span class="syntax-token"><span class="font-tt">..</span></span>] <span class="syntax-token"><span class="font-tt">&gt;</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">&lt;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">method-type</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">method-type</span></span></span> } &nbsp;[<span class="syntax-token"><span class="font-tt">;</span> <span class="font-tt">..</span></span>] <span class="syntax-token"><span class="font-tt">&gt;</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">#</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">class-path</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">typexpr</span></span> <span class="syntax-token"><span class="font-tt">#</span></span> &nbsp;<span class="font-tt"><span class="font-it">class-path</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">,</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> } ) <span class="syntax-token"><span class="font-tt">#</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">class-path</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">poly-typexpr</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> { <span class="syntax-token"><span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span> }<span size="2"><sup>+</sup></span> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">method-type</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="nonterminal"><span class="font-tt"><span class="font-it">method-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">poly-typexpr</span></span></span></td>
+</tr></tbody></table></div><br>
+The table below shows the relative precedences and associativity of
+operators and non-closed type constructions. The constructions with
+higher precedences come first.
+<a name="@manual.kwd3"></a>
+<br>
+<div align="center"><table border="1" cellspacing="0" cellpadding="1" width="80%">
+<tbody><tr><td align="center" nowrap=""><span class="font-bold">Operator</span></td>
+<td align="center" nowrap=""><span class="font-bold">Associativity</span></td>
+</tr>
+<tr><td align="left" nowrap="">
+Type constructor application</td>
+<td align="left" nowrap="">--</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">*</span></td>
+<td align="left" nowrap="">--</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">-&gt;</span></td>
+<td align="left" nowrap="">right</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">as</span></td>
+<td align="left" nowrap="">--</td>
+</tr></tbody></table></div><br>
+Type expressions denote types in definitions of data types as well as
+in type constraints over patterns and expressions.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Type variables</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The type expression <span class="syntax-token"><span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span> stands for the type variable named
+<span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span>. The type expression <span class="syntax-token"><span class="font-tt">_</span></span> stands for an anonymous type variable.
+In data type definitions, type variables are names for the
+data type parameters. In type constraints, they represent unspecified
+types that can be instantiated by any type to satisfy the type
+constraint. In general the scope of a named type variable is the
+whole enclosing definition; they can only be generalized when leaving
+this scope. Anonymous variables have no such restriction.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Parenthesized types</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The type expression <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">typexpr</span></span></span> <span class="font-tt">)</span></span> denotes the same type as
+<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Function types</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The type expression <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>2</sub></span> denotes the type of
+functions mapping arguments of type <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>1</sub></span> to results of type
+<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>2</sub></span>.<br>
+<br>
+<span class="nonterminal"><span class="font-it"><span class="font-tt">label</span> &nbsp;<span class="font-tt">typexpr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>2</sub></span> denotes the same function type, but
+the argument is labeled <span class="nonterminal"><span class="font-it"><span class="font-tt">label</span></span></span>.<br>
+<br>
+<span class="syntax-token"><span class="font-tt">?</span></span><span class="nonterminal"><span class="font-it"><span class="font-tt">label</span> &nbsp;<span class="font-tt">typexpr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>2</sub></span> denotes the type of functions
+mapping an optional labeled argument of type <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>1</sub></span> to results of
+type <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>2</sub></span>. That is, the physical type of the function will be
+<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">option</span> <span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>2</sub></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Tuple types</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The type expression <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">*</span></span> ... <span class="syntax-token"><span class="font-tt">*</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">typexpr</span></span><span size="2"><sub>n</sub></span></span>
+denotes the type of tuples whose elements belong to types <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>1</sub></span>,
+... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">typexpr</span></span><span size="2"><sub>n</sub></span></span> respectively.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Constructed types</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+Type constructors with no parameter, as in <span class="nonterminal"><span class="font-it"><span class="font-tt">typeconstr</span></span></span>, are type
+expressions.<br>
+<br>
+The type expression <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span> &nbsp;<span class="font-tt">typeconstr</span></span></span>, where <span class="nonterminal"><span class="font-it"><span class="font-tt">typeconstr</span></span></span> is a type
+constructor with one parameter, denotes the application of the unary type
+constructor <span class="nonterminal"><span class="font-it"><span class="font-tt">typeconstr</span></span></span> to the type <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>.<br>
+<br>
+The type expression (<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>1</sub></span>,...,&nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">typexpr</span></span><span size="2"><sub>n</sub></span></span>) &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">typeconstr</span></span></span>, where
+<span class="nonterminal"><span class="font-it"><span class="font-tt">typeconstr</span></span></span> is a type constructor with <span class="font-it">n</span> parameters, denotes the
+application of the <span class="font-it">n</span>-ary type constructor <span class="nonterminal"><span class="font-it"><span class="font-tt">typeconstr</span></span></span> to the types
+<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>1</sub></span> through <span class="font-it"><span class="nonterminal"><span class="font-tt">typexpr</span></span><span size="2"><sub>n</sub></span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Aliased and recursive types</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd4"></a><br>
+The type expression <span class="nonterminal"><span class="font-tt"><span class="font-it">typexpr</span></span> <span class="syntax-token"><span class="font-tt">as</span> <span class="font-tt">'</span></span> &nbsp;<span class="font-tt"><span class="font-it">ident</span></span></span> denotes the same type as
+<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>, and also binds the type variable <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span> to type <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> both
+in <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> and in the remaining part of the type. If the type variable
+<span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span> actually occurs in <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>, a recursive type is created. Recursive
+types for which there exists a recursive path that does not contain
+an object or variant type constructor are rejected, except when the
+<span class="font-tt">-rectypes</span> mode is selected.<br>
+<br>
+If <span class="syntax-token"><span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span> denotes an explicit polymorphic variable, and <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>
+denotes either an object or variant type, the row variable of <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>
+is captured by <span class="syntax-token"><span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span>, and quantified upon.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Variant types</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">variant-type</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ [ <span class="syntax-token"><span class="font-tt">|</span></span> ] <span class="nonterminal"><span class="font-it"><span class="font-tt">tag-spec</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">|</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">tag-spec</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">&gt;</span></span> [ <span class="nonterminal"><span class="font-it"><span class="font-tt">tag-spec</span></span></span> ] &nbsp;{ <span class="syntax-token"><span class="font-tt">|</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">tag-spec</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">&lt;</span></span> [ <span class="syntax-token"><span class="font-tt">|</span></span> ] <span class="nonterminal"><span class="font-it"><span class="font-tt">tag-spec-full</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">|</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">tag-spec-full</span></span></span> } &nbsp;[ <span class="syntax-token"><span class="font-tt">&gt;</span></span> { <span class="font-tt"><span class="syntax-token">`</span><span class="nonterminal"><span class="font-it">tag-name</span></span></span> }<span size="2"><sup>+</sup></span> ]</td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">tag-spec</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="font-tt"><span class="syntax-token">`</span><span class="nonterminal"><span class="font-it">tag-name</span></span></span> &nbsp;[ <span class="syntax-token"><span class="font-tt">of</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> ]</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">tag-spec-full</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="font-tt"><span class="syntax-token">`</span><span class="nonterminal"><span class="font-it">tag-name</span></span></span> &nbsp;[ <span class="syntax-token"><span class="font-tt">of</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> ] &nbsp;{ <span class="syntax-token"><span class="font-tt">&amp;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span></td>
+</tr></tbody></table></div><br>
+Variant types describe the values a polymorphic variant may take.<br>
+<br>
+The first case is an exact variant type: all possible tags are
+known, with their associated types, and they can all be present.
+Its structure is fully known.<br>
+<br>
+The second case is an open variant type, describing a polymorphic
+variant value: it gives the list of all tags the value could take,
+with their associated types. This type is still compatible with a
+variant type containing more tags. A special case is the unknown
+type, which does not define any tag, and is compatible with any
+variant type.<br>
+<br>
+The third case is a closed variant type. It gives information about
+all the possible tags and their associated types, and which tags are
+known to potentially appear in values. The above exact variant type is
+just an abbreviation for a closed variant type where all possible tags
+are also potentially present.<br>
+<br>
+In all three cases, tags may be either specified directly in the
+<span class="font-it">`tag-name [...]</span> form, or indirectly through a type
+expression. In this last case, the type expression must expand to an
+exact variant type, whose tag specifications are inserted in its
+place.<br>
+<br>
+Full specification of variant tags are only used for non-exact closed
+types. They can be understood as a conjunctive type for the argument:
+it is intended to have all the types enumerated in the
+specification.<br>
+<br>
+Such conjunctive constraints may be unsatisfiable. In such a case the
+corresponding tag may not be used in a value of this type. This
+does not mean that the whole type is not valid: one can still use
+other available tags.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Object types</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+An object type
+<span class="syntax-token"><span class="font-tt">&lt;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">method-type</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">method-type</span></span></span> } <span class="syntax-token"><span class="font-tt">&gt;</span></span>
+is a record of method types.<br>
+<br>
+Each method may have an explicit polymorphic type: { <span class="syntax-token"><span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span> }<span size="2"><sup>+</sup></span>
+<span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>. Explicit polymorphic variables have a local scope, and
+an explicit polymorphic type can only be unified to an
+equivalent one, with polymorphic variables at the same positions.<br>
+<br>
+The type <span class="syntax-token"><span class="font-tt">&lt;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">method-type</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">method-type</span></span></span> } <span class="syntax-token"><span class="font-tt">;</span> <span class="font-tt">..</span> <span class="font-tt">&gt;</span></span> is the
+type of an object with methods and their associated types are described by
+<span class="nonterminal"><span class="font-it"><span class="font-tt">method-type</span></span></span><span size="2"><sub>1</sub></span>, ..., &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">method-type</span></span><span size="2"><sub>n</sub></span></span>, and possibly some other
+methods represented by the ellipsis. This ellipsis actually is
+a special kind of type variable (also called <em>row variable</em> in the
+literature) that stands for any number of extra method types.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">#-types</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<a name="s:sharp-types"></a><br>
+The type <span class="syntax-token"><span class="font-tt">#</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">class-path</span></span></span> is a special kind of abbreviation. This
+abbreviation unifies with the type of any object belonging to a subclass
+of class <span class="nonterminal"><span class="font-it"><span class="font-tt">class-path</span></span></span>.
+It is handled in a special way as it usually hides a type variable (an
+ellipsis, representing the methods that may be added in a subclass).
+In particular, it vanishes when the ellipsis gets instantiated.
+Each type expression <span class="syntax-token"><span class="font-tt">#</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">class-path</span></span></span> defines a new type variable, so
+type <span class="syntax-token"><span class="font-tt">#</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">class-path</span></span> <span class="syntax-token"><span class="font-tt">-&gt;</span> <span class="font-tt">#</span></span> &nbsp;<span class="font-tt"><span class="font-it">class-path</span></span></span> is usually not the same as
+type (<span class="syntax-token"><span class="font-tt">#</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">class-path</span></span> <span class="syntax-token"><span class="font-tt">as</span> <span class="font-tt">'</span></span> &nbsp;<span class="font-tt"><span class="font-it">ident</span></span></span>) <span class="syntax-token"><span class="font-tt">-&gt;</span> <span class="font-tt">'</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span>.
+<br>
+<br>
+Use of #-types to abbreviate variant types is deprecated.
+If <span class="font-tt">t</span> is an exact variant type then <span class="font-tt">#t</span> translates to <span class="font-tt">[&lt; t]</span>,
+and <span class="syntax-token"><span class="font-tt">#t[&gt;</span> <span class="font-tt">`tag</span></span><span size="2"><sub>1</sub></span> ...<span class="syntax-token"><span class="font-tt">`tag</span></span><span size="2"><span class="font-it"><sub>k</sub></span></span><span class="syntax-token"><span class="font-tt">]</span></span> translates to 
+<span class="syntax-token"><span class="font-tt">[&lt;</span> <span class="font-tt">t</span> <span class="font-tt">&gt;</span> <span class="font-tt">`tag</span></span><span size="2"><sub>1</sub></span> ...<span class="syntax-token"><span class="font-tt">`tag</span></span><span size="2"><span class="font-it"><sub>k</sub></span></span><span class="syntax-token"><span class="font-tt">]</span></span><br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Variant and record types</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+There are no type expressions describing (defined) variant types nor
+record types, since those are always named, i.e. defined before use
+and referred to by name. Type definitions are described in
+section&nbsp;<a href="manual016.html#s:type-defs">6.8.1</a>.
+
+<br>
+<br>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual011.html">« manual011.html</a><a class="next" href="manual013.html">manual013.html »</a></div></section></div></body></html>

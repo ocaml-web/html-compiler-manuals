@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.06">
+<title>OCaml - Compilation units</title>
+<link href="manual.css" type="text/css" rel="stylesheet"><script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content" text="black" bgcolor="white"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.07</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Compilation units</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc89">6.12</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Compilation units</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">unit-interface</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap=""> { <span class="nonterminal"><span class="font-it"><span class="font-tt">specification</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">;;</span></span>] }</td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">unit-implementation</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap=""> { <span class="nonterminal"><span class="font-it"><span class="font-tt">definition</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">;;</span></span>] }</td>
+</tr></tbody></table></div><br>
+Compilation units bridge the module system and the separate
+compilation system. A compilation unit is composed of two parts: an
+interface and an implementation. The interface contains a sequence of
+specifications, just as the inside of a <span class="syntax-token"><span class="font-tt">sig</span></span> ... <span class="syntax-token"><span class="font-tt">end</span></span>
+signature expression. The implementation contains a sequence of
+definitions, just as the inside of a <span class="syntax-token"><span class="font-tt">struct</span></span> ... <span class="syntax-token"><span class="font-tt">end</span></span> module
+expression. A compilation unit also has a name <span class="nonterminal"><span class="font-it"><span class="font-tt">unit-name</span></span></span>, derived
+from the names of the files containing the interface and the
+implementation (see chapter&nbsp;<a href="manual022.html#c:camlc">8</a> for more details). A
+compilation unit behaves roughly as the module definition
+<div align="center">
+<span class="syntax-token"><span class="font-tt">module</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">unit-name</span></span></span> <span class="font-tt">:</span> <span class="font-tt">sig</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">unit-interface</span></span></span> <span class="font-tt">end</span> <span class="font-tt">=</span>
+ <span class="font-tt">struct</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">unit-implementation</span></span></span> <span class="font-tt">end</span></span>
+</div><br>
+A compilation unit can refer to other compilation units by their
+names, as if they were regular modules. For instance, if <span class="font-tt">U</span> is a
+compilation unit that defines a type <span class="font-tt">t</span>, other compilation units can
+refer to that type under the name <span class="font-tt">U.t</span>; they can also refer to <span class="font-tt">U</span> as
+a whole structure. Except for names of other compilation units, a unit
+interface or unit implementation must not have any other free variables.
+In other terms, the type-checking and compilation of an interface or
+implementation proceeds in the initial environment
+<div align="center">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">:</span> <span class="font-tt">sig</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">interface</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">end</span></span> ...
+ &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">:</span> <span class="font-tt">sig</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">interface</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">end</span></span>
+</div>
+where <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span> are the names of the other
+compilation units available in the search path (see
+chapter&nbsp;<a href="manual022.html#c:camlc">8</a> for more details) and <span class="nonterminal"><span class="font-it"><span class="font-tt">interface</span></span></span><span size="2"><sub>1</sub></span> ...
+&nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">interface</span></span><span size="2"><sub>n</sub></span></span> are their respective interfaces.
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual019.html">« manual019.html</a></div></section></div></body></html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.06">
+<title>OCaml - Language extensions</title>
+<link href="manual.css" type="text/css" rel="stylesheet"><script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content" text="black" bgcolor="white"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.08</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Language extensions</a></li><li>
+<span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has no free occurrence of any of <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span>
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> is a variable
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has the form <span class="syntax-token"><span class="font-tt">fun</span></span> ... <span class="syntax-token"><span class="font-tt">-&gt;</span></span> ...
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has the form <span class="syntax-token"><span class="font-tt">function</span></span> ... <span class="syntax-token"><span class="font-tt">-&gt;</span></span> ...
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has the form <span class="syntax-token"><span class="font-tt">lazy</span> <span class="font-tt">(</span></span> ... <span class="syntax-token"><span class="font-tt">)</span></span>
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has one of the following forms, where each one of
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> is statically constructive with respect to
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span>, and <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>0</sub></span> is statically constructive with
+ respect to <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span>, &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">xname</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">xname</span></span><span size="2"><sub>m</sub></span></span>:
+ <ul><li>
+ <span class="syntax-token"><span class="font-tt">let</span></span> [<span class="syntax-token"><span class="font-tt">rec</span></span>] <span class="nonterminal"><span class="font-it"><span class="font-tt">xname</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">and</span></span> ...
+ <span class="syntax-token"><span class="font-tt">and</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">xname</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">in</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>0</sub></span>
+ </li><li><span class="syntax-token"><span class="font-tt">let</span> <span class="font-tt">module</span></span> ... <span class="syntax-token"><span class="font-tt">in</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span>
+ </li><li><span class="nonterminal"><span class="font-tt"><span class="font-it">constr</span></span> <span class="syntax-token"><span class="font-tt">(</span></span>&nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">,</span></span> ... <span class="syntax-token"><span class="font-tt">,</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span><span class="syntax-token"><span class="font-tt">)</span></span>
+ </li><li><span class="syntax-token"><span class="font-tt">`<span class="nonterminal"><span class="font-it">tag-name</span></span></span> <span class="font-tt">(</span></span>&nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">,</span></span> ... <span class="syntax-token"><span class="font-tt">,</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span><span class="syntax-token"><span class="font-tt">)</span></span>
+ </li><li><span class="syntax-token"><span class="font-tt">[|</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">|]</span></span>
+ </li><li><span class="syntax-token"><span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">field</span></span><span size="2"><sub>m</sub></span></span> = &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">}</span></span>
+ </li><li><span class="syntax-token"><span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">with</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span><span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span>
+ &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">field</span></span><span size="2"><sub>m</sub></span></span> = &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">}</span></span> where <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> is not immediately
+ linked to <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span>
+ </li><li><span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">,</span></span> ... <span class="syntax-token"><span class="font-tt">,</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">)</span></span>
+ </li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span>
+ </li></ul>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#2de52d"><div align="center"><table>
+<tbody><tr><td><span size="6"><span class="font-bold"><a name="htoc91">Chapter&nbsp;7</a></span></span></td>
+<td width="100%" align="center"><span size="6"><span class="font-bold">Language extensions</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="c:extensions"></a>
+<br>
+This chapter describes language extensions and convenience features
+that are implemented in Objective Caml, but not described in the
+Objective Caml reference manual.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc92">7.1</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Integer literals for types <span class="font-tt">int32</span>, <span class="font-tt">int64</span> and <span class="font-tt">nativeint</span></span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">int32-literal</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">integer-literal</span></span></span> <span class="syntax-token"><span class="font-tt">l</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">int64-literal</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">integer-literal</span></span></span> <span class="syntax-token"><span class="font-tt">L</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">nativeint-literal</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">integer-literal</span></span></span> <span class="syntax-token"><span class="font-tt">n</span></span></td>
+</tr></tbody></table></div>
+An integer literal can be followed by one of the letters <span class="font-tt">l</span>, <span class="font-tt">L</span> or <span class="font-tt">n</span>
+to indicate that this integer has type <span class="font-tt">int32</span>, <span class="font-tt">int64</span> or <span class="font-tt">nativeint</span>
+respectively, instead of the default type <span class="font-tt">int</span> for integer literals.
+<a name="@manual3"></a>
+<a name="@manual4"></a>
+<a name="@manual5"></a>
+The library modules <span class="font-tt">Int32</span>[<span class="font-tt"><a href="api/Int32.html">Int32</a></span>],
+<span class="font-tt">Int64</span>[<span class="font-tt"><a href="api/Int64.html">Int64</a></span>] and <span class="font-tt">Nativeint</span>[<span class="font-tt"><a href="api/Nativeint.html">Nativeint</a></span>]
+provide operations on these integer types.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc93">7.2</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Streams and stream parsers</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<a name="s:streams"></a><br>
+Streams and stream parsers are no longer part of the Objective Caml
+language, but available through a Camlp4 syntax extension. See the
+Camlp4 reference manual for more information. Objective Caml programs
+that use streams and stream parsers can be compiled with the
+<span class="font-tt">-pp camlp4o</span> option to <span class="font-tt">ocamlc</span> and <span class="font-tt">ocamlopt</span>. For interactive use,
+run <span class="font-tt">ocaml</span> and issue the <code>#load "camlp4o.cma";;</code> command.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc94">7.3</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Recursive definitions of values</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="s:letrecvalues"></a><br>
+As mentioned in section&nbsp;<a href="manual015.html#s:localdef">6.7.1</a>, the <span class="syntax-token"><span class="font-tt">let rec</span></span> binding
+construct, in addition to the definition of recursive functions,
+also supports a certain class of recursive definitions of
+non-functional values, such as
+<div align="center">
+<span class="syntax-token"><span class="font-tt">let</span> <span class="font-tt">rec</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span> <span class="font-tt">1</span> <span class="font-tt">::</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>2</sub></span>
+<span class="syntax-token"><span class="font-tt">and</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">=</span> <span class="font-tt">2</span> <span class="font-tt">::</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span>
+<span class="syntax-token"><span class="font-tt">in</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+</div>
+which binds <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> to the cyclic list <span class="font-tt">1::2::1::2::</span>..., and
+<span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>2</sub></span> to the cyclic list <span class="font-tt">2::1::2::1::</span>...Informally, the class of accepted definitions consists of those
+definitions where the defined names occur only inside function
+bodies or as argument to a data constructor.<br>
+<br>
+More precisely, consider the expression:
+<div align="center">
+<span class="syntax-token"><span class="font-tt">let</span> <span class="font-tt">rec</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">and</span></span> ... <span class="syntax-token"><span class="font-tt">and</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">in</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+</div>
+It will be accepted if each one of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> is
+statically constructive with respect to <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span> and
+not immediately linked to any of <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span><br>
+<br>
+An expression <span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> is said to be <em>statically constructive
+with respect to</em> the variables <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span> if at least
+one of the following conditions is true:
+<ul><li>
+<span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has no free occurrence of any of <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span>
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> is a variable
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has the form <span class="syntax-token"><span class="font-tt">fun</span></span> ... <span class="syntax-token"><span class="font-tt">-&gt;</span></span> ...
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has the form <span class="syntax-token"><span class="font-tt">function</span></span> ... <span class="syntax-token"><span class="font-tt">-&gt;</span></span> ...
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has the form <span class="syntax-token"><span class="font-tt">lazy</span> <span class="font-tt">(</span></span> ... <span class="syntax-token"><span class="font-tt">)</span></span>
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has one of the following forms, where each one of
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> is statically constructive with respect to
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span>, and <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>0</sub></span> is statically constructive with
+ respect to <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span>, &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">xname</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">xname</span></span><span size="2"><sub>m</sub></span></span>:
+ <ul><li>
+ <span class="syntax-token"><span class="font-tt">let</span></span> [<span class="syntax-token"><span class="font-tt">rec</span></span>] <span class="nonterminal"><span class="font-it"><span class="font-tt">xname</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">and</span></span> ...
+ <span class="syntax-token"><span class="font-tt">and</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">xname</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">in</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>0</sub></span>
+ </li><li><span class="syntax-token"><span class="font-tt">let</span> <span class="font-tt">module</span></span> ... <span class="syntax-token"><span class="font-tt">in</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span>
+ </li><li><span class="nonterminal"><span class="font-tt"><span class="font-it">constr</span></span> <span class="syntax-token"><span class="font-tt">(</span></span>&nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">,</span></span> ... <span class="syntax-token"><span class="font-tt">,</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span><span class="syntax-token"><span class="font-tt">)</span></span>
+ </li><li><span class="syntax-token"><span class="font-tt">`<span class="nonterminal"><span class="font-it">tag-name</span></span></span> <span class="font-tt">(</span></span>&nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">,</span></span> ... <span class="syntax-token"><span class="font-tt">,</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span><span class="syntax-token"><span class="font-tt">)</span></span>
+ </li><li><span class="syntax-token"><span class="font-tt">[|</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">|]</span></span>
+ </li><li><span class="syntax-token"><span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">field</span></span><span size="2"><sub>m</sub></span></span> = &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">}</span></span>
+ </li><li><span class="syntax-token"><span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">with</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span><span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span>
+ &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">field</span></span><span size="2"><sub>m</sub></span></span> = &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">}</span></span> where <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> is not immediately
+ linked to <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span>
+ </li><li><span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">,</span></span> ... <span class="syntax-token"><span class="font-tt">,</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">)</span></span>
+ </li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span>
+ </li></ul>
+</li></ul>
+An expression <span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> is said to be <em>immediately linked to</em> the variable
+<span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span> in the following cases:
+<ul><li>
+<span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> is <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span>
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has the form <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span><span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> where <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span>
+ is immediately linked to <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span>
+</li><li><span class="nonterminal"><span class="font-it"><span class="font-tt">e</span></span></span> has the form <span class="syntax-token"><span class="font-tt">let</span></span> [<span class="syntax-token"><span class="font-tt">rec</span></span>] <span class="nonterminal"><span class="font-it"><span class="font-tt">xname</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">and</span></span> ...
+ <span class="syntax-token"><span class="font-tt">and</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">xname</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">in</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>0</sub></span> where <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>0</sub></span> is immediately
+ linked to <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span> or to one of the <span class="font-it"><span class="nonterminal"><span class="font-tt">xname</span></span><span size="2"><sub>i</sub></span></span> such that <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>i</sub></span></span>
+ is immediately linked to <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span>.
+</li></ul>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc95">7.4</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Range patterns</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+In patterns, Objective Caml recognizes the form
+<span class="syntax-token"><span class="font-tt">'</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">c</span></span></span> <span class="font-tt">'</span> <span class="font-tt">..</span> <span class="font-tt">'</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">d</span></span></span> <span class="font-tt">'</span></span>
+(two character literals separated by&nbsp;<span class="font-tt">..</span>) as shorthand for the pattern
+<div align="center">
+<span class="syntax-token"><span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">c</span></span> <span class="syntax-token"><span class="font-tt">'</span> <span class="font-tt">|</span> <span class="font-tt">'</span></span> &nbsp;<span class="font-tt"><span class="font-it">c</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">'</span> <span class="font-tt">|</span> <span class="font-tt">'</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">c</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">'</span> <span class="font-tt">|</span></span> ...
+ <span class="syntax-token"><span class="font-tt">|</span> <span class="font-tt">'</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">c</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">'</span> <span class="font-tt">|</span> <span class="font-tt">'</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">d</span></span></span> <span class="font-tt">'</span></span>
+</div>
+where <span class="font-it">c</span><span size="2"><sub>1</sub></span>, <span class="font-it">c</span><span size="2"><sub>2</sub></span>, ..., <span class="font-it">c<span size="2"><sub>n</sub></span></span> are the characters
+that occur between <span class="font-it">c</span> and <span class="font-it">d</span> in the ASCII character set. For
+instance, the pattern <span class="font-tt">'0'..'9'</span> matches all characters that are digits.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc96">7.5</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Assertion checking</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<a name="@manual.kwd169"></a><br>
+Objective Caml supports the <span class="font-tt">assert</span> construct to check debugging assertions.
+The expression <span class="syntax-token"><span class="font-tt">assert</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> evaluates the expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> and
+returns <span class="font-tt">()</span> if <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> evaluates to <span class="font-tt">true</span>. Otherwise, the exception
+<span class="font-tt">Assert_failure</span> is raised with the source file name and the
+location of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> as arguments. Assertion
+checking can be turned off with the <span class="font-tt">-noassert</span> compiler option.<br>
+<br>
+As a special case, <span class="font-tt">assert false</span> is reduced to
+<span class="font-tt">raise (Assert_failure ...)</span>, which is polymorphic (and
+is not turned off by the <span class="font-tt">-noassert</span> option).
+<a name="@manual6"></a><br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc97">7.6</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Lazy evaluation</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<a name="@manual.kwd170"></a><br>
+The expression <span class="syntax-token"><span class="font-tt">lazy</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> returns a value <span class="font-it">v</span> of type <span class="font-tt">Lazy.t</span> that
+encapsulates the computation of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>. The argument <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> is not
+evaluated at this point in the program. Instead, its evaluation will
+be performed the first time <span class="font-tt">Lazy.force</span> is applied to the value
+<span class="font-it">v</span>, returning the actual value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>. Subsequent applications
+of <span class="font-tt">Lazy.force</span> to <span class="font-it">v</span> do not evaluate <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> again.
+For more information, see the description of module <span class="font-tt">Lazy</span> in the
+standard library (see
+<a href="api/Lazy.html">Module <span class="font-tt">Lazy</span></a>).
+<a name="@manual7"></a><a name="@manual8"></a><br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc98">7.7</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Local modules</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<a name="@manual.kwd171"></a>
+<a name="@manual.kwd172"></a><br>
+The expression
+<span class="syntax-token"><span class="font-tt">let</span></span> <span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-expr</span></span> <span class="syntax-token"><span class="font-tt">in</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span>
+locally binds the module expression <span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span> to the identifier
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-name</span></span></span> during the evaluation of the expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>.
+It then returns the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>. For example:
+<pre>        let remove_duplicates comparison_fun string_list =
+          let module StringSet =
+            Set.Make(struct type t = string
+                            let compare = comparison_fun end) in
+          StringSet.elements
+            (List.fold_right StringSet.add string_list StringSet.empty)
+</pre>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc99">7.8</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Private types</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<a name="@manual.kwd173"></a><br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">type-representation</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ ...</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">=</span> <span class="font-tt">private</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">|</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">=</span> <span class="font-tt">private</span> <span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">field-decl</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">field-decl</span></span></span> } <span class="syntax-token"><span class="font-tt">}</span></span></td>
+</tr></tbody></table></div>
+Private types are variant or record types. Values of
+these types can be de-structured normally in pattern-matching or via
+the <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="font-tt"><span class="font-it">field</span></span></span> notation for record accesses. However, values of
+these types cannot be constructed directly by constructor application
+or record construction. Moreover, assignment on a mutable field of a
+private record type is not allowed.<br>
+<br>
+The typical use of private types is in the export signature of a
+module, to ensure that construction of values of the private type always
+go through the functions provided by the module, while still allowing
+pattern-matching outside the defining module. For example:
+<pre>        module M : sig
+                     type t = private A | B of int
+                     val a : t
+                     val b : int -&gt; t
+                   end
+                 = struct
+                     type t = A | B of int
+                     let a = A
+                     let b n = assert (n &gt; 0); B n
+                   end
+</pre>Here, the <span class="font-tt">private</span> declaration ensures that in any value of type
+<span class="font-tt">M.t</span>, the argument to the <span class="font-tt">B</span> constructor is always a positive integer.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc100">7.9</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Recursive modules</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="s-recursive-modules"></a>
+<a name="@manual.kwd174"></a>
+<a name="@manual.kwd175"></a><br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">definition</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ ...</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">module</span></span> <span class="syntax-token"><span class="font-tt">rec</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-expr</span></span></span> 
+ &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span><span class="syntax-token">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-expr</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">specification</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ ...</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">module</span></span> <span class="syntax-token"><span class="font-tt">rec</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span></span>
+ &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span><span class="syntax-token">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span></span> }</td>
+</tr></tbody></table></div><br>
+Recursive module definitions, introduced by the 'module rec' ...'and' ... construction, generalize regular module definitions
+<span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-expr</span></span></span> and module specifications
+<span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span></span> by allowing the defining
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span> and the <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span> to refer recursively to the module
+identifiers being defined. A typical example of a recursive module
+definition is:
+<pre>    module rec A : sig
+                     type t = Leaf of string | Node of ASet.t
+                     val compare: t -&gt; t -&gt; int
+                   end
+                 = struct
+                     type t = Leaf of string | Node of ASet.t
+                     let compare t1 t2 =
+                       match (t1, t2) with
+                         (Leaf s1, Leaf s2) -&gt; Pervasives.compare s1 s2
+                       | (Leaf _, Node _) -&gt; 1
+                       | (Node _, Leaf _) -&gt; -1
+                       | (Node n1, Node n2) -&gt; ASet.compare n1 n2
+                   end
+        and ASet : Set.S with type elt = A.t
+                 = Set.Make(A)
+</pre>It can be given the following specification:
+<pre>    module rec A : sig
+                     type t = Leaf of string | Node of ASet.t
+                     val compare: t -&gt; t -&gt; int
+                   end
+        and ASet : Set.S with type elt = A.t
+</pre>
+This is an experimental extension of Objective Caml: the class of
+recursive definitions accepted, as well as its dynamic semantics are
+not final and subject to change in future releases.<br>
+<br>
+Currently, the compiler requires that all dependency cycles between
+the recursively-defined module identifiers go through at least one
+``safe'' module. A module is ``safe'' if all value definitions that
+it contains have function types <span class="nonterminal"><span class="font-it"><span class="font-tt">ty</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">ty</span></span></span><span size="2"><sub>2</sub></span>. Evaluation of a
+recursive module definition proceeds by building initial values for
+the safe modules involved, binding all (functional) values to
+<span class="syntax-token"><span class="font-tt">fun</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">x</span></span></span> <span class="font-tt">-&gt;</span> <span class="font-tt">raise</span> <span class="font-tt">Undefined_recursive_module</span></span>. The defining
+module expressions are then evaluated, and the initial values
+for the safe modules are replaced by the values thus computed. If a
+function component of a safe module is applied during this computation
+(which corresponds to an ill-founded recursive definition), the
+<span class="font-tt">Undefined_recursive_module</span> exception is raised.
+<br>
+<br>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual008.html">« manual008.html</a><a class="next" href="manual022.html">manual022.html »</a></div></section></div></body></html>

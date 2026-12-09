@@ -1,0 +1,35 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.09">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - The str library: regular expressions and string processing</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.11</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">The str library: regular expressions and string processing</a></li><li class="li-links">
+<a href="api/Str.html">Module <span class="font-tt">Str</span>: regular expressions and string processing</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter"><a name="htoc258">Chapter&nbsp;23</a>&nbsp;&nbsp;The str library: regular expressions and string processing</h1><p>The <span class="font-tt">str</span> library provides high-level string processing functions,
+some based on regular expressions. It is intended to support the kind
+of file processing that is usually performed with scripting languages
+such as <span class="font-tt">awk</span>, <span class="font-tt">perl</span> or <span class="font-tt">sed</span>.</p><p>Programs that use the <span class="font-tt">str</span> library must be linked as follows:
+</p><pre>        ocamlc <span class="font-it">other options</span> str.cma <span class="font-it">other files</span>
+        ocamlopt <span class="font-it">other options</span> str.cmxa <span class="font-it">other files</span>
+</pre><p>
+For interactive use of the <span class="font-tt">str</span> library, do:
+</p><pre>        ocamlmktop -o mytop str.cma
+        ./mytop
+</pre><p>
+or (if dynamic linking of C libraries is supported on your platform),
+start <span class="font-tt">ocaml</span> and type <span class="font-tt">#load "str.cma";;</span>.</p><ul class="ftoc2"><li class="li-links">
+<a href="api/Str.html">Module <span class="font-tt">Str</span>: regular expressions and string processing</a>
+</li></ul>
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual036.html">« library: arbitrary-precision rational arithmetic</a><a class="next" href="manual038.html">library »</a></div></section></div></body></html>

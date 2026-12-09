@@ -1,45 +1,42 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.32">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>Chapter 33  The bigarray library</title>
-</head>
-<body>
-<a href="libdynlink.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="manual071.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
-<h1 class="chapter" id="sec575">Chapter 33  The bigarray library</h1>
-<p>The <span class="c003">bigarray</span> library has now been integrated into OCaml’s standard
-library.</p><p>The <span class="c003">bigarray</span> functionality may now be found in the standard library
-<a href="libref/Bigarray.html"><span class="c003">Bigarray</span> module</a>,
-except for the <span class="c003">map_file</span> function which is now
+<title>OCaml - Chapter&nbsp;33&nbsp;&nbsp;The bigarray library</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.10</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Chapter&nbsp;33&nbsp;&nbsp;The bigarray library</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter" id="sec575">Chapter&nbsp;33&nbsp;&nbsp;The bigarray library</h1>
+<p>The <span class="font-tt">bigarray</span> library has now been integrated into OCaml’s standard
+library.</p><p>The <span class="font-tt">bigarray</span> functionality may now be found in the standard library
+<a href="api/Bigarray.html"><span class="font-tt">Bigarray</span> module</a>,
+except for the <span class="font-tt">map_file</span> function which is now
 part of the <a href="libunix.html#c%3Aunix">Unix library</a>. The documentation has
-been integrated into the documentation for the standard library.</p><p>The legacy <span class="c003">bigarray</span> library bundled with the compiler is a
+been integrated into the documentation for the standard library.</p><p>The legacy <span class="font-tt">bigarray</span> library bundled with the compiler is a
 compatibility library with exactly the same interface as before,
-i.e. with <span class="c003">map_file</span> included.</p><p>We strongly recommend that you port your code to use the standard
+i.e. with <span class="font-tt">map_file</span> included.</p><p>We strongly recommend that you port your code to use the standard
 library version instead, as the changes required are minimal.</p><p>If you choose to use the compatibility library, you must link your
 programs as follows:
-</p><pre>
-        ocamlc <span class="c009">other options</span> bigarray.cma <span class="c009">other files</span>
-        ocamlopt <span class="c009">other options</span> bigarray.cmxa <span class="c009">other files</span>
+</p><pre>        ocamlc <span class="font-it">other options</span> bigarray.cma <span class="font-it">other files</span>
+        ocamlopt <span class="font-it">other options</span> bigarray.cmxa <span class="font-it">other files</span>
 </pre><p>
-For interactive use of the <span class="c003">bigarray</span> compatibility library, do:
-</p><pre>
-        ocamlmktop -o mytop bigarray.cma
+For interactive use of the <span class="font-tt">bigarray</span> compatibility library, do:
+</p><pre>        ocamlmktop -o mytop bigarray.cma
         ./mytop
 </pre><p>
 or (if dynamic linking of C libraries is supported on your platform),
-start <span class="c003">ocaml</span> and type <span class="c003">#load "bigarray.cma";;</span>.
+start <span class="font-tt">ocaml</span> and type <span class="font-tt">#load "bigarray.cma";;</span>.
 </p>
-<hr>
-<a href="libdynlink.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="manual071.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="libdynlink.html">« library: dynamic loading and linking of object files</a><a class="next" href="manual071.html">manual071.html »</a></div></section></div></body></html>

@@ -1,43 +1,58 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.32">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>Chapter 3  Objects in OCaml</title>
-</head>
-<body>
-<a href="moduleexamples.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="lablexamples.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
-<h1 class="chapter" id="sec26">Chapter 3  Objects in OCaml</h1>
+<title>OCaml - Chapter&nbsp;3&nbsp;&nbsp;Objects in OCaml</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.09</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Chapter&nbsp;3&nbsp;&nbsp;Objects in OCaml</a></li><li><a href="objectexamples.html#sec27">3.1&nbsp;&nbsp;Classes and objects</a>
+</li><li><a href="objectexamples.html#sec28">3.2&nbsp;&nbsp;Immediate objects</a>
+</li><li><a href="objectexamples.html#sec29">3.3&nbsp;&nbsp;Reference to self</a>
+</li><li><a href="objectexamples.html#sec30">3.4&nbsp;&nbsp;Initializers</a>
+</li><li><a href="objectexamples.html#sec31">3.5&nbsp;&nbsp;Virtual methods</a>
+</li><li><a href="objectexamples.html#sec32">3.6&nbsp;&nbsp;Private methods</a>
+</li><li><a href="objectexamples.html#sec33">3.7&nbsp;&nbsp;Class interfaces</a>
+</li><li><a href="objectexamples.html#sec34">3.8&nbsp;&nbsp;Inheritance</a>
+</li><li><a href="objectexamples.html#sec35">3.9&nbsp;&nbsp;Multiple inheritance</a>
+</li><li><a href="objectexamples.html#sec36">3.10&nbsp;&nbsp;Parameterized classes</a>
+</li><li><a href="objectexamples.html#sec37">3.11&nbsp;&nbsp;Polymorphic methods</a>
+</li><li><a href="objectexamples.html#sec38">3.12&nbsp;&nbsp;Using coercions</a>
+</li><li><a href="objectexamples.html#sec39">3.13&nbsp;&nbsp;Functional objects</a>
+</li><li><a href="objectexamples.html#sec40">3.14&nbsp;&nbsp;Cloning objects</a>
+</li><li><a href="objectexamples.html#sec41">3.15&nbsp;&nbsp;Recursive classes</a>
+</li><li><a href="objectexamples.html#sec42">3.16&nbsp;&nbsp;Binary methods</a>
+</li><li><a href="objectexamples.html#sec43">3.17&nbsp;&nbsp;Friends</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter" id="sec26">Chapter&nbsp;3&nbsp;&nbsp;Objects in OCaml</h1>
 <ul>
-<li><a href="objectexamples.html#sec27">3.1  Classes and objects</a>
-</li><li><a href="objectexamples.html#sec28">3.2  Immediate objects</a>
-</li><li><a href="objectexamples.html#sec29">3.3  Reference to self</a>
-</li><li><a href="objectexamples.html#sec30">3.4  Initializers</a>
-</li><li><a href="objectexamples.html#sec31">3.5  Virtual methods</a>
-</li><li><a href="objectexamples.html#sec32">3.6  Private methods</a>
-</li><li><a href="objectexamples.html#sec33">3.7  Class interfaces</a>
-</li><li><a href="objectexamples.html#sec34">3.8  Inheritance</a>
-</li><li><a href="objectexamples.html#sec35">3.9  Multiple inheritance</a>
-</li><li><a href="objectexamples.html#sec36">3.10  Parameterized classes</a>
-</li><li><a href="objectexamples.html#sec37">3.11  Polymorphic methods</a>
-</li><li><a href="objectexamples.html#sec38">3.12  Using coercions</a>
-</li><li><a href="objectexamples.html#sec39">3.13  Functional objects</a>
-</li><li><a href="objectexamples.html#sec40">3.14  Cloning objects</a>
-</li><li><a href="objectexamples.html#sec41">3.15  Recursive classes</a>
-</li><li><a href="objectexamples.html#sec42">3.16  Binary methods</a>
-</li><li><a href="objectexamples.html#sec43">3.17  Friends</a>
+<li><a href="objectexamples.html#sec27">3.1&nbsp;&nbsp;Classes and objects</a>
+</li><li><a href="objectexamples.html#sec28">3.2&nbsp;&nbsp;Immediate objects</a>
+</li><li><a href="objectexamples.html#sec29">3.3&nbsp;&nbsp;Reference to self</a>
+</li><li><a href="objectexamples.html#sec30">3.4&nbsp;&nbsp;Initializers</a>
+</li><li><a href="objectexamples.html#sec31">3.5&nbsp;&nbsp;Virtual methods</a>
+</li><li><a href="objectexamples.html#sec32">3.6&nbsp;&nbsp;Private methods</a>
+</li><li><a href="objectexamples.html#sec33">3.7&nbsp;&nbsp;Class interfaces</a>
+</li><li><a href="objectexamples.html#sec34">3.8&nbsp;&nbsp;Inheritance</a>
+</li><li><a href="objectexamples.html#sec35">3.9&nbsp;&nbsp;Multiple inheritance</a>
+</li><li><a href="objectexamples.html#sec36">3.10&nbsp;&nbsp;Parameterized classes</a>
+</li><li><a href="objectexamples.html#sec37">3.11&nbsp;&nbsp;Polymorphic methods</a>
+</li><li><a href="objectexamples.html#sec38">3.12&nbsp;&nbsp;Using coercions</a>
+</li><li><a href="objectexamples.html#sec39">3.13&nbsp;&nbsp;Functional objects</a>
+</li><li><a href="objectexamples.html#sec40">3.14&nbsp;&nbsp;Cloning objects</a>
+</li><li><a href="objectexamples.html#sec41">3.15&nbsp;&nbsp;Recursive classes</a>
+</li><li><a href="objectexamples.html#sec42">3.16&nbsp;&nbsp;Binary methods</a>
+</li><li><a href="objectexamples.html#sec43">3.17&nbsp;&nbsp;Friends</a>
 </li></ul>
 <p>
 <a id="c:objectexamples"></a>
 </p><p>
-<span class="c009">(Chapter written by Jérôme Vouillon, Didier Rémy and Jacques Garrigue)</span></p><p><br>
+</p><p><br>
 <br>
 </p><p>This chapter gives an overview of the object-oriented features of
 OCaml.</p><p>Note that the relationship between object, class and type in OCaml is
@@ -47,17 +62,17 @@ Object-oriented features are used much less frequently in OCaml than
 in those languages. OCaml has alternatives that are often more appropriate,
 such as modules and functors. Indeed, many OCaml programs do not use objects
 at all.</p>
-<h2 class="section" id="sec27">3.1  Classes and objects</h2>
+<h2 class="section" id="sec27">3.1&nbsp;&nbsp;Classes and objects</h2>
 <p>
-<a id="ss:classes-and-objects"></a></p><p>The class <span class="c003">point</span> below defines one instance variable <span class="c003">x</span> and two methods
-<span class="c003">get_x</span> and <span class="c003">move</span>. The initial value of the instance variable is <span class="c003">0</span>.
-The variable <span class="c003">x</span> is declared mutable, so the method <span class="c003">move</span> can change
+<a id="ss:classes-and-objects"></a></p><p>The class <span class="font-tt">point</span> below defines one instance variable <span class="font-tt">x</span> and two methods
+<span class="font-tt">get_x</span> and <span class="font-tt">move</span>. The initial value of the instance variable is <span class="font-tt">0</span>.
+The variable <span class="font-tt">x</span> is declared mutable, so the method <span class="font-tt">move</span> can change
 its value.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class point =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class point =
     object
       val mutable x = 0
       method get_x = x
@@ -68,52 +83,52 @@ its value.
 </div></pre>
 
 
-</div><p>We now create a new point <span class="c003">p</span>, instance of the <span class="c003">point</span> class.
+</div><p>We now create a new point <span class="font-tt">p</span>, instance of the <span class="font-tt">point</span> class.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let p = new point;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p = new point;;
 </div><div class="caml-output ok">val p : point = &lt;obj&gt;
 </div></pre>
 
 
 </div><p>
 
-Note that the type of <span class="c003">p</span> is <span class="c003">point</span>. This is an abbreviation
+Note that the type of <span class="font-tt">p</span> is <span class="font-tt">point</span>. This is an abbreviation
 automatically defined by the class definition above. It stands for the
-object type <span class="c003">&lt;get_x : int; move : int -&gt; unit&gt;</span>, listing the methods
-of class <span class="c003">point</span> along with their types.</p><p>We now invoke some methods of <span class="c003">p</span>:
+object type <span class="font-tt">&lt;get_x : int; move : int -&gt; unit&gt;</span>, listing the methods
+of class <span class="font-tt">point</span> along with their types.</p><p>We now invoke some methods of <span class="font-tt">p</span>:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> p#get_x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p#get_x;;
 </div><div class="caml-output ok">- : int = 0
 </div></pre>
 
-<pre><div class="caml-input"> p#move 3;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p#move 3;;
 </div><div class="caml-output ok">- : unit = ()
 </div></pre>
 
-<pre><div class="caml-input"> p#get_x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p#get_x;;
 </div><div class="caml-output ok">- : int = 3
 </div></pre>
 
 
 </div><p>The evaluation of the body of a class only takes place at object
 creation time. Therefore, in the following example, the instance
-variable <span class="c003">x</span> is initialized to different values for two different
+variable <span class="font-tt">x</span> is initialized to different values for two different
 objects.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let x0 = ref 0;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let x0 = ref 0;;
 </div><div class="caml-output ok">val x0 : int ref = {contents = 0}
 </div></pre>
 
-<pre><div class="caml-input"> class point =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class point =
     object
       val mutable x = incr x0; !x0
       method get_x = x
@@ -123,22 +138,22 @@ objects.
   object val mutable x : int method get_x : int method move : int -&gt; unit end
 </div></pre>
 
-<pre><div class="caml-input"> new point#get_x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> new point#get_x;;
 </div><div class="caml-output ok">- : int = 1
 </div></pre>
 
-<pre><div class="caml-input"> new point#get_x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> new point#get_x;;
 </div><div class="caml-output ok">- : int = 2
 </div></pre>
 
 
-</div><p>The class <span class="c003">point</span> can also be abstracted over the initial values of
-the <span class="c003">x</span> coordinate.
+</div><p>The class <span class="font-tt">point</span> can also be abstracted over the initial values of
+the <span class="font-tt">x</span> coordinate.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class point = fun x_init -&gt;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class point = fun x_init -&gt;
     object
       val mutable x = x_init
       method get_x = x
@@ -158,7 +173,7 @@ abbreviated as:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class point x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class point x_init =
     object
       val mutable x = x_init
       method get_x = x
@@ -172,32 +187,32 @@ abbreviated as:
 
 </div><p>
 
-An instance of the class <span class="c003">point</span> is now a function that expects an
+An instance of the class <span class="font-tt">point</span> is now a function that expects an
 initial parameter to create a point object:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> new point;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> new point;;
 </div><div class="caml-output ok">- : int -&gt; point = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> let p = new point 7;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p = new point 7;;
 </div><div class="caml-output ok">val p : point = &lt;obj&gt;
 </div></pre>
 
 
 </div><p>
 
-The parameter <span class="c003">x_init</span> is, of course, visible in the whole body of the
-definition, including methods. For instance, the method <span class="c003">get_offset</span>
+The parameter <span class="font-tt">x_init</span> is, of course, visible in the whole body of the
+definition, including methods. For instance, the method <span class="font-tt">get_offset</span>
 in the class below returns the position of the object relative to its
 initial position.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class point x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class point x_init =
     object
       val mutable x = x_init
       method get_x = x
@@ -225,7 +240,7 @@ as follows:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class adjusted_point x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class adjusted_point x_init =
     let origin = (x_init / 10) * 10 in
     object
       val mutable x = origin
@@ -246,15 +261,15 @@ as follows:
 
 </div><p>
 
-(One could also raise an exception if the <span class="c003">x_init</span> coordinate is not
+(One could also raise an exception if the <span class="font-tt">x_init</span> coordinate is not
 on the grid.) In fact, the same effect could here be obtained by
-calling the definition of class <span class="c003">point</span> with the value of the
-<span class="c003">origin</span>.
+calling the definition of class <span class="font-tt">point</span> with the value of the
+<span class="font-tt">origin</span>.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class adjusted_point x_init =  point ((x_init / 10) * 10);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class adjusted_point x_init =  point ((x_init / 10) * 10);;
 </div><div class="caml-output ok">class adjusted_point : int -&gt; point
 </div></pre>
 
@@ -267,7 +282,7 @@ a special allocation function:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let new_adjusted_point x_init = new point ((x_init / 10) * 10);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let new_adjusted_point x_init = new point ((x_init / 10) * 10);;
 </div><div class="caml-output ok">val new_adjusted_point : int -&gt; point = &lt;fun&gt;
 </div></pre>
 
@@ -281,7 +296,7 @@ languages. Several constructors can be defined this way to build objects of
 the same class but with different initialization patterns; an
 alternative is to use initializers, as described below in section
 <a href="#ss%3Ainitializers">3.4</a>.</p>
-<h2 class="section" id="sec28">3.2  Immediate objects</h2>
+<h2 class="section" id="sec28">3.2&nbsp;&nbsp;Immediate objects</h2>
 <p>
 <a id="ss:immediate-objects"></a></p><p>There is another, more direct way to create an object: create it
 without going through a class.</p><p>The syntax is exactly the same as for class expressions, but the
@@ -291,7 +306,7 @@ described in the rest of this section also apply to immediate objects.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let p =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p =
     object
       val mutable x = 0
       method get_x = x
@@ -300,15 +315,15 @@ described in the rest of this section also apply to immediate objects.
 </div><div class="caml-output ok">val p : &lt; get_x : int; move : int -&gt; unit &gt; = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> p#get_x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p#get_x;;
 </div><div class="caml-output ok">- : int = 0
 </div></pre>
 
-<pre><div class="caml-input"> p#move 3;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p#move 3;;
 </div><div class="caml-output ok">- : unit = ()
 </div></pre>
 
-<pre><div class="caml-input"> p#get_x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p#get_x;;
 </div><div class="caml-output ok">- : int = 3
 </div></pre>
 
@@ -320,7 +335,7 @@ environment.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let minmax x y =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let minmax x y =
     if x &lt; y then object method min = x method max = y end
     else object method min = y method max = x end;;
 </div><div class="caml-output ok">val minmax : 'a -&gt; 'a -&gt; &lt; max : 'a; min : 'a &gt; = &lt;fun&gt;
@@ -331,17 +346,17 @@ environment.
 are not abbreviated, and you cannot inherit from them. But these two
 weaknesses can be advantages in some situations, as we will see
 in sections <a href="#ss%3Areference-to-self">3.3</a> and <a href="#ss%3Aparameterized-classes">3.10</a>.</p>
-<h2 class="section" id="sec29">3.3  Reference to self</h2>
+<h2 class="section" id="sec29">3.3&nbsp;&nbsp;Reference to self</h2>
 <p>
 <a id="ss:reference-to-self"></a></p><p>A method or an initializer can invoke methods on self (that is,
 the current object). For that, self must be explicitly bound, here to
-the variable <span class="c003">s</span> (<span class="c003">s</span> could be any identifier, even though we will
-often choose the name <span class="c003">self</span>.)
+the variable <span class="font-tt">s</span> (<span class="font-tt">s</span> could be any identifier, even though we will
+often choose the name <span class="font-tt">self</span>.)
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class printable_point x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class printable_point x_init =
     object (s)
       val mutable x = x_init
       method get_x = x
@@ -358,33 +373,33 @@ often choose the name <span class="c003">self</span>.)
   end
 </div></pre>
 
-<pre><div class="caml-input"> let p = new printable_point 7;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p = new printable_point 7;;
 </div><div class="caml-output ok">val p : printable_point = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> p#print;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p#print;;
 </div><div class="caml-output ok">7- : unit = ()
 </div></pre>
 
 
 </div><p>
 
-Dynamically, the variable <span class="c003">s</span> is bound at the invocation of a method. In
-particular, when the class <span class="c003">printable_point</span> is inherited, the variable
-<span class="c003">s</span> will be correctly bound to the object of the subclass.</p><p>A common problem with self is that, as its type may be extended in
+Dynamically, the variable <span class="font-tt">s</span> is bound at the invocation of a method. In
+particular, when the class <span class="font-tt">printable_point</span> is inherited, the variable
+<span class="font-tt">s</span> will be correctly bound to the object of the subclass.</p><p>A common problem with self is that, as its type may be extended in
 subclasses, you cannot fix it in advance. Here is a simple example.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let ints = ref [];;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let ints = ref [];;
 </div><div class="caml-output ok">val ints : '_weak1 list ref = {contents = []}
 </div></pre>
 
-<pre><div class="caml-input"> class my_int =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class my_int =
     object (self)
       method n = 1
-      method register = ints := <U>self</U> :: !ints
+      method register = ints := <u>self</u> :: !ints
     end ;;
 </div><div class="caml-output error">Error: This expression has type &lt; n : int; register : 'a; .. &gt;
        but an expression was expected of type 'weak1
@@ -405,7 +420,7 @@ problem does not occur with them.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let my_int =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let my_int =
     object (self)
       method n = 1
       method register = ints := self :: !ints
@@ -415,7 +430,7 @@ problem does not occur with them.
 
 
 </div>
-<h2 class="section" id="sec30">3.4  Initializers</h2>
+<h2 class="section" id="sec30">3.4&nbsp;&nbsp;Initializers</h2>
 <p>
 <a id="ss:initializers"></a></p><p>Let-bindings within class definitions are evaluated before the object
 is constructed. It is also possible to evaluate an expression
@@ -426,7 +441,7 @@ access self and the instance variables.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class printable_point x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class printable_point x_init =
     let origin = (x_init / 10) * 10 in
     object (self)
       val mutable x = origin
@@ -445,7 +460,7 @@ access self and the instance variables.
   end
 </div></pre>
 
-<pre><div class="caml-input"> let p = new printable_point 17;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p = new printable_point 17;;
 </div><div class="caml-output ok">new point at 10
 val p : printable_point = &lt;obj&gt;
 </div></pre>
@@ -457,19 +472,19 @@ Initializers cannot be overridden. On the contrary, all initializers are
 evaluated sequentially.
 Initializers are particularly useful to enforce invariants.
 Another example can be seen in section <a href="advexamples.html#ss%3Abank-accounts">6.1</a>.</p>
-<h2 class="section" id="sec31">3.5  Virtual methods</h2>
+<h2 class="section" id="sec31">3.5&nbsp;&nbsp;Virtual methods</h2>
 <p>
 <a id="ss:virtual-methods"></a></p><p>It is possible to declare a method without actually defining it, using
-the keyword <span class="c003">virtual</span>. This method will be provided later in
+the keyword <span class="font-tt">virtual</span>. This method will be provided later in
 subclasses. A class containing virtual methods must be flagged
-<span class="c003">virtual</span>, and cannot be instantiated (that is, no object of this class
+<span class="font-tt">virtual</span>, and cannot be instantiated (that is, no object of this class
 can be created). It still defines type abbreviations (treating virtual methods
 as other methods.)
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class virtual abstract_point x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class virtual abstract_point x_init =
     object (self)
       method virtual get_x : int
       method get_offset = self#get_x - x_init
@@ -484,7 +499,7 @@ as other methods.)
   end
 </div></pre>
 
-<pre><div class="caml-input"> class point x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class point x_init =
     object
       inherit abstract_point x_init
       val mutable x = x_init
@@ -508,7 +523,7 @@ as with methods.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class virtual abstract_point2 =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class virtual abstract_point2 =
     object
       val mutable virtual x : int
       method move d = x &lt;- x + d
@@ -517,7 +532,7 @@ as with methods.
   object val mutable virtual x : int method move : int -&gt; unit end
 </div></pre>
 
-<pre><div class="caml-input"> class point2 x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class point2 x_init =
     object
       inherit abstract_point2
       val mutable x = x_init
@@ -534,7 +549,7 @@ as with methods.
 
 
 </div>
-<h2 class="section" id="sec32">3.6  Private methods</h2>
+<h2 class="section" id="sec32">3.6&nbsp;&nbsp;Private methods</h2>
 <p>
 <a id="ss:private-methods"></a></p><p>Private methods are methods that do not appear in object interfaces.
 They can only be invoked from other methods of the same object.
@@ -542,7 +557,7 @@ They can only be invoked from other methods of the same object.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class restricted_point x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class restricted_point x_init =
     object (self)
       val mutable x = x_init
       method get_x = x
@@ -559,16 +574,16 @@ They can only be invoked from other methods of the same object.
   end
 </div></pre>
 
-<pre><div class="caml-input"> let p = new restricted_point 0;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p = new restricted_point 0;;
 </div><div class="caml-output ok">val p : restricted_point = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> <U>p</U>#move 10 ;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> <u>p</u>#move 10 ;;
 </div><div class="caml-output error">Error: This expression has type restricted_point
        It has no method move
 </div></pre>
 
-<pre><div class="caml-input"> p#bump;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p#bump;;
 </div><div class="caml-output ok">- : unit = ()
 </div></pre>
 
@@ -587,7 +602,7 @@ unless they are hidden by signature matching, as described below.</p><p>Private 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class point_again x =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class point_again x =
     object (self)
       inherit restricted_point x
       method virtual move : _
@@ -605,15 +620,15 @@ unless they are hidden by signature matching, as described below.</p><p>Private 
 
 </div><p>
 
-The annotation <span class="c003">virtual</span> here is only used to mention a method without
-providing its definition. Since we didn’t add the <span class="c003">private</span>
+The annotation <span class="font-tt">virtual</span> here is only used to mention a method without
+providing its definition. Since we didn’t add the <span class="font-tt">private</span>
 annotation, this makes the method public, keeping the original
 definition.</p><p>An alternative definition is
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class point_again x =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class point_again x =
     object (self : &lt; move : _; ..&gt; )
       inherit restricted_point x
     end;;
@@ -630,8 +645,8 @@ definition.</p><p>An alternative definition is
 
 </div><p>
 
-The constraint on self’s type is requiring a public <span class="c003">move</span> method, and
-this is sufficient to override <span class="c003">private</span>.</p><p>One could think that a private method should remain private in a subclass.
+The constraint on self’s type is requiring a public <span class="font-tt">move</span> method, and
+this is sufficient to override <span class="font-tt">private</span>.</p><p>One could think that a private method should remain private in a subclass.
 However, since the method is visible in a subclass, it is always possible
 to pick its code and define a method of the same name that runs that
 code, so yet another (heavier) solution would be:
@@ -639,7 +654,7 @@ code, so yet another (heavier) solution would be:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class point_again x =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class point_again x =
     object
       inherit restricted_point x as super
       method move = super#move
@@ -656,8 +671,8 @@ code, so yet another (heavier) solution would be:
 
 
 </div><p>Of course, private methods can also be virtual. Then, the keywords must
-appear in this order <span class="c003">method private virtual</span>.</p>
-<h2 class="section" id="sec33">3.7  Class interfaces</h2>
+appear in this order <span class="font-tt">method private virtual</span>.</p>
+<h2 class="section" id="sec33">3.7&nbsp;&nbsp;Class interfaces</h2>
 <p>
 <a id="ss:class-interfaces"></a></p><p>Class interfaces are inferred from class definitions. They may also
 be defined directly and used to restrict the type of a class. Like class
@@ -666,7 +681,7 @@ declarations, they also define a new type abbreviation.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class type restricted_point_type =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class type restricted_point_type =
     object
       method get_x : int
       method bump : unit
@@ -675,7 +690,7 @@ declarations, they also define a new type abbreviation.
   object method bump : unit method get_x : int end
 </div></pre>
 
-<pre><div class="caml-input"> fun (x : restricted_point_type) -&gt; x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> fun (x : restricted_point_type) -&gt; x;;
 </div><div class="caml-output ok">- : restricted_point_type -&gt; restricted_point_type = &lt;fun&gt;
 </div></pre>
 
@@ -690,7 +705,7 @@ methods and virtual members, however, cannot.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class restricted_point' x = (restricted_point x : restricted_point_type);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class restricted_point' x = (restricted_point x : restricted_point_type);;
 </div><div class="caml-output ok">class restricted_point' : int -&gt; restricted_point_type
 </div></pre>
 
@@ -702,7 +717,7 @@ Or, equivalently:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class restricted_point' = (restricted_point : int -&gt; restricted_point_type);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class restricted_point' = (restricted_point : int -&gt; restricted_point_type);;
 </div><div class="caml-output ok">class restricted_point' : int -&gt; restricted_point_type
 </div></pre>
 
@@ -715,7 +730,7 @@ signature, and used to restrict the inferred signature of a module.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> module type POINT = sig
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module type POINT = sig
     class restricted_point' : int -&gt;
       object
         method get_x : int
@@ -729,7 +744,7 @@ signature, and used to restrict the inferred signature of a module.
   end
 </div></pre>
 
-<pre><div class="caml-input"> module Point : POINT = struct
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module Point : POINT = struct
     class restricted_point' = restricted_point
   end;;
 </div><div class="caml-output ok">module Point : POINT
@@ -737,17 +752,17 @@ signature, and used to restrict the inferred signature of a module.
 
 
 </div>
-<h2 class="section" id="sec34">3.8  Inheritance</h2>
+<h2 class="section" id="sec34">3.8&nbsp;&nbsp;Inheritance</h2>
 <p>
 <a id="ss:inheritance"></a></p><p>We illustrate inheritance by defining a class of colored points that
 inherits from the class of points. This class has all instance
-variables and all methods of class <span class="c003">point</span>, plus a new instance
-variable <span class="c003">c</span> and a new method <span class="c003">color</span>.
+variables and all methods of class <span class="font-tt">point</span>, plus a new instance
+variable <span class="font-tt">c</span> and a new method <span class="font-tt">color</span>.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class colored_point x (c : string) =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class colored_point x (c : string) =
     object
       inherit point x
       val c = c
@@ -766,11 +781,11 @@ variable <span class="c003">c</span> and a new method <span class="c003">color</
   end
 </div></pre>
 
-<pre><div class="caml-input"> let p' = new colored_point 5 "red";;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p' = new colored_point 5 "red";;
 </div><div class="caml-output ok">val p' : colored_point = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> p'#get_x, p'#color;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p'#get_x, p'#color;;
 </div><div class="caml-output ok">- : int * string = (5, "red")
 </div></pre>
 
@@ -778,19 +793,19 @@ variable <span class="c003">c</span> and a new method <span class="c003">color</
 </div><p>
 
 A point and a colored point have incompatible types, since a point has
-no method <span class="c003">color</span>. However, the function <span class="c003">get_x</span> below is a generic
-function applying method <span class="c003">get_x</span> to any object <span class="c003">p</span> that has this
+no method <span class="font-tt">color</span>. However, the function <span class="font-tt">get_x</span> below is a generic
+function applying method <span class="font-tt">get_x</span> to any object <span class="font-tt">p</span> that has this
 method (and possibly some others, which are represented by an ellipsis
 in the type). Thus, it applies to both points and colored points.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let get_succ_x p = p#get_x + 1;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let get_succ_x p = p#get_x + 1;;
 </div><div class="caml-output ok">val get_succ_x : &lt; get_x : int; .. &gt; -&gt; int = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> get_succ_x p + get_succ_x p';;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> get_succ_x p + get_succ_x p';;
 </div><div class="caml-output ok">- : int = 8
 </div></pre>
 
@@ -802,30 +817,30 @@ Methods need not be declared previously, as shown by the example:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let set_x p = p#set_x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let set_x p = p#set_x;;
 </div><div class="caml-output ok">val set_x : &lt; set_x : 'a; .. &gt; -&gt; 'a = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> let incr p = set_x p (get_succ_x p);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let incr p = set_x p (get_succ_x p);;
 </div><div class="caml-output ok">val incr : &lt; get_x : int; set_x : int -&gt; 'a; .. &gt; -&gt; 'a = &lt;fun&gt;
 </div></pre>
 
 
 </div>
-<h2 class="section" id="sec35">3.9  Multiple inheritance</h2>
+<h2 class="section" id="sec35">3.9&nbsp;&nbsp;Multiple inheritance</h2>
 <p>
 <a id="ss:multiple-inheritance"></a></p><p>Multiple inheritance is allowed. Only the last definition of a method
 is kept: the redefinition in a subclass of a method that was visible in
 the parent class overrides the definition in the parent class.
 Previous definitions of a method can be reused by binding the related
-ancestor. Below, <span class="c003">super</span> is bound to the ancestor <span class="c003">printable_point</span>.
-The name <span class="c003">super</span> is a pseudo value identifier that can only be used to
-invoke a super-class method, as in <span class="c003">super#print</span>.
+ancestor. Below, <span class="font-tt">super</span> is bound to the ancestor <span class="font-tt">printable_point</span>.
+The name <span class="font-tt">super</span> is a pseudo value identifier that can only be used to
+invoke a super-class method, as in <span class="font-tt">super#print</span>.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class printable_colored_point y c =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class printable_colored_point y c =
     object (self)
       val c = c
       method color = c
@@ -850,12 +865,12 @@ invoke a super-class method, as in <span class="c003">super#print</span>.
   end
 </div></pre>
 
-<pre><div class="caml-input"> let p' = new printable_colored_point 17 "red";;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p' = new printable_colored_point 17 "red";;
 </div><div class="caml-output ok">new point at (10, red)
 val p' : printable_colored_point = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> p'#print;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p'#print;;
 </div><div class="caml-output ok">(10, red)- : unit = ()
 </div></pre>
 
@@ -865,28 +880,28 @@ val p' : printable_colored_point = &lt;obj&gt;
 A private method that has been hidden in the parent class is no longer
 visible, and is thus not overridden. Since initializers are treated as
 private methods, all initializers along the class hierarchy are evaluated,
-in the order they are introduced.</p><p>Note that for clarity’s sake, the method <span class="c003">print</span> is explicitly marked as
-overriding another definition by annotating the <span class="c003">method</span> keyword with
-an exclamation mark <span class="c003">!</span>. If the method <span class="c003">print</span> were not overriding the
-<span class="c003">print</span> method of <span class="c003">printable_point</span>, the compiler would raise an error:
+in the order they are introduced.</p><p>Note that for clarity’s sake, the method <span class="font-tt">print</span> is explicitly marked as
+overriding another definition by annotating the <span class="font-tt">method</span> keyword with
+an exclamation mark <span class="font-tt">!</span>. If the method <span class="font-tt">print</span> were not overriding the
+<span class="font-tt">print</span> method of <span class="font-tt">printable_point</span>, the compiler would raise an error:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input">   object
-      <U>method! m = ()</U>
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>   object
+      <u>method! m = ()</u>
     end;;
 </div><div class="caml-output error">Error: The method `m' has no previous definition
 </div></pre>
 
 
 </div><p>This explicit overriding annotation also works
-for <span class="c003">val</span> and <span class="c003">inherit</span>:
+for <span class="font-tt">val</span> and <span class="font-tt">inherit</span>:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class another_printable_colored_point y c c' =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class another_printable_colored_point y c c' =
     object (self)
     inherit printable_point y
     inherit! printable_colored_point y c
@@ -908,7 +923,7 @@ for <span class="c003">val</span> and <span class="c003">inherit</span>:
 
 
 </div>
-<h2 class="section" id="sec36">3.10  Parameterized classes</h2>
+<h2 class="section" id="sec36">3.10&nbsp;&nbsp;Parameterized classes</h2>
 <p>
 <a id="ss:parameterized-classes"></a></p><p>Reference cells can be implemented as objects.
 The naive definition fails to typecheck:
@@ -916,12 +931,12 @@ The naive definition fails to typecheck:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> <U>class oref x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> <u>class oref x_init =
     object
       val mutable x = x_init
       method get = x
       method set y = x &lt;- y
-    end</U>;;
+    end</u>;;
 </div><div class="caml-output error">Error: Some type variables are unbound in this type:
          class oref :
            'a -&gt;
@@ -945,7 +960,7 @@ be defined by:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class oref (x_init:int) =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class oref (x_init:int) =
     object
       val mutable x = x_init
       method get = x
@@ -965,7 +980,7 @@ no such restriction.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let new_oref x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let new_oref x_init =
     object
       val mutable x = x_init
       method get = x
@@ -979,13 +994,13 @@ no such restriction.
 
 On the other hand, a class for polymorphic references must explicitly
 list the type parameters in its declaration. Class type parameters are
-listed between <span class="c003">[</span> and <span class="c003">]</span>. The type parameters must also be
+listed between <span class="font-tt">[</span> and <span class="font-tt">]</span>. The type parameters must also be
 bound somewhere in the class body by a type constraint.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['a] oref x_init =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a] oref x_init =
     object
       val mutable x = (x_init : 'a)
       method get = x
@@ -995,7 +1010,7 @@ bound somewhere in the class body by a type constraint.
   'a -&gt; object val mutable x : 'a method get : 'a method set : 'a -&gt; unit end
 </div></pre>
 
-<pre><div class="caml-input"> let r = new oref 1 in r#set 2; (r#get);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let r = new oref 1 in r#set 2; (r#get);;
 </div><div class="caml-output ok">- : int = 2
 </div></pre>
 
@@ -1004,12 +1019,12 @@ bound somewhere in the class body by a type constraint.
 
 The type parameter in the declaration may actually be constrained in the
 body of the class definition. In the class type, the actual value of
-the type parameter is displayed in the <span class="c003">constraint</span> clause.
+the type parameter is displayed in the <span class="font-tt">constraint</span> clause.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['a] oref_succ (x_init:'a) =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a] oref_succ (x_init:'a) =
     object
       val mutable x = x_init + 1
       method get = x
@@ -1030,13 +1045,13 @@ the type parameter is displayed in the <span class="c003">constraint</span> clau
 
 Let us consider a more complex example: define a circle, whose center
 may be any kind of point. We put an additional type
-constraint in method <span class="c003">move</span>, since no free variables must remain
+constraint in method <span class="font-tt">move</span>, since no free variables must remain
 unaccounted for by the class type parameters.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['a] circle (c : 'a) =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a] circle (c : 'a) =
     object
       val mutable center = c
       method center = center
@@ -1057,20 +1072,20 @@ unaccounted for by the class type parameters.
 
 </div><p>
 
-An alternate definition of <span class="c003">circle</span>, using a <span class="c003">constraint</span> clause in
-the class definition, is shown below. The type <span class="c003">#point</span> used below in
-the <span class="c003">constraint</span> clause is an abbreviation produced by the definition
-of class <span class="c003">point</span>. This abbreviation unifies with the type of any
-object belonging to a subclass of class <span class="c003">point</span>. It actually expands to
-<span class="c003">&lt; get_x : int; move : int -&gt; unit; .. &gt;</span>. This leads to the following
-alternate definition of <span class="c003">circle</span>, which has slightly stronger
-constraints on its argument, as we now expect <span class="c003">center</span> to have a
-method <span class="c003">get_x</span>.
+An alternate definition of <span class="font-tt">circle</span>, using a <span class="font-tt">constraint</span> clause in
+the class definition, is shown below. The type <span class="font-tt">#point</span> used below in
+the <span class="font-tt">constraint</span> clause is an abbreviation produced by the definition
+of class <span class="font-tt">point</span>. This abbreviation unifies with the type of any
+object belonging to a subclass of class <span class="font-tt">point</span>. It actually expands to
+<span class="font-tt">&lt; get_x : int; move : int -&gt; unit; .. &gt;</span>. This leads to the following
+alternate definition of <span class="font-tt">circle</span>, which has slightly stronger
+constraints on its argument, as we now expect <span class="font-tt">center</span> to have a
+method <span class="font-tt">get_x</span>.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['a] circle (c : 'a) =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a] circle (c : 'a) =
     object
       constraint 'a = #point
       val mutable center = c
@@ -1092,16 +1107,16 @@ method <span class="c003">get_x</span>.
 
 </div><p>
 
-The class <span class="c003">colored_circle</span> is a specialized version of class
-<span class="c003">circle</span> that requires the type of the center to unify with
-<span class="c003">#colored_point</span>, and adds a method <span class="c003">color</span>. Note that when specializing a
+The class <span class="font-tt">colored_circle</span> is a specialized version of class
+<span class="font-tt">circle</span> that requires the type of the center to unify with
+<span class="font-tt">#colored_point</span>, and adds a method <span class="font-tt">color</span>. Note that when specializing a
 parameterized class, the instance of type parameter must always be
-explicitly given. It is again written between <span class="c003">[</span> and <span class="c003">]</span>.
+explicitly given. It is again written between <span class="font-tt">[</span> and <span class="font-tt">]</span>.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['a] colored_circle c =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a] colored_circle c =
     object
       constraint 'a = #colored_point
       inherit ['a] circle c
@@ -1121,7 +1136,7 @@ explicitly given. It is again written between <span class="c003">[</span> and <s
 
 
 </div>
-<h2 class="section" id="sec37">3.11  Polymorphic methods</h2>
+<h2 class="section" id="sec37">3.11&nbsp;&nbsp;Polymorphic methods</h2>
 <p>
 <a id="ss:polymorphic-methods"></a></p><p>While parameterized classes may be polymorphic in their contents, they
 are not enough to allow polymorphism of method use.</p><p>A classical example is defining an iterator.
@@ -1129,11 +1144,11 @@ are not enough to allow polymorphism of method use.</p><p>A classical example is
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> List.fold_left;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> List.fold_left;;
 </div><div class="caml-output ok">- : ('a -&gt; 'b -&gt; 'a) -&gt; 'a -&gt; 'b list -&gt; 'a = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> class ['a] intlist (l : int list) =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a] intlist (l : int list) =
     object
       method empty = (l = [])
       method fold f (accu : 'a) = List.fold_left f accu l
@@ -1152,19 +1167,19 @@ does not work in practice.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let l = new intlist [1; 2; 3];;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let l = new intlist [1; 2; 3];;
 </div><div class="caml-output ok">val l : '_weak2 intlist = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> l#fold (fun x y -&gt; x+y) 0;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> l#fold (fun x y -&gt; x+y) 0;;
 </div><div class="caml-output ok">- : int = 6
 </div></pre>
 
-<pre><div class="caml-input"> l;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> l;;
 </div><div class="caml-output ok">- : int intlist = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> l#fold (fun s x -&gt; <U>s</U> ^ Int.to_string x ^ " ") "" ;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> l#fold (fun s x -&gt; <u>s</u> ^ Int.to_string x ^ " ") "" ;;
 </div><div class="caml-output error">Error: This expression has type int but an expression was expected of type
          string
 </div></pre>
@@ -1174,16 +1189,16 @@ does not work in practice.
 
 Our iterator works, as shows its first use for summation. However,
 since objects themselves are not polymorphic (only their constructors
-are), using the <span class="c003">fold</span> method fixes its type for this individual object.
+are), using the <span class="font-tt">fold</span> method fixes its type for this individual object.
 Our next attempt to use it as a string iterator fails.</p><p>The problem here is that quantification was wrongly located: it is
-not the class we want to be polymorphic, but the <span class="c003">fold</span> method.
+not the class we want to be polymorphic, but the <span class="font-tt">fold</span> method.
 This can be achieved by giving an explicitly polymorphic type in the
 method definition.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class intlist (l : int list) =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class intlist (l : int list) =
     object
       method empty = (l = [])
       method fold : 'a. ('a -&gt; int -&gt; 'a) -&gt; 'a -&gt; 'a =
@@ -1194,15 +1209,15 @@ method definition.
   object method empty : bool method fold : ('a -&gt; int -&gt; 'a) -&gt; 'a -&gt; 'a end
 </div></pre>
 
-<pre><div class="caml-input"> let l = new intlist [1; 2; 3];;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let l = new intlist [1; 2; 3];;
 </div><div class="caml-output ok">val l : intlist = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> l#fold (fun x y -&gt; x+y) 0;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> l#fold (fun x y -&gt; x+y) 0;;
 </div><div class="caml-output ok">- : int = 6
 </div></pre>
 
-<pre><div class="caml-input"> l#fold (fun s x -&gt; s ^ Int.to_string x ^ " ") "";;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> l#fold (fun s x -&gt; s ^ Int.to_string x ^ " ") "";;
 </div><div class="caml-output ok">- : string = "1 2 3 "
 </div></pre>
 
@@ -1213,7 +1228,7 @@ As you can see in the class type shown by the compiler, while
 polymorphic method types must be fully explicit in class definitions
 (appearing immediately after the method name), quantified type
 variables can be left implicit in class descriptions. Why require types
-to be explicit? The problem is that <span class="c003">(int -&gt; int -&gt; int) -&gt; int -&gt; int</span> would also be a valid type for <span class="c003">fold</span>, and it happens to be
+to be explicit? The problem is that <span class="font-tt">(int -&gt; int -&gt; int) -&gt; int -&gt; int</span> would also be a valid type for <span class="font-tt">fold</span>, and it happens to be
 incompatible with the polymorphic type we gave (automatic
 instantiation only works for toplevel types variables, not for inner
 quantifiers, where it becomes an undecidable problem.) So the compiler
@@ -1224,7 +1239,7 @@ Here is an example of method overriding.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class intlist_rev l =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class intlist_rev l =
     object
       inherit intlist l
       method! fold f accu = List.fold_left f accu (List.rev l)
@@ -1240,12 +1255,12 @@ The following idiom separates description and definition.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class type ['a] iterator =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class type ['a] iterator =
     object method fold : ('b -&gt; 'a -&gt; 'b) -&gt; 'b -&gt; 'b end;;
 </div>
 </pre>
 
-<pre><div class="caml-input"> class intlist' l =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class intlist' l =
     object (self : int #iterator)
       method empty = (l = [])
       method fold f accu = List.fold_left f accu l
@@ -1256,8 +1271,8 @@ The following idiom separates description and definition.
 
 </div><p>
 
-Note here the <span class="c003">(self : int #iterator)</span> idiom, which ensures that this
-object implements the interface <span class="c003">iterator</span>.</p><p>Polymorphic methods are called in exactly the same way as normal
+Note here the <span class="font-tt">(self : int #iterator)</span> idiom, which ensures that this
+object implements the interface <span class="font-tt">iterator</span>.</p><p>Polymorphic methods are called in exactly the same way as normal
 methods, but you should be aware of some limitations of type
 inference. Namely, a polymorphic method can only be called if its
 type is known at the call site. Otherwise, the method will be assumed
@@ -1266,11 +1281,11 @@ to be monomorphic, and given an incompatible type.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let sum lst = lst#fold (fun x y -&gt; x+y) 0;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let sum lst = lst#fold (fun x y -&gt; x+y) 0;;
 </div><div class="caml-output ok">val sum : &lt; fold : (int -&gt; int -&gt; int) -&gt; int -&gt; 'a; .. &gt; -&gt; 'a = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> sum <U>l</U> ;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> sum <u>l</u> ;;
 </div><div class="caml-output error">Error: This expression has type intlist
        but an expression was expected of type
          &lt; fold : (int -&gt; int -&gt; int) -&gt; int -&gt; 'a; .. &gt;
@@ -1286,7 +1301,7 @@ parameter.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let sum (lst : _ #iterator) = lst#fold (fun x y -&gt; x+y) 0;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let sum (lst : _ #iterator) = lst#fold (fun x y -&gt; x+y) 0;;
 </div><div class="caml-output ok">val sum : int #iterator -&gt; int = &lt;fun&gt;
 </div></pre>
 
@@ -1299,7 +1314,7 @@ Only occurrences of quantified variables are required.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let sum lst =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let sum lst =
     (lst : &lt; fold : 'a. ('a -&gt; _ -&gt; 'a) -&gt; 'a -&gt; 'a; .. &gt;)#fold (+) 0;;
 </div><div class="caml-output ok">val sum : &lt; fold : 'a. ('a -&gt; int -&gt; 'a) -&gt; 'a -&gt; 'a; .. &gt; -&gt; int = &lt;fun&gt;
 </div></pre>
@@ -1313,11 +1328,11 @@ class of their argument. This can be extended to methods.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class type point0 = object method get_x : int end;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class type point0 = object method get_x : int end;;
 </div><div class="caml-output ok">class type point0 = object method get_x : int end
 </div></pre>
 
-<pre><div class="caml-input"> class distance_point x =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class distance_point x =
     object
       inherit point x
       method distance : 'a. (#point0 as 'a) -&gt; int =
@@ -1334,7 +1349,7 @@ class of their argument. This can be extended to methods.
   end
 </div></pre>
 
-<pre><div class="caml-input"> let p = new distance_point 3 in
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p = new distance_point 3 in
   (p#distance (new point 8), p#distance (new colored_point 1 "blue"));;
 </div><div class="caml-output ok">- : int * int = (5, 2)
 </div></pre>
@@ -1342,15 +1357,15 @@ class of their argument. This can be extended to methods.
 
 </div><p>
 
-Note here the special syntax <span class="c003">(#point0 as 'a)</span> we have to use to
-quantify the extensible part of <span class="c003">#point0</span>. As for the variable binder,
+Note here the special syntax <span class="font-tt">(#point0 as 'a)</span> we have to use to
+quantify the extensible part of <span class="font-tt">#point0</span>. As for the variable binder,
 it can be omitted in class specifications. If you want polymorphism
 inside object field it must be quantified independently.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class multi_poly =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class multi_poly =
     object
       method m1 : 'a. (&lt; n1 : 'b. 'b -&gt; 'b; .. &gt; as 'a) -&gt; _ =
         fun o -&gt; o#n1 true, o#n1 "hello"
@@ -1367,44 +1382,44 @@ inside object field it must be quantified independently.
 
 </div><p>
 
-In method <span class="c003">m1</span>, <span class="c003">o</span> must be an object with at least a method <span class="c003">n1</span>,
-itself polymorphic. In method <span class="c003">m2</span>, the argument of <span class="c003">n2</span> and <span class="c003">x</span> must
-have the same type, which is quantified at the same level as <span class="c003">'a</span>.</p>
-<h2 class="section" id="sec38">3.12  Using coercions</h2>
+In method <span class="font-tt">m1</span>, <span class="font-tt">o</span> must be an object with at least a method <span class="font-tt">n1</span>,
+itself polymorphic. In method <span class="font-tt">m2</span>, the argument of <span class="font-tt">n2</span> and <span class="font-tt">x</span> must
+have the same type, which is quantified at the same level as <span class="font-tt">'a</span>.</p>
+<h2 class="section" id="sec38">3.12&nbsp;&nbsp;Using coercions</h2>
 <p>
 <a id="ss:using-coercions"></a></p><p>Subtyping is never implicit. There are, however, two ways to perform
 subtyping. The most general construction is fully explicit: both the
 domain and the codomain of the type coercion must be given.</p><p>We have seen that points and colored points have incompatible types.
 For instance, they cannot be mixed in the same list. However, a
-colored point can be coerced to a point, hiding its <span class="c003">color</span> method:
+colored point can be coerced to a point, hiding its <span class="font-tt">color</span> method:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let colored_point_to_point cp = (cp : colored_point :&gt; point);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let colored_point_to_point cp = (cp : colored_point :&gt; point);;
 </div><div class="caml-output ok">val colored_point_to_point : colored_point -&gt; point = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> let p = new point 3 and q = new colored_point 4 "blue";;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p = new point 3 and q = new colored_point 4 "blue";;
 </div><div class="caml-output ok">val p : point = &lt;obj&gt;
 val q : colored_point = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> let l = [p; (colored_point_to_point q)];;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let l = [p; (colored_point_to_point q)];;
 </div><div class="caml-output ok">val l : point list = [&lt;obj&gt;; &lt;obj&gt;]
 </div></pre>
 
 
 </div><p>
 
-An object of type <span class="c003">t</span> can be seen as an object of type <span class="c003">t'</span>
-only if <span class="c003">t</span> is a subtype of <span class="c003">t'</span>. For instance, a point cannot be
+An object of type <span class="font-tt">t</span> can be seen as an object of type <span class="font-tt">t'</span>
+only if <span class="font-tt">t</span> is a subtype of <span class="font-tt">t'</span>. For instance, a point cannot be
 seen as a colored point.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> <U>(p : point :&gt; colored_point)</U>;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> <u>(p : point :&gt; colored_point)</u>;;
 </div><div class="caml-output error">Error: Type point = &lt; get_offset : int; get_x : int; move : int -&gt; unit &gt;
        is not a subtype of
          colored_point =
@@ -1432,49 +1447,49 @@ define:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let to_point cp = (cp :&gt; point);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let to_point cp = (cp :&gt; point);;
 </div><div class="caml-output ok">val to_point : #point -&gt; point = &lt;fun&gt;
 </div></pre>
 
 
 </div><p>
 
-In this case, the function <span class="c003">colored_point_to_point</span> is an instance of the
-function <span class="c003">to_point</span>. This is not always true, however. The fully
+In this case, the function <span class="font-tt">colored_point_to_point</span> is an instance of the
+function <span class="font-tt">to_point</span>. This is not always true, however. The fully
 explicit coercion is more precise and is sometimes unavoidable.
 Consider, for example, the following class:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class c0 = object method m = {&lt; &gt;} method n = 0 end;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class c0 = object method m = {&lt; &gt;} method n = 0 end;;
 </div><div class="caml-output ok">class c0 : object ('a) method m : 'a method n : int end
 </div></pre>
 
 
 </div><p>
 
-The object type <span class="c003">c0</span> is an abbreviation for <span class="c003">&lt;m : 'a; n : int&gt; as 'a</span>.
+The object type <span class="font-tt">c0</span> is an abbreviation for <span class="font-tt">&lt;m : 'a; n : int&gt; as 'a</span>.
 Consider now the type declaration:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class type c1 =  object method m : c1 end;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class type c1 =  object method m : c1 end;;
 </div><div class="caml-output ok">class type c1 = object method m : c1 end
 </div></pre>
 
 
 </div><p>
 
-The object type <span class="c003">c1</span> is an abbreviation for the type <span class="c003">&lt;m : 'a&gt; as 'a</span>.
-The coercion from an object of type <span class="c003">c0</span> to an object of type <span class="c003">c1</span> is
+The object type <span class="font-tt">c1</span> is an abbreviation for the type <span class="font-tt">&lt;m : 'a&gt; as 'a</span>.
+The coercion from an object of type <span class="font-tt">c0</span> to an object of type <span class="font-tt">c1</span> is
 correct:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> fun (x:c0) -&gt; (x : c0 :&gt; c1);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> fun (x:c0) -&gt; (x : c0 :&gt; c1);;
 </div><div class="caml-output ok">- : c0 -&gt; c1 = &lt;fun&gt;
 </div></pre>
 
@@ -1488,19 +1503,19 @@ Sometimes, a change in the class-type definition can also solve the problem
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class type c2 = object ('a) method m : 'a end;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class type c2 = object ('a) method m : 'a end;;
 </div><div class="caml-output ok">class type c2 = object ('a) method m : 'a end
 </div></pre>
 
-<pre><div class="caml-input"> fun (x:c0) -&gt; (x :&gt; c2);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> fun (x:c0) -&gt; (x :&gt; c2);;
 </div><div class="caml-output ok">- : c0 -&gt; c2 = &lt;fun&gt;
 </div></pre>
 
 
 </div><p>
 
-While class types <span class="c003">c1</span> and <span class="c003">c2</span> are different, both object types
-<span class="c003">c1</span> and <span class="c003">c2</span> expand to the same object type (same method names and types).
+While class types <span class="font-tt">c1</span> and <span class="font-tt">c2</span> are different, both object types
+<span class="font-tt">c1</span> and <span class="font-tt">c2</span> expand to the same object type (same method names and types).
 Yet, when the domain of a coercion is left implicit and its co-domain
 is an abbreviation of a known class type, then the class type, rather
 than the object type, is used to derive the coercion function. This
@@ -1511,49 +1526,49 @@ The type of a coercion can always be seen as below:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let to_c1 x = (x :&gt; c1);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let to_c1 x = (x :&gt; c1);;
 </div><div class="caml-output ok">val to_c1 : &lt; m : #c1; .. &gt; -&gt; c1 = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> let to_c2 x = (x :&gt; c2);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let to_c2 x = (x :&gt; c2);;
 </div><div class="caml-output ok">val to_c2 : #c2 -&gt; c2 = &lt;fun&gt;
 </div></pre>
 
 
 </div><p>
 
-Note the difference between these two coercions: in the case of <span class="c003">to_c2</span>,
+Note the difference between these two coercions: in the case of <span class="font-tt">to_c2</span>,
 the type
-<span class="c003">#c2 = &lt; m : 'a; .. &gt; as 'a</span> is polymorphically recursive (according
-to the explicit recursion in the class type of <span class="c003">c2</span>); hence the
-success of applying this coercion to an object of class <span class="c003">c0</span>.
-On the other hand, in the first case, <span class="c003">c1</span> was only expanded and
-unrolled twice to obtain <span class="c003">&lt; m : &lt; m : c1; .. &gt;; .. &gt;</span> (remember <span class="c003">#c1 = &lt; m : c1; .. &gt;</span>), without introducing recursion.
-You may also note that the type of <span class="c003">to_c2</span> is <span class="c003">#c2 -&gt; c2</span> while
-the type of <span class="c003">to_c1</span> is more general than <span class="c003">#c1 -&gt; c1</span>. This is not always true,
-since there are class types for which some instances of <span class="c003">#c</span> are not subtypes
-of <span class="c003">c</span>, as explained in section <a href="#ss%3Abinary-methods">3.16</a>. Yet, for
-parameterless classes the coercion <span class="c003">(_ :&gt; c)</span> is always more general than
-<span class="c003">(_ : #c :&gt; c)</span>.
+<span class="font-tt">#c2 = &lt; m : 'a; .. &gt; as 'a</span> is polymorphically recursive (according
+to the explicit recursion in the class type of <span class="font-tt">c2</span>); hence the
+success of applying this coercion to an object of class <span class="font-tt">c0</span>.
+On the other hand, in the first case, <span class="font-tt">c1</span> was only expanded and
+unrolled twice to obtain <span class="font-tt">&lt; m : &lt; m : c1; .. &gt;; .. &gt;</span> (remember <span class="font-tt">#c1 = &lt; m : c1; .. &gt;</span>), without introducing recursion.
+You may also note that the type of <span class="font-tt">to_c2</span> is <span class="font-tt">#c2 -&gt; c2</span> while
+the type of <span class="font-tt">to_c1</span> is more general than <span class="font-tt">#c1 -&gt; c1</span>. This is not always true,
+since there are class types for which some instances of <span class="font-tt">#c</span> are not subtypes
+of <span class="font-tt">c</span>, as explained in section&nbsp;<a href="#ss%3Abinary-methods">3.16</a>. Yet, for
+parameterless classes the coercion <span class="font-tt">(_ :&gt; c)</span> is always more general than
+<span class="font-tt">(_ : #c :&gt; c)</span>.
 </p><p>A common problem may occur when one tries to define a coercion to a
-class <span class="c003">c</span> while defining class <span class="c003">c</span>. The problem is due to the type
+class <span class="font-tt">c</span> while defining class <span class="font-tt">c</span>. The problem is due to the type
 abbreviation not being completely defined yet, and so its subtypes are not
-clearly known. Then, a coercion <span class="c003">(_ :&gt; c)</span> or <span class="c003">(_ : #c :&gt; c)</span> is taken to be
+clearly known. Then, a coercion <span class="font-tt">(_ :&gt; c)</span> or <span class="font-tt">(_ : #c :&gt; c)</span> is taken to be
 the identity function, as in
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> function x -&gt; (x :&gt; 'a);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> function x -&gt; (x :&gt; 'a);;
 </div><div class="caml-output ok">- : 'a -&gt; 'a = &lt;fun&gt;
 </div></pre>
 
 
 </div><p>
 
-As a consequence, if the coercion is applied to <span class="c003">self</span>, as in the
-following example, the type of <span class="c003">self</span> is unified with the closed type
-<span class="c003">c</span> (a closed object type is an object type without ellipsis). This
+As a consequence, if the coercion is applied to <span class="font-tt">self</span>, as in the
+following example, the type of <span class="font-tt">self</span> is unified with the closed type
+<span class="font-tt">c</span> (a closed object type is an object type without ellipsis). This
 would constrain the type of self be closed and is thus rejected.
 Indeed, the type of self cannot be closed: this would prevent any
 further extension of the class. Therefore, a type error is generated
@@ -1563,11 +1578,11 @@ closed object type.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class c = object method m = 1 end
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class c = object method m = 1 end
   and d = object (self)
     inherit c
     method n = 2
-    method as_c = (<U>self</U> :&gt; c)
+    method as_c = (<u>self</u> :&gt; c)
   end;;
 </div><div class="caml-output error">Error: This expression cannot be coerced to type c = &lt; m : int &gt;; it has type
          &lt; as_c : c; m : int; n : int; .. &gt;
@@ -1585,7 +1600,7 @@ and properly typed.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class c = object (self) method m = (self :&gt; c) end;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class c = object (self) method m = (self :&gt; c) end;;
 </div><div class="caml-output ok">class c : object method m : c end
 </div></pre>
 
@@ -1598,11 +1613,11 @@ belonging to a class or its subclasses:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let all_c = ref [];;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let all_c = ref [];;
 </div><div class="caml-output ok">val all_c : '_weak3 list ref = {contents = []}
 </div></pre>
 
-<pre><div class="caml-input"> class c (m : int) =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class c (m : int) =
     object (self)
       method m = m
       initializer all_c := (self :&gt; c) :: !all_c
@@ -1619,33 +1634,33 @@ been weakened:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let rec lookup_obj obj = function [] -&gt; raise Not_found
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let rec lookup_obj obj = function [] -&gt; raise Not_found
     | obj' :: l -&gt;
        if (obj :&gt; &lt; &gt;) = (obj' :&gt; &lt; &gt;) then obj' else lookup_obj obj l ;;
 </div><div class="caml-output ok">val lookup_obj : &lt; .. &gt; -&gt; (&lt; .. &gt; as 'a) list -&gt; 'a = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> let lookup_c obj = lookup_obj obj !all_c;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let lookup_c obj = lookup_obj obj !all_c;;
 </div><div class="caml-output ok">val lookup_c : &lt; .. &gt; -&gt; &lt; m : int &gt; = &lt;fun&gt;
 </div></pre>
 
 
 </div><p>
 
-The type <span class="c003">&lt; m : int &gt;</span> we see here is just the expansion of <span class="c003">c</span>, due
+The type <span class="font-tt">&lt; m : int &gt;</span> we see here is just the expansion of <span class="font-tt">c</span>, due
 to the use of a reference; we have succeeded in getting back an object
-of type <span class="c003">c</span>.</p><p><br>
+of type <span class="font-tt">c</span>.</p><p><br>
 The previous coercion problem can often be avoided by first
 defining the abbreviation, using a class type:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class type c' = object method m : int end;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class type c' = object method m : int end;;
 </div><div class="caml-output ok">class type c' = object method m : int end
 </div></pre>
 
-<pre><div class="caml-input"> class c : c' = object method m = 1 end
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class c : c' = object method m = 1 end
   and d = object (self)
     inherit c
     method n = 2
@@ -1659,17 +1674,17 @@ and d : object method as_c : c' method m : int method n : int end
 </div><p>
 
 It is also possible to use a virtual class. Inheriting from this class
-simultaneously forces all methods of <span class="c003">c</span> to have the same
-type as the methods of <span class="c003">c'</span>.
+simultaneously forces all methods of <span class="font-tt">c</span> to have the same
+type as the methods of <span class="font-tt">c'</span>.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class virtual c' = object method virtual m : int end;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class virtual c' = object method virtual m : int end;;
 </div><div class="caml-output ok">class virtual c' : object method virtual m : int end
 </div></pre>
 
-<pre><div class="caml-input"> class c = object (self) inherit c' method m = 1 end;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class c = object (self) inherit c' method m = 1 end;;
 </div><div class="caml-output ok">class c : object method m : int end
 </div></pre>
 
@@ -1681,23 +1696,23 @@ One could think of defining the type abbreviation directly:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> type c' = &lt;m : int&gt;;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type c' = &lt;m : int&gt;;;
 </div>
 </pre>
 
 
 </div><p>
 
-However, the abbreviation <span class="c003">#c'</span> cannot be defined directly in a similar way.
+However, the abbreviation <span class="font-tt">#c'</span> cannot be defined directly in a similar way.
 It can only be defined by a class or a class-type definition.
-This is because a <span class="c003">#</span>-abbreviation carries an implicit anonymous
-variable <span class="c003">..</span> that cannot be explicitly named.
+This is because a <span class="font-tt">#</span>-abbreviation carries an implicit anonymous
+variable <span class="font-tt">..</span> that cannot be explicitly named.
 The closer you get to it is:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> type 'a c'_class = 'a constraint 'a = &lt; m : int; .. &gt;;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type 'a c'_class = 'a constraint 'a = &lt; m : int; .. &gt;;;
 </div>
 </pre>
 
@@ -1705,17 +1720,17 @@ The closer you get to it is:
 </div><p>
 
 with an extra type variable capturing the open object type.</p>
-<h2 class="section" id="sec39">3.13  Functional objects</h2>
+<h2 class="section" id="sec39">3.13&nbsp;&nbsp;Functional objects</h2>
 <p>
-<a id="ss:functional-objects"></a></p><p>It is possible to write a version of class <span class="c003">point</span> without assignments
-on the instance variables. The override construct <span class="c003">{&lt; ... &gt;}</span> returns a copy of
+<a id="ss:functional-objects"></a></p><p>It is possible to write a version of class <span class="font-tt">point</span> without assignments
+on the instance variables. The override construct <span class="font-tt">{&lt; ... &gt;}</span> returns a copy of
 “self” (that is, the current object), possibly changing the value of
 some instance variables.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class functional_point y =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class functional_point y =
     object
       val x = y
       method get_x = x
@@ -1732,40 +1747,40 @@ some instance variables.
   end
 </div></pre>
 
-<pre><div class="caml-input"> let p = new functional_point 7;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p = new functional_point 7;;
 </div><div class="caml-output ok">val p : functional_point = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> p#get_x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p#get_x;;
 </div><div class="caml-output ok">- : int = 7
 </div></pre>
 
-<pre><div class="caml-input"> (p#move 3)#get_x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> (p#move 3)#get_x;;
 </div><div class="caml-output ok">- : int = 10
 </div></pre>
 
-<pre><div class="caml-input"> (p#move_to 15)#get_x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> (p#move_to 15)#get_x;;
 </div><div class="caml-output ok">- : int = 15
 </div></pre>
 
-<pre><div class="caml-input"> p#get_x;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p#get_x;;
 </div><div class="caml-output ok">- : int = 7
 </div></pre>
 
 
 </div><p>
 
-As with records, the form <span class="c003">{&lt; x &gt;}</span> is an elided version of
-<span class="c003">{&lt; x = x &gt;}</span> which avoids the repetition of the instance variable name.
-Note that the type abbreviation <span class="c003">functional_point</span> is recursive, which can
-be seen in the class type of <span class="c003">functional_point</span>: the type of self is <span class="c003">'a</span>
-and <span class="c003">'a</span> appears inside the type of the method <span class="c003">move</span>.</p><p>The above definition of <span class="c003">functional_point</span> is not equivalent
+As with records, the form <span class="font-tt">{&lt; x &gt;}</span> is an elided version of
+<span class="font-tt">{&lt; x = x &gt;}</span> which avoids the repetition of the instance variable name.
+Note that the type abbreviation <span class="font-tt">functional_point</span> is recursive, which can
+be seen in the class type of <span class="font-tt">functional_point</span>: the type of self is <span class="font-tt">'a</span>
+and <span class="font-tt">'a</span> appears inside the type of the method <span class="font-tt">move</span>.</p><p>The above definition of <span class="font-tt">functional_point</span> is not equivalent
 to the following:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class bad_functional_point y =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class bad_functional_point y =
     object
       val x = y
       method get_x = x
@@ -1786,80 +1801,80 @@ to the following:
 </div><p>
 
 While objects of either class will behave the same, objects of their
-subclasses will be different. In a subclass of <span class="c003">bad_functional_point</span>,
-the method <span class="c003">move</span> will
+subclasses will be different. In a subclass of <span class="font-tt">bad_functional_point</span>,
+the method <span class="font-tt">move</span> will
 keep returning an object of the parent class. On the contrary, in a
-subclass of <span class="c003">functional_point</span>, the method <span class="c003">move</span> will return an
+subclass of <span class="font-tt">functional_point</span>, the method <span class="font-tt">move</span> will return an
 object of the subclass.</p><p>Functional update is often used in conjunction with binary methods
 as illustrated in section <a href="advexamples.html#module%3Astring">6.2.1</a>.</p>
-<h2 class="section" id="sec40">3.14  Cloning objects</h2>
+<h2 class="section" id="sec40">3.14&nbsp;&nbsp;Cloning objects</h2>
 <p>
 <a id="ss:cloning-objects"></a></p><p>Objects can also be cloned, whether they are functional or imperative.
-The library function <span class="c003">Oo.copy</span> makes a shallow copy of an object. That is,
+The library function <span class="font-tt">Oo.copy</span> makes a shallow copy of an object. That is,
 it returns a new object that has the same methods and instance
 variables as its argument. The
 instance variables are copied but their contents are shared.
 Assigning a new value to an instance variable of the copy (using a method
 call) will not affect instance variables of the original, and conversely.
 A deeper assignment (for example if the instance variable is a reference cell)
-will of course affect both the original and the copy.</p><p>The type of <span class="c003">Oo.copy</span> is the following:
+will of course affect both the original and the copy.</p><p>The type of <span class="font-tt">Oo.copy</span> is the following:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> Oo.copy;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> Oo.copy;;
 </div><div class="caml-output ok">- : (&lt; .. &gt; as 'a) -&gt; 'a = &lt;fun&gt;
 </div></pre>
 
 
 </div><p>
 
-The keyword <span class="c003">as</span> in that type binds the type variable <span class="c003">'a</span> to
-the object type <span class="c003">&lt; .. &gt;</span>. Therefore, <span class="c003">Oo.copy</span> takes an object with
+The keyword <span class="font-tt">as</span> in that type binds the type variable <span class="font-tt">'a</span> to
+the object type <span class="font-tt">&lt; .. &gt;</span>. Therefore, <span class="font-tt">Oo.copy</span> takes an object with
 any methods (represented by the ellipsis), and returns an object of
-the same type. The type of <span class="c003">Oo.copy</span> is different from type <span class="c003">&lt; .. &gt; -&gt; &lt; .. &gt;</span> as each ellipsis represents a different set of methods.
+the same type. The type of <span class="font-tt">Oo.copy</span> is different from type <span class="font-tt">&lt; .. &gt; -&gt; &lt; .. &gt;</span> as each ellipsis represents a different set of methods.
 Ellipsis actually behaves as a type variable.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let p = new point 5;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p = new point 5;;
 </div><div class="caml-output ok">val p : point = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> let q = Oo.copy p;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let q = Oo.copy p;;
 </div><div class="caml-output ok">val q : point = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> q#move 7; (p#get_x, q#get_x);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> q#move 7; (p#get_x, q#get_x);;
 </div><div class="caml-output ok">- : int * int = (5, 12)
 </div></pre>
 
 
 </div><p>
 
-In fact, <span class="c003">Oo.copy p</span> will behave as <span class="c003">p#copy</span> assuming that a public
-method <span class="c003">copy</span> with body <span class="c003">{&lt; &gt;}</span> has been defined in the class of <span class="c003">p</span>.</p><p>Objects can be compared using the generic comparison functions <span class="c003">=</span> and <span class="c003">&lt;&gt;</span>.
+In fact, <span class="font-tt">Oo.copy p</span> will behave as <span class="font-tt">p#copy</span> assuming that a public
+method <span class="font-tt">copy</span> with body <span class="font-tt">{&lt; &gt;}</span> has been defined in the class of <span class="font-tt">p</span>.</p><p>Objects can be compared using the generic comparison functions <span class="font-tt">=</span> and <span class="font-tt">&lt;&gt;</span>.
 Two objects are equal if and only if they are physically equal. In
 particular, an object and its copy are not equal.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let q = Oo.copy p;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let q = Oo.copy p;;
 </div><div class="caml-output ok">val q : point = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> p = q, p = p;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> p = q, p = p;;
 </div><div class="caml-output ok">- : bool * bool = (false, true)
 </div></pre>
 
 
 </div><p>
 
-Other generic comparisons such as (<span class="c003">&lt;</span>, <span class="c003">&lt;=</span>, ...) can also be used on
+Other generic comparisons such as (<span class="font-tt">&lt;</span>, <span class="font-tt">&lt;=</span>, ...) can also be used on
 objects. The
-relation <span class="c003">&lt;</span> defines an unspecified but strict ordering on objects. The
+relation <span class="font-tt">&lt;</span> defines an unspecified but strict ordering on objects. The
 ordering relationship between two objects is fixed once for all after the
 two objects have been created and it is not affected by mutation of fields.</p><p>Cloning and override have a non empty intersection.
 They are interchangeable when used within an object and without
@@ -1868,14 +1883,14 @@ overriding any field:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class copy =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class copy =
     object
       method copy = {&lt; &gt;}
     end;;
 </div><div class="caml-output ok">class copy : object ('a) method copy : 'a end
 </div></pre>
 
-<pre><div class="caml-input"> class copy =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class copy =
     object (self)
       method copy = Oo.copy self
     end;;
@@ -1886,13 +1901,13 @@ overriding any field:
 </div><p>
 
 Only the override can be used to actually override fields, and
-only the <span class="c003">Oo.copy</span> primitive can be used externally.</p><p>Cloning can also be used to provide facilities for saving and
+only the <span class="font-tt">Oo.copy</span> primitive can be used externally.</p><p>Cloning can also be used to provide facilities for saving and
 restoring the state of objects.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class backup =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class backup =
     object (self : 'mytype)
       val mutable copy = None
       method save = copy &lt;- Some {&lt; copy = None &gt;}
@@ -1915,7 +1930,7 @@ The backup facility can be added to any class by using multiple inheritance.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['a] backup_ref x = object inherit ['a] oref x inherit backup end;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a] backup_ref x = object inherit ['a] oref x inherit backup end;;
 </div><div class="caml-output ok">class ['a] backup_ref :
   'a -&gt;
   object ('b)
@@ -1928,11 +1943,11 @@ The backup facility can be added to any class by using multiple inheritance.
   end
 </div></pre>
 
-<pre><div class="caml-input"> let rec get p n = if n = 0 then p # get else get (p # restore) (n-1);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let rec get p n = if n = 0 then p # get else get (p # restore) (n-1);;
 </div><div class="caml-output ok">val get : (&lt; get : 'b; restore : 'a; .. &gt; as 'a) -&gt; int -&gt; 'b = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> let p = new backup_ref 0  in
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p = new backup_ref 0  in
   p # save; p # set 1; p # save; p # set 2;
   [get p 0; get p 1; get p 2; get p 3; get p 4];;
 </div><div class="caml-output ok">- : int list = [2; 1; 1; 1; 1]
@@ -1942,12 +1957,12 @@ The backup facility can be added to any class by using multiple inheritance.
 </div><p>
 
 We can define a variant of backup that retains all copies. (We also
-add a method <span class="c003">clear</span> to manually erase all copies.)
+add a method <span class="font-tt">clear</span> to manually erase all copies.)
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class backup =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class backup =
     object (self : 'mytype)
       val mutable copy = None
       method save = copy &lt;- Some {&lt; &gt;}
@@ -1966,7 +1981,7 @@ add a method <span class="c003">clear</span> to manually erase all copies.)
 
 </div><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['a] backup_ref x = object inherit ['a] oref x inherit backup end;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a] backup_ref x = object inherit ['a] oref x inherit backup end;;
 </div><div class="caml-output ok">class ['a] backup_ref :
   'a -&gt;
   object ('b)
@@ -1980,7 +1995,7 @@ add a method <span class="c003">clear</span> to manually erase all copies.)
   end
 </div></pre>
 
-<pre><div class="caml-input"> let p = new backup_ref 0  in
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let p = new backup_ref 0  in
   p # save; p # set 1; p # save; p # set 2;
   [get p 0; get p 1; get p 2; get p 3; get p 4];;
 </div><div class="caml-output ok">- : int list = [2; 1; 0; 0; 0]
@@ -1988,7 +2003,7 @@ add a method <span class="c003">clear</span> to manually erase all copies.)
 
 
 </div>
-<h2 class="section" id="sec41">3.15  Recursive classes</h2>
+<h2 class="section" id="sec41">3.15&nbsp;&nbsp;Recursive classes</h2>
 <p>
 <a id="ss:recursive-classes"></a></p><p>Recursive classes can be used to define objects whose types are
 mutually recursive.
@@ -1996,7 +2011,7 @@ mutually recursive.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class window =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class window =
     object
       val mutable top_widget = (None : widget option)
       method top_widget = top_widget
@@ -2017,20 +2032,20 @@ and widget : window -&gt; object val window : window method window : window end
 
 </div><p>
 
-Although their types are mutually recursive, the classes <span class="c003">widget</span> and
-<span class="c003">window</span> are themselves independent.</p>
-<h2 class="section" id="sec42">3.16  Binary methods</h2>
+Although their types are mutually recursive, the classes <span class="font-tt">widget</span> and
+<span class="font-tt">window</span> are themselves independent.</p>
+<h2 class="section" id="sec42">3.16&nbsp;&nbsp;Binary methods</h2>
 <p>
 <a id="ss:binary-methods"></a></p><p>A binary method is a method which takes an argument of the same type
-as self. The class <span class="c003">comparable</span> below is a template for classes with a
-binary method <span class="c003">leq</span> of type <span class="c003">'a -&gt; bool</span> where the type variable <span class="c003">'a</span>
-is bound to the type of self. Therefore, <span class="c003">#comparable</span> expands to <span class="c003">&lt; leq : 'a -&gt; bool; .. &gt; as 'a</span>. We see here that the binder <span class="c003">as</span> also
+as self. The class <span class="font-tt">comparable</span> below is a template for classes with a
+binary method <span class="font-tt">leq</span> of type <span class="font-tt">'a -&gt; bool</span> where the type variable <span class="font-tt">'a</span>
+is bound to the type of self. Therefore, <span class="font-tt">#comparable</span> expands to <span class="font-tt">&lt; leq : 'a -&gt; bool; .. &gt; as 'a</span>. We see here that the binder <span class="font-tt">as</span> also
 allows writing recursive types.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class virtual comparable =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class virtual comparable =
     object (_ : 'a)
       method virtual leq : 'a -&gt; bool
     end;;
@@ -2040,17 +2055,17 @@ allows writing recursive types.
 
 </div><p>
 
-We then define a subclass <span class="c003">money</span> of <span class="c003">comparable</span>. The class <span class="c003">money</span>
+We then define a subclass <span class="font-tt">money</span> of <span class="font-tt">comparable</span>. The class <span class="font-tt">money</span>
 simply wraps floats as comparable objects. We will extend it below with
-more operations. We have to use a type constraint on the class parameter <span class="c003">x</span>
-because the primitive <span class="c003">&lt;=</span> is a polymorphic function in
-OCaml. The <span class="c003">inherit</span> clause ensures that the type of objects
-of this class is an instance of <span class="c003">#comparable</span>.
+more operations. We have to use a type constraint on the class parameter <span class="font-tt">x</span>
+because the primitive <span class="font-tt">&lt;=</span> is a polymorphic function in
+OCaml. The <span class="font-tt">inherit</span> clause ensures that the type of objects
+of this class is an instance of <span class="font-tt">#comparable</span>.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class money (x : float) =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class money (x : float) =
     object
       inherit comparable
       val repr = x
@@ -2069,19 +2084,19 @@ of this class is an instance of <span class="c003">#comparable</span>.
 
 </div><p>
 
-Note that the type <span class="c003">money</span> is not a subtype of type
-<span class="c003">comparable</span>, as the self type appears in contravariant position
-in the type of method <span class="c003">leq</span>.
-Indeed, an object <span class="c003">m</span> of class <span class="c003">money</span> has a method <span class="c003">leq</span>
-that expects an argument of type <span class="c003">money</span> since it accesses
-its <span class="c003">value</span> method. Considering <span class="c003">m</span> of type <span class="c003">comparable</span> would allow a
-call to method <span class="c003">leq</span> on <span class="c003">m</span> with an argument that does not have a method
-<span class="c003">value</span>, which would be an error.</p><p>Similarly, the type <span class="c003">money2</span> below is not a subtype of type <span class="c003">money</span>.
+Note that the type <span class="font-tt">money</span> is not a subtype of type
+<span class="font-tt">comparable</span>, as the self type appears in contravariant position
+in the type of method <span class="font-tt">leq</span>.
+Indeed, an object <span class="font-tt">m</span> of class <span class="font-tt">money</span> has a method <span class="font-tt">leq</span>
+that expects an argument of type <span class="font-tt">money</span> since it accesses
+its <span class="font-tt">value</span> method. Considering <span class="font-tt">m</span> of type <span class="font-tt">comparable</span> would allow a
+call to method <span class="font-tt">leq</span> on <span class="font-tt">m</span> with an argument that does not have a method
+<span class="font-tt">value</span>, which would be an error.</p><p>Similarly, the type <span class="font-tt">money2</span> below is not a subtype of type <span class="font-tt">money</span>.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class money2 x =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class money2 x =
     object
       inherit money x
       method times k = {&lt; repr = k *. repr &gt;}
@@ -2100,16 +2115,16 @@ call to method <span class="c003">leq</span> on <span class="c003">m</span> with
 </div><p>
 
 It is however possible to define functions that manipulate objects of
-type either <span class="c003">money</span> or <span class="c003">money2</span>: the function <span class="c003">min</span>
+type either <span class="font-tt">money</span> or <span class="font-tt">money2</span>: the function <span class="font-tt">min</span>
 will return the minimum of any two objects whose type unifies with
-<span class="c003">#comparable</span>. The type of <span class="c003">min</span> is not the same as <span class="c003">#comparable -&gt; #comparable -&gt; #comparable</span>, as the abbreviation <span class="c003">#comparable</span> hides a
+<span class="font-tt">#comparable</span>. The type of <span class="font-tt">min</span> is not the same as <span class="font-tt">#comparable -&gt; #comparable -&gt; #comparable</span>, as the abbreviation <span class="font-tt">#comparable</span> hides a
 type variable (an ellipsis). Each occurrence of this abbreviation
 generates a new variable.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let min (x : #comparable) y =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let min (x : #comparable) y =
     if x#leq y then x else y;;
 </div><div class="caml-output ok">val min : (#comparable as 'a) -&gt; 'a -&gt; 'a = &lt;fun&gt;
 </div></pre>
@@ -2117,33 +2132,33 @@ generates a new variable.
 
 </div><p>
 
-This function can be applied to objects of type <span class="c003">money</span>
-or <span class="c003">money2</span>.
+This function can be applied to objects of type <span class="font-tt">money</span>
+or <span class="font-tt">money2</span>.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> (min (new money  1.3) (new money 3.1))#value;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> (min (new money  1.3) (new money 3.1))#value;;
 </div><div class="caml-output ok">- : float = 1.3
 </div></pre>
 
-<pre><div class="caml-input"> (min (new money2 5.0) (new money2 3.14))#value;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> (min (new money2 5.0) (new money2 3.14))#value;;
 </div><div class="caml-output ok">- : float = 3.14
 </div></pre>
 
 
 </div><p>More examples of binary methods can be found in sections
-<a href="advexamples.html#module%3Astring">6.2.1</a> and <a href="advexamples.html#module%3Aset">6.2.3</a>.</p><p>Note the use of override for method <span class="c003">times</span>.
-Writing <span class="c003">new money2 (k *. repr)</span> instead of <span class="c003">{&lt; repr = k *. repr &gt;}</span>
-would not behave well with inheritance: in a subclass <span class="c003">money3</span> of <span class="c003">money2</span>
-the <span class="c003">times</span> method would return an object of class <span class="c003">money2</span> but not of class
-<span class="c003">money3</span> as would be expected.</p><p>The class <span class="c003">money</span> could naturally carry another binary method. Here is a
+<a href="advexamples.html#module%3Astring">6.2.1</a> and <a href="advexamples.html#module%3Aset">6.2.3</a>.</p><p>Note the use of override for method <span class="font-tt">times</span>.
+Writing <span class="font-tt">new money2 (k *. repr)</span> instead of <span class="font-tt">{&lt; repr = k *. repr &gt;}</span>
+would not behave well with inheritance: in a subclass <span class="font-tt">money3</span> of <span class="font-tt">money2</span>
+the <span class="font-tt">times</span> method would return an object of class <span class="font-tt">money2</span> but not of class
+<span class="font-tt">money3</span> as would be expected.</p><p>The class <span class="font-tt">money</span> could naturally carry another binary method. Here is a
 direct definition:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class money x =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class money x =
     object (self : 'a)
       val repr = x
       method value = repr
@@ -2166,21 +2181,21 @@ direct definition:
 
 
 </div>
-<h2 class="section" id="sec43">3.17  Friends</h2>
+<h2 class="section" id="sec43">3.17&nbsp;&nbsp;Friends</h2>
 <p>
-<a id="ss:friends"></a></p><p>The above class <span class="c003">money</span> reveals a problem that often occurs with binary
+<a id="ss:friends"></a></p><p>The above class <span class="font-tt">money</span> reveals a problem that often occurs with binary
 methods. In order to interact with other objects of the same class, the
-representation of <span class="c003">money</span> objects must be revealed, using a method such as
-<span class="c003">value</span>. If we remove all binary methods (here <span class="c003">plus</span> and <span class="c003">leq</span>),
+representation of <span class="font-tt">money</span> objects must be revealed, using a method such as
+<span class="font-tt">value</span>. If we remove all binary methods (here <span class="font-tt">plus</span> and <span class="font-tt">leq</span>),
 the representation can easily be hidden inside objects by removing the method
-<span class="c003">value</span> as well. However, this is not possible as soon as some binary
+<span class="font-tt">value</span> as well. However, this is not possible as soon as some binary
 method requires access to the representation of objects of the same
 class (other than self).
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class safe_money x =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class safe_money x =
     object (self : 'a)
       val repr = x
       method print = print_float repr
@@ -2206,7 +2221,7 @@ visibility of the representation using the module system.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> module type MONEY =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module type MONEY =
     sig
       type t
       class c : float -&gt;
@@ -2222,7 +2237,7 @@ visibility of the representation using the module system.
 </div>
 </pre>
 
-<pre><div class="caml-input"> module Euro : MONEY =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module Euro : MONEY =
     struct
       type t = float
       class c x =
@@ -2248,9 +2263,10 @@ representation, while their representation should be hidden from the
 outside. The solution is always to define all friends in the same module,
 give access to the representation and use a signature constraint to make the
 representation abstract outside the module.</p>
-<hr>
-<a href="moduleexamples.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="lablexamples.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<span class="authors font-it">(Chapter written by Jérôme Vouillon, Didier Rémy and Jacques Garrigue)</span><div class="bottom-navigation"><a class="previous" href="moduleexamples.html">« system</a><a class="next" href="lablexamples.html">variants »</a></div></section></div></body></html>

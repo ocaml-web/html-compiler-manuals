@@ -1,0 +1,360 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.09">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - Classes</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>Caml language</nav><ul id="part-menu"><li><a href="manual008.html">Caml language</a></li><li><a href="manual021.html">extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.10</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Classes</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h2 class="section"><a name="htoc75">6.9</a>&nbsp;&nbsp;Classes</h2><p>Classes are defined using a small language, similar to the module
+language.</p><h3 class="subsection"><a name="htoc76">6.9.1</a>&nbsp;&nbsp;Class types</h3><p>Class types are the class-level equivalent of type expressions: they
+specify the general shape and type properties of classes.</p><p><a name="@manual.kwd59"></a>
+<a name="@manual.kwd60"></a>
+<a name="@manual.kwd61"></a>
+<a name="@manual.kwd62"></a>
+<a name="@manual.kwd63"></a>
+<a name="@manual.kwd64"></a>
+<a name="@manual.kwd65"></a>
+<a name="@manual.kwd66"></a>
+<a name="@manual.kwd67"></a></p><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-type"><span class="nonterminal">class-type</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="#class-body-type"><span class="nonterminal">class-body-type</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;[[<span class="syntax-token"><span class="font-tt">?</span></span>]<span class="font-it"><a href="manual011.html#label-name"><span class="nonterminal">label-name</span></a></span><span class="syntax-token"><span class="font-tt">:</span></span>]&nbsp;&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">-&gt;</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-body-type"><span class="nonterminal">class-body-type</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">object</span></span>&nbsp;[<span class="syntax-token"><span class="font-tt">(</span></span>&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">)</span></span>]&nbsp;&nbsp;{<span class="font-it"><a href="#class-field-spec"><span class="nonterminal">class-field-spec</span></a></span>}&nbsp;<span class="syntax-token"><span class="font-tt">end</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">[</span></span>&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>&nbsp;&nbsp;{<span class="syntax-token"><span class="font-tt">,</span></span>&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>}&nbsp;<span class="syntax-token"><span class="font-tt">]</span></span>&nbsp;&nbsp;<span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-field-spec"><span class="nonterminal">class-field-spec</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">inherit</span></span>&nbsp;<span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">val</span></span>&nbsp;[<span class="syntax-token"><span class="font-tt">mutable</span></span>]&nbsp;[<span class="syntax-token"><span class="font-tt">virtual</span></span>]&nbsp;<span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">method</span></span>&nbsp;[<span class="syntax-token"><span class="font-tt">private</span></span>]&nbsp;<span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;&nbsp;<span class="font-it"><a href="manual012.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">method</span></span>&nbsp;[<span class="syntax-token"><span class="font-tt">private</span></span>]&nbsp;<span class="syntax-token"><span class="font-tt">virtual</span></span>&nbsp;<span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;&nbsp;<span class="font-it"><a href="manual012.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">constraint</span></span>&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table><h4 class="subsubsection">Simple class expressions</h4><p>The expression <span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span> is equivalent to the class type bound to
+the name <span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span>. Similarly, the expression
+<span class="syntax-token"><span class="font-tt">[</span></span> <span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span><sub>1</sub> <span class="syntax-token"><span class="font-tt">,</span></span> … &nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a><sub>n</sub></span> <span class="syntax-token"><span class="font-tt">]</span></span> &nbsp;<span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span> is equivalent to
+the parametric class type bound to the name <span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span>, in which
+type parameters have been instanciated to respectively <span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span><sub>1</sub>,
+…<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a><sub>n</sub></span>.</p><h4 class="subsubsection">Class function type</h4><p>The class type expression <span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span> is the type of
+class functions (functions from values to classes) that take as
+argument a value of type <span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span> and return as result a class of
+type <span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span>.</p><h4 class="subsubsection">Class body type</h4><p>The class type expression
+<span class="syntax-token"><span class="font-tt">object</span></span> [<span class="syntax-token"><span class="font-tt">(</span></span> <span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span> <span class="syntax-token"><span class="font-tt">)</span></span>] &nbsp;{<span class="font-it"><a href="#class-field-spec"><span class="nonterminal">class-field-spec</span></a></span>} <span class="syntax-token"><span class="font-tt">end</span></span>
+is the type of a class body. It specifies its instance variables and
+methods. In this type, <span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span> is matched against the self type, therefore
+providing a binding for the self type.</p><p>A class body will match a class body type if it provides definitions
+for all the components specified in the class type, and these
+definitions meet the type requirements given in the class type.
+Furthermore, all methods either virtual or public present in the class
+body must also be present in the class type (on the other hand, some
+instance variables and concrete private methods may be omitted). A
+virtual method will match a concrete method, which makes it possible
+to forget its implementation. An immutable instance variable will match a
+mutable instance variable.</p><h4 class="subsubsection">Inheritance</h4><p><a name="@manual.kwd68"></a></p><p>The inheritance construct <span class="syntax-token"><span class="font-tt">inherit</span></span> <span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span> allows to include
+methods and instance variables from other classes types.
+The instance variable and method types from this class type are added
+into the current class type.</p><h4 class="subsubsection">Instance variable specification</h4><p><a name="@manual.kwd69"></a>
+<a name="@manual.kwd70"></a>
+<a name="@manual.kwd71"></a></p><p>A specification of an instance variable is written
+<span class="syntax-token"><span class="font-tt">val</span></span> [<span class="syntax-token"><span class="font-tt">mutable</span></span>] [<span class="syntax-token"><span class="font-tt">virtual</span></span>] <span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>, where
+<span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span>
+is the name of the instance variable and <span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span> its expected type.
+The flag <span class="syntax-token"><span class="font-tt">mutable</span></span> indicates whether this instance variable can be
+physically modified.
+The flag <span class="syntax-token"><span class="font-tt">virtual</span></span> indicates that this instance variable is not
+initialized. It can be initialized later through inheritance.</p><p>An instance variable specification will hide any previous
+specification of an instance variable of the same name.</p><h4 class="subsubsection">Method specification</h4><p>
+<a name="sec-methspec"></a></p><p><a name="@manual.kwd72"></a>
+<a name="@manual.kwd73"></a></p><p>The specification of a method is written
+<span class="syntax-token"><span class="font-tt">method</span></span> [<span class="syntax-token"><span class="font-tt">private</span></span>] <span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-it"><a href="manual012.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a></span>, where
+<span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span> is the name of the method and <span class="font-it"><a href="manual012.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a></span> its
+expected type, possibly polymorphic. The flag <span class="syntax-token"><span class="font-tt">private</span></span> indicates
+that the method cannot be accessed from outside the object.</p><p>The polymorphism may be left implicit in public method specifications:
+any type variable which is not bound to a class parameter and does not
+appear elsewhere inside the class specification will be assumed to be
+universal, and made polymorphic in the resulting method type.
+Writing an explicit polymorphic type will disable this behaviour.</p><p>Several specification for the same method must have compatible types.
+Any non-private specification of a method forces it to be public.</p><h4 class="subsubsection">Virtual method specification</h4><p><a name="@manual.kwd74"></a>
+<a name="@manual.kwd75"></a>
+<a name="@manual.kwd76"></a></p><p>Virtual method specification is written <span class="syntax-token"><span class="font-tt">method</span></span> [<span class="syntax-token"><span class="font-tt">private</span></span>]
+<span class="syntax-token"><span class="font-tt">virtual</span></span> <span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-it"><a href="manual012.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a></span>, where <span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span> is the
+name of the method and <span class="font-it"><a href="manual012.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a></span> its expected type.</p><h4 class="subsubsection">Constraints on type parameters</h4><p><a name="@manual.kwd77"></a></p><p>The construct <span class="syntax-token"><span class="font-tt">constraint</span></span> <span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span><sub>1</sub> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span><sub>2</sub> forces the two
+type expressions to be equals. This is typically used to specify type
+parameters: they can be that way be bound to a specified type
+expression.</p><h3 class="subsection"><a name="htoc77">6.9.2</a>&nbsp;&nbsp;Class expressions</h3><p>Class expressions are the class-level equivalent of value expressions:
+they evaluate to classes, thus providing implementations for the
+specifications expressed in class types.</p><p><a name="@manual.kwd78"></a>
+<a name="@manual.kwd79"></a>
+<a name="@manual.kwd80"></a>
+<a name="@manual.kwd81"></a>
+<a name="@manual.kwd82"></a>
+<a name="@manual.kwd83"></a>
+<a name="@manual.kwd84"></a>
+<a name="@manual.kwd85"></a>
+<a name="@manual.kwd86"></a>
+<a name="@manual.kwd87"></a>
+<a name="@manual.kwd88"></a>
+<a name="@manual.kwd89"></a>
+<a name="@manual.kwd90"></a>
+<a name="@manual.kwd91"></a>
+<a name="@manual.kwd92"></a>
+<a name="@manual.kwd93"></a></p><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-expr"><span class="nonterminal">class-expr</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">[</span></span>&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>&nbsp;&nbsp;{<span class="syntax-token"><span class="font-tt">,</span></span>&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>}&nbsp;<span class="syntax-token"><span class="font-tt">]</span></span>&nbsp;&nbsp;<span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">(</span></span>&nbsp;<span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">)</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">(</span></span>&nbsp;<span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">)</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span>&nbsp;&nbsp;{<span class="font-it"><a href="expr.html#argument"><span class="nonterminal">argument</span></a></span>}<sup>+</sup>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">fun</span></span>&nbsp;{<span class="font-it"><a href="expr.html#parameter"><span class="nonterminal">parameter</span></a></span>}<sup>+</sup>&nbsp;<span class="syntax-token"><span class="font-tt">-&gt;</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">let</span></span>&nbsp;[<span class="syntax-token"><span class="font-tt">rec</span></span>]&nbsp;<span class="font-it"><a href="expr.html#let-binding"><span class="nonterminal">let-binding</span></a></span>&nbsp;&nbsp;{<span class="syntax-token"><span class="font-tt">and</span></span>&nbsp;<span class="font-it"><a href="expr.html#let-binding"><span class="nonterminal">let-binding</span></a></span>}&nbsp;<span class="syntax-token"><span class="font-tt">in</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">object</span></span>&nbsp;[<span class="syntax-token"><span class="font-tt">(</span></span>&nbsp;<span class="font-it"><a href="patterns.html#pattern"><span class="nonterminal">pattern</span></a></span>&nbsp;&nbsp;[<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>]&nbsp;<span class="syntax-token"><span class="font-tt">)</span></span>]&nbsp;&nbsp;{&nbsp;<span class="font-it"><a href="#class-field"><span class="nonterminal">class-field</span></a></span>&nbsp;}&nbsp;<span class="syntax-token"><span class="font-tt">end</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-field"><span class="nonterminal">class-field</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">inherit</span></span>&nbsp;<span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span>&nbsp;&nbsp;[<span class="syntax-token"><span class="font-tt">as</span></span>&nbsp;<span class="font-it"><a href="manual011.html#value-name"><span class="nonterminal">value-name</span></a></span>]
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">val</span></span>&nbsp;[<span class="syntax-token"><span class="font-tt">mutable</span></span>]&nbsp;<span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span>&nbsp;&nbsp;[<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>]&nbsp;<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;&nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">val</span></span>&nbsp;[<span class="syntax-token"><span class="font-tt">mutable</span></span>]&nbsp;<span class="syntax-token"><span class="font-tt">virtual</span></span>&nbsp;<span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">method</span></span>&nbsp;[<span class="syntax-token"><span class="font-tt">private</span></span>]&nbsp;<span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span>&nbsp;&nbsp;{<span class="font-it"><a href="expr.html#parameter"><span class="nonterminal">parameter</span></a></span>}&nbsp;&nbsp;[<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>]&nbsp;<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;&nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">method</span></span>&nbsp;[<span class="syntax-token"><span class="font-tt">private</span></span>]&nbsp;<span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;&nbsp;<span class="font-it"><a href="manual012.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;&nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">method</span></span>&nbsp;[<span class="syntax-token"><span class="font-tt">private</span></span>]&nbsp;<span class="syntax-token"><span class="font-tt">virtual</span></span>&nbsp;<span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;&nbsp;<span class="font-it"><a href="manual012.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">constraint</span></span>&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">initializer</span></span>&nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table><h4 class="subsubsection">Simple class expressions</h4><p>The expression <span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span> evaluates to the class bound to the name
+<span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span>. Similarly, the expression
+<span class="syntax-token"><span class="font-tt">[</span></span> <span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span><sub>1</sub> <span class="syntax-token"><span class="font-tt">,</span></span> … &nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a><sub>n</sub></span> <span class="syntax-token"><span class="font-tt">]</span></span> &nbsp;<span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span>
+evaluates to the parametric class bound to the name <span class="font-it"><a href="manual011.html#class-path"><span class="nonterminal">class-path</span></a></span>,
+in which type parameters have been instanciated to respectively
+<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span><sub>1</sub>, …<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a><sub>n</sub></span>.</p><p>The expression <span class="syntax-token"><span class="font-tt">(</span></span> <span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span> <span class="syntax-token"><span class="font-tt">)</span></span> evaluates to the same module as
+<span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span>.</p><p>The expression <span class="syntax-token"><span class="font-tt">(</span></span> <span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span> <span class="syntax-token"><span class="font-tt">)</span></span> checks that
+<span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span> match the type of <span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span> (that is, that the
+implementation <span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span> meets the type specification
+<span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span>). The whole expression evaluates to the same class as
+<span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span>, except that all components not specified in
+<span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span> are hidden and can no longer be accessed.</p><h4 class="subsubsection">Class application</h4><p>Class application is denoted by juxtaposition of (possibly labeled)
+expressions. Evaluation works as for expression application.</p><h4 class="subsubsection">Class function</h4><p>The expression <span class="syntax-token"><span class="font-tt">fun</span></span> [[<span class="syntax-token"><span class="font-tt">?</span></span>]<span class="font-it"><a href="manual011.html#label-name"><span class="nonterminal">label-name</span></a></span><span class="syntax-token"><span class="font-tt">:</span></span>]&nbsp;<span class="font-it"><a href="patterns.html#pattern"><span class="nonterminal">pattern</span></a></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span> evaluates
+to a function from values to classes.
+When this function is applied to a value <span class="font-it">v</span>, this value is
+matched against the pattern <span class="font-it"><a href="patterns.html#pattern"><span class="nonterminal">pattern</span></a></span> and the result is the result of
+the evaluation of <span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span> in the extended environment.</p><p>Conversion from functions with default values to functions with
+patterns only works identically for class functions as for normal
+functions.</p><p>The expression
+</p><div class="center">
+<span class="syntax-token"><span class="font-tt">fun</span></span> <span class="font-it"><a href="expr.html#parameter"><span class="nonterminal">parameter</span></a></span><sub>1</sub> … &nbsp;<span class="font-it"><a href="expr.html#parameter"><span class="nonterminal">parameter</span></a><sub>n</sub></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span>
+</div><p>
+is a short form for
+</p><div class="center">
+<span class="syntax-token"><span class="font-tt">fun</span></span> <span class="font-it"><a href="expr.html#parameter"><span class="nonterminal">parameter</span></a></span><sub>1</sub> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> … <span class="syntax-token"><span class="font-tt">fun</span></span> &nbsp;<span class="font-it"><a href="expr.html#parameter"><span class="nonterminal">parameter</span></a><sub>n</sub></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>
+</div><h4 class="subsubsection">Local definitions</h4><p>The <span class="font-tt">let</span> and <span class="font-tt">let rec</span> constructs bind value names locally,
+as for the core language expressions.</p><h4 class="subsubsection">Class<a name="ss:class-body"></a> body</h4><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-body"><span class="nonterminal">class-body</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">&nbsp;&nbsp;[<span class="syntax-token"><span class="font-tt">(</span></span>&nbsp;<span class="font-it"><a href="patterns.html#pattern"><span class="nonterminal">pattern</span></a></span>&nbsp;&nbsp;[<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>]&nbsp;<span class="syntax-token"><span class="font-tt">)</span></span>]&nbsp;&nbsp;{&nbsp;<span class="font-it"><a href="#class-field"><span class="nonterminal">class-field</span></a></span>&nbsp;}</td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>
+The expression
+<span class="syntax-token"><span class="font-tt">object</span></span> <span class="font-it"><a href="#class-body"><span class="nonterminal">class-body</span></a></span> <span class="syntax-token"><span class="font-tt">end</span></span> denotes
+a class body. This is the prototype for an object : it lists the
+instance variables and methods of an objet of this class.</p><p>A class body is a class value: it is not evaluated at once. Rather,
+its components are evaluated each time an object is created.</p><p>In a class body, the pattern <span class="syntax-token"><span class="font-tt">(</span></span> <span class="font-it"><a href="patterns.html#pattern"><span class="nonterminal">pattern</span></a></span> &nbsp;[<span class="syntax-token"><span class="font-tt">:</span></span> <span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>] <span class="syntax-token"><span class="font-tt">)</span></span> is
+matched against self, therefore provinding a binding for self and self
+type. Self can only be used in method and initializers.</p><p>Self type cannot be a closed object type, so that the class remains
+extensible.</p><h4 class="subsubsection">Inheritance</h4><p><a name="@manual.kwd94"></a></p><p>The inheritance construct <span class="syntax-token"><span class="font-tt">inherit</span></span> <span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span> allows to reuse
+methods and instance variables from other classes. The class
+expression <span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span> must evaluate to a class body. The instance
+variables, methods and initializers from this class body are added
+into the current class. The addition of a method will override any
+previously defined methods of the same name.</p><p><a name="@manual.kwd95"></a>
+An ancestor can be bound by prepending the construct <span class="syntax-token"><span class="font-tt">as</span></span> <span class="font-it"><a href="manual011.html#value-name"><span class="nonterminal">value-name</span></a></span>
+to the inheritance construct above. <span class="font-it"><a href="manual011.html#value-name"><span class="nonterminal">value-name</span></a></span> is not a true
+variable and can only be used to select a method, i.e. in an expression
+<span class="font-it"><a href="manual011.html#value-name"><span class="nonterminal">value-name</span></a></span> <span class="syntax-token"><span class="font-tt">#</span></span> &nbsp;<span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span>. This gives access to the
+method <span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span> as it was defined in the parent class even if it is
+redefined in the current class. 
+The scope of an ancestor binding is limited to the current class. 
+The ancestor method may be called from a subclass but only indirectly. </p><h4 class="subsubsection">Instance variable definition</h4><p><a name="@manual.kwd96"></a>
+<a name="@manual.kwd97"></a></p><p>The definition <span class="syntax-token"><span class="font-tt">val</span></span> [<span class="syntax-token"><span class="font-tt">mutable</span></span>] <span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span> adds an
+instance variable <span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span> whose initial value is the value of
+expression <span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>.
+The flag <span class="syntax-token"><span class="font-tt">mutable</span></span> allows physical modification of this variable by
+methods.</p><p>An instance variables can only be used in the following methods and
+initializers of the class.</p><p>Since version 3.10, redefinitions of a visible instance variable with
+the same name do not create a new variable, but are merged, using the
+last value for initialization. They must have identical types and
+mutability.
+However, if an instance variable is hidden by
+omitting it from an interface, it will be kept distinct from
+other instance variables with the same name.</p><h4 class="subsubsection">Virtual instance variable definition</h4><p><a name="@manual.kwd98"></a>
+<a name="@manual.kwd99"></a>
+<a name="@manual.kwd100"></a></p><p>Variable specification is written <span class="syntax-token"><span class="font-tt">val</span></span> [<span class="syntax-token"><span class="font-tt">mutable</span></span>] <span class="syntax-token"><span class="font-tt">virtual</span></span>
+<span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span>. It specifies whether the variable is
+modifiable, and gives its type.</p><p>Virtual instance variables were added in version 3.10.</p><h4 class="subsubsection">Method definition</h4><p><a name="@manual.kwd101"></a>
+<a name="@manual.kwd102"></a></p><p>Method definition is written <span class="syntax-token"><span class="font-tt">method</span></span> <span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>. The
+definition of a method overrides any previous definition of this
+method. The method will be public (that is, not private) if any of
+the definition states so.</p><p>A private method, <span class="syntax-token"><span class="font-tt">method</span> <span class="font-tt">private</span></span> <span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>, is a
+method that can only be invoked on self (from other methods of the
+same object, defined in this class or one of its subclasses). This
+invocation is performed using the expression
+<span class="font-it"><a href="manual011.html#value-name"><span class="nonterminal">value-name</span></a></span> <span class="syntax-token"><span class="font-tt">#</span></span> &nbsp;<span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span>, where <span class="font-it"><a href="manual011.html#value-name"><span class="nonterminal">value-name</span></a></span> is directly bound to
+self at the beginning of the class definition. Private methods do
+not appear in object types. A method may have both public and private
+definitions, but as soon as there is a public one, all subsequent
+definitions will be made public.</p><p>Methods may have an explicitly polymorphic type, allowing them to be
+used polymorphically in programs (even for the same object). The
+explicit declaration may be done in one of three ways: (1) by giving an
+explicit polymorphic type in the method definition, immediately after
+the method name, <em>i.e.</em>
+<span class="syntax-token"><span class="font-tt">method</span></span> [<span class="syntax-token"><span class="font-tt">private</span></span>] <span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;{<span class="syntax-token"><span class="font-tt">'</span></span> <span class="font-it"><a href="lex.html#ident"><span class="nonterminal">ident</span></a></span>}<sup>+</sup> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span> <span class="syntax-token"><span class="font-tt">=</span></span>
+&nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>; (2) by a forward declaration of the explicit polymorphic type
+through a virtual method definition; (3) by importing such a
+declaration through inheritance and/or constraining the type of <em>self</em>.</p><p>Some special expressions are available in method bodies for
+manipulating instance variables and duplicating self:
+</p><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+…
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">&lt;-</span></span>&nbsp;&nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="syntax-token"><span class="font-tt">{&lt;</span></span>&nbsp;[&nbsp;<span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;&nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>&nbsp;&nbsp;{&nbsp;<span class="syntax-token"><span class="font-tt">;</span></span>&nbsp;<span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;&nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>&nbsp;}&nbsp;]&nbsp;<span class="syntax-token"><span class="font-tt">&gt;}</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>The expression <span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span> <span class="syntax-token"><span class="font-tt">&lt;-</span></span> &nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span> modifies in-place the current
+object by replacing the value associated to <span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span> by the
+value of <span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span>. Of course, this instance variable must have been
+declared mutable.</p><p>The expression
+<span class="syntax-token"><span class="font-tt">{&lt;</span></span> [ <span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span> } ] <span class="syntax-token"><span class="font-tt">&gt;}</span></span>
+evaluates to a copy of the current object in which the values of
+instance variables <span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span><sub>1</sub>, …, &nbsp;<span class="font-it"><a href="manual011.html#inst-var-name"><span class="nonterminal">inst-var-name</span></a><sub>n</sub></span> have
+been replaced by the values of the corresponding expressions <span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span><sub>1</sub>,
+…, &nbsp;<span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a><sub>n</sub></span>.</p><h4 class="subsubsection">Virtual method definition</h4><p><a name="@manual.kwd103"></a>
+<a name="@manual.kwd104"></a>
+<a name="@manual.kwd105"></a></p><p>Method specification is written <span class="syntax-token"><span class="font-tt">method</span></span> [<span class="syntax-token"><span class="font-tt">private</span></span>] <span class="syntax-token"><span class="font-tt">virtual</span></span>
+<span class="font-it"><a href="manual011.html#method-name"><span class="nonterminal">method-name</span></a></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-it"><a href="manual012.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a></span>. It specifies whether the method is
+public or private, and gives its type. If the method is intended to be
+polymorphic, the type should be explicit.</p><h4 class="subsubsection">Constraints on type parameters</h4><p><a name="@manual.kwd106"></a></p><p>The construct <span class="syntax-token"><span class="font-tt">constraint</span></span> <span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span><sub>1</sub> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><a href="manual012.html#typexpr"><span class="nonterminal">typexpr</span></a></span><sub>2</sub> forces the two
+type expressions to be equals. This is typically used to specify type
+parameters: they can be that way be bound to a specified type
+expression.</p><h4 class="subsubsection">Initializers</h4><p><a name="@manual.kwd107"></a></p><p>A class initializer <span class="syntax-token"><span class="font-tt">initializer</span></span> <span class="font-it"><a href="expr.html#expr"><span class="nonterminal">expr</span></a></span> specifies an expression that
+will be evaluated when an object will be created from the class, once
+all the instance variables have been initialized.</p><h3 class="subsection"><a name="htoc78">6.9.3</a>&nbsp;&nbsp;Class definitions</h3><p>
+<a name="s:classdef"></a></p><p><a name="@manual.kwd108"></a>
+<a name="@manual.kwd109"></a>
+<a name="@manual.kwd110"></a></p><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-definition"><span class="nonterminal">class-definition</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">class</span></span>&nbsp;<span class="font-it"><a href="#class-binding"><span class="nonterminal">class-binding</span></a></span>&nbsp;&nbsp;{&nbsp;<span class="syntax-token"><span class="font-tt">and</span></span>&nbsp;<span class="font-it"><a href="#class-binding"><span class="nonterminal">class-binding</span></a></span>&nbsp;}
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-binding"><span class="nonterminal">class-binding</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+[<span class="syntax-token"><span class="font-tt">virtual</span></span>]&nbsp;[<span class="syntax-token"><span class="font-tt">[</span></span>&nbsp;<span class="font-it"><a href="#type-parameters"><span class="nonterminal">type-parameters</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">]</span></span>]&nbsp;&nbsp;<span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span>
+&nbsp;{<span class="font-it"><a href="expr.html#parameter"><span class="nonterminal">parameter</span></a></span>}&nbsp;&nbsp;[<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;<span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span>]&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="type-parameters"><span class="nonterminal">type-parameters</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">'</span></span>&nbsp;<span class="font-it"><a href="lex.html#ident"><span class="nonterminal">ident</span></a></span>&nbsp;&nbsp;{&nbsp;<span class="syntax-token"><span class="font-tt">,</span></span>&nbsp;<span class="syntax-token"><span class="font-tt">'</span></span>&nbsp;<span class="font-it"><a href="lex.html#ident"><span class="nonterminal">ident</span></a></span>&nbsp;}
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>A class definition <span class="syntax-token"><span class="font-tt">class</span></span> <span class="font-it"><a href="#class-binding"><span class="nonterminal">class-binding</span></a></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="font-it"><a href="#class-binding"><span class="nonterminal">class-binding</span></a></span> } is
+recursive. Each <span class="font-it"><a href="#class-binding"><span class="nonterminal">class-binding</span></a></span> defines a <span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span> that can be
+used in the whole expression except for inheritance. It can also be
+used for inheritance, but only in the definitions that follow its own.</p><p>A class binding binds the class name <span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span> to the value of
+expression <span class="font-it"><a href="#class-expr"><span class="nonterminal">class-expr</span></a></span>. It also binds the class type <span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span> to
+the type of the class, and defines two type abbreviations :
+<span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span> and <span class="syntax-token"><span class="font-tt">#</span></span> <span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span>. The first one is the type of
+objects of this class, while the second is more general as it unifies
+with the type of any object belonging to a subclass (see
+section&nbsp;<a href="manual012.html#s:sharp-types">6.4</a>).</p><h4 class="subsubsection">Virtual class</h4><p><a name="@manual.kwd111"></a>
+A class must be flagged virtual if one of its methods is virtual (that
+is, appears in the class type, but is not actually defined).
+Objects cannot be created from a virtual class.</p><h4 class="subsubsection">Type parameters</h4><p>The class type parameters correspond to the ones of the class type and
+of the two type abbreviations defined by the class binding. They must
+be bound to actual types in the class definition using type
+constraints. So that the abbreviations are well-formed, type
+variables of the inferred type of the class must either be type
+parameters or be bound in the constraint clause.</p><h3 class="subsection"><a name="htoc79">6.9.4</a>&nbsp;&nbsp;Class specification</h3><p>
+<a name="s:class-spec"></a></p><p><a name="@manual.kwd112"></a>
+<a name="@manual.kwd113"></a>
+<a name="@manual.kwd114"></a></p><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-specification"><span class="nonterminal">class-specification</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">class</span></span>&nbsp;<span class="font-it"><a href="#class-spec"><span class="nonterminal">class-spec</span></a></span>&nbsp;&nbsp;{&nbsp;<span class="syntax-token"><span class="font-tt">and</span></span>&nbsp;<span class="font-it"><a href="#class-spec"><span class="nonterminal">class-spec</span></a></span>&nbsp;}
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-spec"><span class="nonterminal">class-spec</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+[<span class="syntax-token"><span class="font-tt">virtual</span></span>]&nbsp;[<span class="syntax-token"><span class="font-tt">[</span></span>&nbsp;<span class="font-it"><a href="#type-parameters"><span class="nonterminal">type-parameters</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">]</span></span>]&nbsp;&nbsp;<span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">:</span></span>
+&nbsp;<span class="font-it"><a href="#class-type"><span class="nonterminal">class-type</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>This is the counterpart in signatures of class definitions.
+A class specification matches a class definition if they have the same
+type parameters and their types match.</p><h3 class="subsection"><a name="htoc80">6.9.5</a>&nbsp;&nbsp;Class type definitions</h3><p>
+<a name="s:classtype"></a></p><p><a name="@manual.kwd115"></a>
+<a name="@manual.kwd116"></a>
+<a name="@manual.kwd117"></a>
+<a name="@manual.kwd118"></a></p><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="classtype-definition"><span class="nonterminal">classtype-definition</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">class</span></span>&nbsp;<span class="syntax-token"><span class="font-tt">type</span></span>&nbsp;<span class="font-it"><a href="#classtype-def"><span class="nonterminal">classtype-def</span></a></span>
+&nbsp;{&nbsp;<span class="syntax-token"><span class="font-tt">and</span></span>&nbsp;<span class="font-it"><a href="#classtype-def"><span class="nonterminal">classtype-def</span></a></span>&nbsp;}
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="classtype-def"><span class="nonterminal">classtype-def</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+[<span class="syntax-token"><span class="font-tt">virtual</span></span>]&nbsp;[<span class="syntax-token"><span class="font-tt">[</span></span>&nbsp;<span class="font-it"><a href="#type-parameters"><span class="nonterminal">type-parameters</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">]</span></span>]&nbsp;&nbsp;<span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#class-body-type"><span class="nonterminal">class-body-type</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>A class type definition <span class="syntax-token"><span class="font-tt">class</span></span> <span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><a href="#class-body-type"><span class="nonterminal">class-body-type</span></a></span>
+defines an abbreviation <span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span> for the class body type
+<span class="font-it"><a href="#class-body-type"><span class="nonterminal">class-body-type</span></a></span>. As for class definitions, two type abbreviations
+<span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span> and <span class="syntax-token"><span class="font-tt">#</span></span> <span class="font-it"><a href="manual011.html#class-name"><span class="nonterminal">class-name</span></a></span> are also defined. The definition can
+be parameterized by some type parameters. If any method in the class
+type body is virtual, the definition must be flagged <span class="syntax-token"><span class="font-tt">virtual</span></span>.</p><p>Two class type definitions match if they have the same type parameters
+and the types they expand to match.
+
+</p>
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual016.html">« and exception definitions</a><a class="next" href="manual018.html">types (module specifications) »</a></div></section></div></body></html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.09">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - Names</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>Caml language</nav><ul id="part-menu"><li><a href="language.html">Caml language</a></li><li><a href="manual021.html">extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.11</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Names</a></li><li class="li-itemize">
+value names (syntactic class <span class="font-it"><a href="#value-name"><span class="nonterminal">value-name</span></a></span>),
+</li><li class="li-itemize">value constructors and exception constructors (class <span class="font-it"><a href="#constr-name"><span class="nonterminal">constr-name</span></a></span>),
+</li><li class="li-itemize">labels (<span class="font-it"><a href="lex.html#label-name"><span class="nonterminal">label-name</span></a></span>),
+</li><li class="li-itemize">variant tags (<span class="font-it"><a href="#tag-name"><span class="nonterminal">tag-name</span></a></span>),
+</li><li class="li-itemize">type constructors (<span class="font-it"><a href="#typeconstr-name"><span class="nonterminal">typeconstr-name</span></a></span>),
+</li><li class="li-itemize">record fields (<span class="font-it"><a href="#field-name"><span class="nonterminal">field-name</span></a></span>),
+</li><li class="li-itemize">class names (<span class="font-it"><a href="#class-name"><span class="nonterminal">class-name</span></a></span>),
+</li><li class="li-itemize">method names (<span class="font-it"><a href="#method-name"><span class="nonterminal">method-name</span></a></span>),
+</li><li class="li-itemize">instance variable names (<span class="font-it"><a href="#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span>),
+</li><li class="li-itemize">module names (<span class="font-it"><a href="#module-name"><span class="nonterminal">module-name</span></a></span>),
+</li><li class="li-itemize">module type names (<span class="font-it"><a href="#modtype-name"><span class="nonterminal">modtype-name</span></a></span>).
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h2 class="section"><a name="htoc62">6.3</a>&nbsp;&nbsp;Names</h2><p> <a name="s:names"></a>
+</p><p>Identifiers are used to give names to several classes of language
+objects and refer to these objects by name later:
+</p><ul class="itemize"><li class="li-itemize">
+value names (syntactic class <span class="font-it"><a href="#value-name"><span class="nonterminal">value-name</span></a></span>),
+</li><li class="li-itemize">value constructors and exception constructors (class <span class="font-it"><a href="#constr-name"><span class="nonterminal">constr-name</span></a></span>),
+</li><li class="li-itemize">labels (<span class="font-it"><a href="lex.html#label-name"><span class="nonterminal">label-name</span></a></span>),
+</li><li class="li-itemize">variant tags (<span class="font-it"><a href="#tag-name"><span class="nonterminal">tag-name</span></a></span>),
+</li><li class="li-itemize">type constructors (<span class="font-it"><a href="#typeconstr-name"><span class="nonterminal">typeconstr-name</span></a></span>),
+</li><li class="li-itemize">record fields (<span class="font-it"><a href="#field-name"><span class="nonterminal">field-name</span></a></span>),
+</li><li class="li-itemize">class names (<span class="font-it"><a href="#class-name"><span class="nonterminal">class-name</span></a></span>),
+</li><li class="li-itemize">method names (<span class="font-it"><a href="#method-name"><span class="nonterminal">method-name</span></a></span>),
+</li><li class="li-itemize">instance variable names (<span class="font-it"><a href="#inst-var-name"><span class="nonterminal">inst-var-name</span></a></span>),
+</li><li class="li-itemize">module names (<span class="font-it"><a href="#module-name"><span class="nonterminal">module-name</span></a></span>),
+</li><li class="li-itemize">module type names (<span class="font-it"><a href="#modtype-name"><span class="nonterminal">modtype-name</span></a></span>).
+</li></ul><p>
+These eleven name spaces are distinguished both by the context and by the
+capitalization of the identifier: whether the first letter of the
+identifier is in lowercase (written <span class="nonterminal"><span class="font-it">lowercase-ident</span></span> below) or in
+uppercase (written <span class="nonterminal"><span class="font-it">capitalized-ident</span></span>). Underscore is considered a
+lowercase letter for this purpose.</p><p><a name="@manual.kwd0"></a>
+<a name="@manual.kwd1"></a></p><h4 class="subsubsection">Naming objects</h4><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="value-name"><span class="nonterminal">value-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="nonterminal"><span class="font-it">lowercase-ident</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="syntax-token"><span class="font-tt">(</span></span>&nbsp;<span class="font-it"><a href="#operator-name"><span class="nonterminal">operator-name</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">)</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="operator-name"><span class="nonterminal">operator-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="lex.html#prefix-symbol"><span class="nonterminal">prefix-symbol</span></a></span>&nbsp;∣&nbsp;&nbsp;<span class="font-it"><a href="#infix-op"><span class="nonterminal">infix-op</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="infix-op"><span class="nonterminal">infix-op</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="lex.html#infix-symbol"><span class="nonterminal">infix-symbol</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="syntax-token"><span class="font-tt">*</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">or</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">&amp;</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">:=</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="syntax-token"><span class="font-tt">mod</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">land</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">lor</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">lxor</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">lsl</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">lsr</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">asr</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="constr-name"><span class="nonterminal">constr-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="nonterminal"><span class="font-it">capitalized-ident</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a href="lex.html#label-name"><span class="nonterminal">label-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="nonterminal"><span class="font-it">lowercase-ident</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="tag-name"><span class="nonterminal">tag-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="nonterminal"><span class="font-it">capitalized-ident</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="typeconstr-name"><span class="nonterminal">typeconstr-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="nonterminal"><span class="font-it">lowercase-ident</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="field-name"><span class="nonterminal">field-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="nonterminal"><span class="font-it">lowercase-ident</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="module-name"><span class="nonterminal">module-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="nonterminal"><span class="font-it">capitalized-ident</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="modtype-name"><span class="nonterminal">modtype-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="lex.html#ident"><span class="nonterminal">ident</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-name"><span class="nonterminal">class-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="nonterminal"><span class="font-it">lowercase-ident</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="inst-var-name"><span class="nonterminal">inst-var-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="nonterminal"><span class="font-it">lowercase-ident</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="method-name"><span class="nonterminal">method-name</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="nonterminal"><span class="font-it">lowercase-ident</span></span></td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>
+As shown above, prefix and infix symbols as well as some keywords can
+be used as value names, provided they are written between parentheses.
+The capitalization rules are summarized in the table below.</p><div class="center"><table border="1" cellspacing="0" cellpadding="1" width="80%"><tbody><tr><td align="center" nowrap=""><span class="font-bold">Name space</span></td><td align="center" nowrap=""><span class="font-bold">Case of first letter</span></td></tr>
+<tr><td align="left" nowrap="">
+Values</td><td align="left" nowrap="">lowercase</td></tr>
+<tr><td align="left" nowrap="">Constructors</td><td align="left" nowrap="">uppercase</td></tr>
+<tr><td align="left" nowrap="">Labels</td><td align="left" nowrap="">lowercase</td></tr>
+<tr><td align="left" nowrap="">Variant tags</td><td align="left" nowrap="">uppercase</td></tr>
+<tr><td align="left" nowrap="">Exceptions</td><td align="left" nowrap="">uppercase</td></tr>
+<tr><td align="left" nowrap="">Type constructors</td><td align="left" nowrap="">lowercase</td></tr>
+<tr><td align="left" nowrap="">Record fields</td><td align="left" nowrap="">lowercase</td></tr>
+<tr><td align="left" nowrap="">Classes</td><td align="left" nowrap="">lowercase</td></tr>
+<tr><td align="left" nowrap="">Instance variables</td><td align="left" nowrap="">lowercase</td></tr>
+<tr><td align="left" nowrap="">Methods</td><td align="left" nowrap="">lowercase</td></tr>
+<tr><td align="left" nowrap="">Modules</td><td align="left" nowrap="">uppercase</td></tr>
+<tr><td align="left" nowrap="">Module types</td><td align="left" nowrap="">any</td></tr>
+</tbody></table></div><p><span class="font-it">Note on variant tags:</span> the current implementation accepts
+lowercase variant tags in addition to uppercase variant tags, but we
+suggest you avoid lowercase variant tags for portability and
+compatibility with future OCaml versions.</p><h4 class="subsubsection">Referring to named objects</h4><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="value-path"><span class="nonterminal">value-path</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="#value-name"><span class="nonterminal">value-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="font-it"><a href="#module-path"><span class="nonterminal">module-path</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">.</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#value-name"><span class="nonterminal">value-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="constr"><span class="nonterminal">constr</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="#constr-name"><span class="nonterminal">constr-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="font-it"><a href="#module-path"><span class="nonterminal">module-path</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">.</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#constr-name"><span class="nonterminal">constr-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="typeconstr"><span class="nonterminal">typeconstr</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="#typeconstr-name"><span class="nonterminal">typeconstr-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="font-it"><a href="#extended-module-path"><span class="nonterminal">extended-module-path</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">.</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#typeconstr-name"><span class="nonterminal">typeconstr-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="field"><span class="nonterminal">field</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="#field-name"><span class="nonterminal">field-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="font-it"><a href="#module-path"><span class="nonterminal">module-path</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">.</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#field-name"><span class="nonterminal">field-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="module-path"><span class="nonterminal">module-path</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="#module-name"><span class="nonterminal">module-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="font-it"><a href="#module-path"><span class="nonterminal">module-path</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">.</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#module-name"><span class="nonterminal">module-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="extended-module-path"><span class="nonterminal">extended-module-path</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="#module-name"><span class="nonterminal">module-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="font-it"><a href="#extended-module-path"><span class="nonterminal">extended-module-path</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">.</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#module-name"><span class="nonterminal">module-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="font-it"><a href="#extended-module-path"><span class="nonterminal">extended-module-path</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">(</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#extended-module-path"><span class="nonterminal">extended-module-path</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">)</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="modtype-path"><span class="nonterminal">modtype-path</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="#modtype-name"><span class="nonterminal">modtype-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="font-it"><a href="#extended-module-path"><span class="nonterminal">extended-module-path</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">.</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#modtype-name"><span class="nonterminal">modtype-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="class-path"><span class="nonterminal">class-path</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="font-it"><a href="#class-name"><span class="nonterminal">class-name</span></a></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="font-it"><a href="#module-path"><span class="nonterminal">module-path</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">.</span></span>&nbsp;&nbsp;<span class="font-it"><a href="#class-name"><span class="nonterminal">class-name</span></a></span></td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>A named object can be referred to either by its name (following the
+usual static scoping rules for names) or by an access path <span class="nonterminal"><span class="font-it">prefix</span></span> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="nonterminal"><span class="font-it">name</span></span>,
+where <span class="nonterminal"><span class="font-it">prefix</span></span> designates a module and <span class="nonterminal"><span class="font-it">name</span></span> is the name of an object
+defined in that module. The first component of the path, <span class="nonterminal"><span class="font-it">prefix</span></span>, is
+either a simple module name or an access path <span class="nonterminal"><span class="font-it">name</span></span><sub>1</sub> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="nonterminal"><span class="font-it">name</span></span><sub>2</sub> …,
+in case the defining module is itself nested inside other modules.
+For referring to type constructors or module types, the <span class="nonterminal"><span class="font-it">prefix</span></span> can
+also contain simple functor applications (as in the syntactic class
+<span class="font-it"><a href="#extended-module-path"><span class="nonterminal">extended-module-path</span></a></span> above), in case the defining module is the
+result of a functor application.</p><p>Label names, tag names, method names and instance variable names need
+not be qualified: the former three are global labels, while the latter
+are local to a class.</p>
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual010.html">« 6.2&nbsp;&nbsp;Values</a><a class="next" href="types.html">expressions »</a></div></section></div></body></html>

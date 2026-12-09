@@ -1,36 +1,34 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.32">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>8.7  Recovering the type of a module</title>
-</head>
-<body>
-<a href="manual028.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="manual030.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
-<h2 class="section" id="sec250">8.7  Recovering the type of a module</h2>
+<title>OCaml - 8.7&nbsp;&nbsp;Recovering the type of a module</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>language</nav><ul id="part-menu"><li><a href="language.html">language</a></li><li><a href="extn.html">extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.08</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">8.7&nbsp;&nbsp;Recovering the type of a module</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h2 class="section" id="sec250">8.7&nbsp;&nbsp;Recovering the type of a module</h2>
 <p> <a id="s:module-type-of"></a></p><p><a id="hevea_manual.kwd217"></a>
 <a id="hevea_manual.kwd218"></a>
 <a id="hevea_manual.kwd219"></a>
-<a id="hevea_manual.kwd220"></a></p><p>(Introduced in OCaml 3.12)</p><div class="syntax"><table class="display dcenter"><tr class="c019"><td class="dcell"><table class="c001 cellpading0"><tr><td class="c018">
-<a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a></td><td class="c015">::=</td><td class="c017">
+<a id="hevea_manual.kwd220"></a></p><p>(Introduced in OCaml 3.12)</p><div class="syntax"><table class="display dcenter"><tbody><tr class="hevea-c019"><td class="dcell"><table class="cellpading0 hevea-c001"><tbody><tr><td class="hevea-c018">
+<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
 ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">module</span> <span class="c004">type</span> <span class="c004">of</span> <a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">module</span>&nbsp;<span class="syntax-token">type</span>&nbsp;<span class="syntax-token">of</span>&nbsp;<a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a>
 </td></tr>
-</table></td></tr>
-</table></div><p>The construction <span class="c002"><span class="c003">module</span> <span class="c003">type</span> <span class="c003">of</span></span> <a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a> expands to the module type
-(signature or functor type) inferred for the module expression <a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a>.
+</tbody></table></td></tr>
+</tbody></table></div><p>The construction <span class="legacy-blue"><span class="font-tt">module</span> <span class="font-tt">type</span> <span class="font-tt">of</span></span> <a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a> expands to the module type
+(signature or functor type) inferred for the module expression <a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a>.
 To make this module type reusable in many situations, it is
 intentionally not strengthened: abstract types and datatypes are not
 explicitly related with the types of the original module.
-For the same reason, module aliases in the inferred type are expanded.</p><p>A typical use, in conjunction with the signature-level <span class="c004">include</span>
+For the same reason, module aliases in the inferred type are expanded.</p><p>A typical use, in conjunction with the signature-level <span class="syntax-token">include</span>
 construct, is to extend the signature of an existing structure.
 In that case, one wants to keep the types equal to types in the
 original module. This can done using the following idiom.
@@ -38,7 +36,7 @@ original module. This can done using the following idiom.
 
 </p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> module type MYHASH = sig
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module type MYHASH = sig
    include module type of struct include Hashtbl end
    val replace: ('a, 'b) t -&gt; 'a -&gt; 'b -&gt; unit
  end
@@ -48,16 +46,16 @@ original module. This can done using the following idiom.
 
 </div><p>
 
-The signature <span class="c003">MYHASH</span> then contains all the fields of the signature
-of the module <span class="c003">Hashtbl</span> (with strengthened type definitions), plus the
-new field <span class="c003">replace</span>. An implementation of this signature can be
-obtained easily by using the <span class="c004">include</span> construct again, but this
+The signature <span class="font-tt">MYHASH</span> then contains all the fields of the signature
+of the module <span class="font-tt">Hashtbl</span> (with strengthened type definitions), plus the
+new field <span class="font-tt">replace</span>. An implementation of this signature can be
+obtained easily by using the <span class="syntax-token">include</span> construct again, but this
 time at the structure level:
 
 
 </p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> module MyHash : MYHASH = struct
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module MyHash : MYHASH = struct
    include Hashtbl
    let replace t k v = remove t k; add t k v
  end
@@ -71,7 +69,7 @@ to provide an alternative implementation for an existing module.
 
 </p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> module MySet : module type of Set = struct
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module MySet : module type of Set = struct
    …
  end
 </div>
@@ -80,11 +78,12 @@ to provide an alternative implementation for an existing module.
 
 </div><p>
 
-This idiom guarantees that <span class="c003">Myset</span> is compatible with Set, but allows
+This idiom guarantees that <span class="font-tt">Myset</span> is compatible with Set, but allows
 it to represent sets internally in a different way.</p>
-<hr>
-<a href="manual028.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="manual030.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual028.html">« modules</a><a class="next" href="manual030.html">inside a signature »</a></div></section></div></body></html>

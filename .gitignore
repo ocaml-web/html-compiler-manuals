@@ -1,0 +1,4 @@
+tools/bringup/_build/
+tools/bringup/*.install
+_bringup_out/
+.bringup-stage-*/

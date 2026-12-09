@@ -1,0 +1,1081 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.06">
+<title>OCaml - Expressions</title>
+<link href="manual.css" type="text/css" rel="stylesheet"><script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content" text="black" bgcolor="white"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.07</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Expressions</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc65">6.7</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Expressions</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="s:value-expr"></a>
+
+<a name="@manual.kwd8"></a>
+<a name="@manual.kwd9"></a>
+<a name="@manual.kwd10"></a>
+<a name="@manual.kwd11"></a>
+<a name="@manual.kwd12"></a>
+<a name="@manual.kwd13"></a>
+<a name="@manual.kwd14"></a>
+<a name="@manual.kwd15"></a>
+<a name="@manual.kwd16"></a>
+<a name="@manual.kwd17"></a>
+<a name="@manual.kwd18"></a>
+<a name="@manual.kwd19"></a>
+<a name="@manual.kwd20"></a>
+<a name="@manual.kwd21"></a>
+<a name="@manual.kwd22"></a>
+<a name="@manual.kwd23"></a>
+<a name="@manual.kwd24"></a>
+<a name="@manual.kwd25"></a>
+<a name="@manual.kwd26"></a>
+<a name="@manual.kwd27"></a>
+<a name="@manual.kwd28"></a>
+<a name="@manual.kwd29"></a>
+<a name="@manual.kwd30"></a><br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">value-path</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">constant</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span></span> <span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">begin</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span></span> <span class="font-tt">end</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span></span> <span class="font-tt">:</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">typexpr</span></span></span> <span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">,</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">,</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">constr</span> &nbsp;<span class="font-tt">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">`</span></span><span class="nonterminal"><span class="font-it"><span class="font-tt">tag-name</span> &nbsp;<span class="font-tt">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">::</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">[</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> } <span class="syntax-token"><span class="font-tt">]</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">[|</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> } <span class="syntax-token"><span class="font-tt">|]</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">field</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">field</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> } <span class="syntax-token"><span class="font-tt">}</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">with</span></span> &nbsp;<span class="font-tt"><span class="font-it">field</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">field</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> } <span class="syntax-token"><span class="font-tt">}</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> &nbsp;{ <span class="nonterminal"><span class="font-it"><span class="font-tt">argument</span></span></span> }<span size="2"><sup>+</sup></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">prefix-symbol</span> &nbsp;<span class="font-tt">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span> &nbsp;<span class="font-tt">infix-op</span> &nbsp;<span class="font-tt">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="font-tt"><span class="font-it">field</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="font-tt"><span class="font-it">field</span></span> <span class="syntax-token"><span class="font-tt">&lt;-</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">.(</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> <span class="syntax-token"><span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">.(</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">)</span> <span class="font-tt">&lt;-</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">.[</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> <span class="syntax-token"><span class="font-tt">]</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">.[</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">]</span> <span class="font-tt">&lt;-</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">if</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">then</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> &nbsp;[ <span class="syntax-token"><span class="font-tt">else</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> ]</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">while</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span></span> <span class="font-tt">do</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span></span> <span class="font-tt">done</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">for</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">ident</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> &nbsp;( <span class="syntax-token"><span class="font-tt">to</span></span> |  <span class="syntax-token"><span class="font-tt">downto</span></span> ) <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">do</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> <span class="syntax-token"><span class="font-tt">done</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">match</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">with</span></span> &nbsp;<span class="font-tt"><span class="font-it">pattern-matching</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">function</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern-matching</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">fun</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">multiple-matching</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">try</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">with</span></span> &nbsp;<span class="font-tt"><span class="font-it">pattern-matching</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">let</span></span> [<span class="syntax-token"><span class="font-tt">rec</span></span>] <span class="nonterminal"><span class="font-it"><span class="font-tt">let-binding</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">let-binding</span></span></span> } <span class="syntax-token"><span class="font-tt">in</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">new</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">class-path</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">#</span></span> &nbsp;<span class="font-tt"><span class="font-it">method-name</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">inst-var-name</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">inst-var-name</span></span> <span class="syntax-token"><span class="font-tt">&lt;-</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span></span> <span class="font-tt">:&gt;</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">typexpr</span></span></span> <span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span></span> <span class="font-tt">:</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">typexpr</span></span></span> <span class="font-tt">:&gt;</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">typexpr</span></span></span> <span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">{&lt;</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">inst-var-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">inst-var-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> } <span class="syntax-token"><span class="font-tt">&gt;}</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">assert</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">lazy</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">argument</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">~</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">label-name</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">~</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">label-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">?</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">label-name</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">?</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">label-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span></td>
+</tr></tbody></table></div>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">pattern-matching</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ [ <span class="syntax-token"><span class="font-tt">|</span></span> ] <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">when</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>] <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+ &nbsp;{ <span class="syntax-token"><span class="font-tt">|</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">when</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>] <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">multiple-matching</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ { <span class="nonterminal"><span class="font-it"><span class="font-tt">parameter</span></span></span> }<span size="2"><sup>+</sup></span> &nbsp;[<span class="syntax-token"><span class="font-tt">when</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>] <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">let-binding</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="nonterminal"><span class="font-tt"><span class="font-it">pattern</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">value-name</span></span></span> &nbsp;{ <span class="nonterminal"><span class="font-it"><span class="font-tt">parameter</span></span></span> } &nbsp;[<span class="syntax-token"><span class="font-tt">:</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>] <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">parameter</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">~</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">label-name</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">~</span> <span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">label-name</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">:</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>] <span class="syntax-token"><span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">~</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">label-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">pattern</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">?</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">label-name</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">?</span> <span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">label-name</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">:</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>] &nbsp;[<span class="syntax-token"><span class="font-tt">=</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>] <span class="syntax-token"><span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">?</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">label-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">pattern</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">?</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">label-name</span></span> <span class="syntax-token"><span class="font-tt">:</span> <span class="font-tt">(</span></span> &nbsp;<span class="font-tt"><span class="font-it">pattern</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">:</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>] &nbsp;[<span class="syntax-token"><span class="font-tt">=</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>] <span class="syntax-token"><span class="font-tt">)</span></span></td>
+</tr></tbody></table></div><br>
+The table below shows the relative precedences and associativity of
+operators and non-closed constructions. The constructions with higher
+precedence come first. For infix and prefix symbols, we write
+``<span class="font-tt">*</span>...'' to mean ``any symbol starting with <span class="font-tt">*</span>''.
+<a name="@manual.kwd31"></a><a name="@manual.kwd32"></a><a name="@manual.kwd33"></a><a name="@manual.kwd34"></a><a name="@manual.kwd35"></a><a name="@manual.kwd36"></a><a name="@manual.kwd37"></a><br>
+<div align="center"><table border="1" cellspacing="0" cellpadding="1" width="80%">
+<tbody><tr><td align="center" nowrap=""><span class="font-bold">Construction or operator</span></td>
+<td align="center" nowrap=""><span class="font-bold">Associativity</span></td>
+</tr>
+<tr><td align="left" nowrap="">
+prefix-symbol</td>
+<td align="left" nowrap="">--</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">.   .(    .[</span></td>
+<td align="left" nowrap="">--</td>
+</tr>
+<tr><td align="left" nowrap="">function application, constructor application, <span class="font-tt">  assert  lazy</span></td>
+<td align="left" nowrap="">left</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">-   -.</span> (prefix)</td>
+<td align="left" nowrap="">--</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">**</span>...</td>
+<td align="left" nowrap="">right</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">*</span>...<span class="font-tt">   /</span>...<span class="font-tt">   %</span>...<span class="font-tt">   mod</span></td>
+<td align="left" nowrap="">left</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">+</span>...<span class="font-tt">   -</span>...</td>
+<td align="left" nowrap="">left</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">::</span></td>
+<td align="left" nowrap="">right</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">@</span>...<span class="font-tt">^</span>...</td>
+<td align="left" nowrap="">right</td>
+</tr>
+<tr><td align="left" nowrap="">comparisons (<span class="font-tt">=  ==  &lt; </span> etc.), all other infix symbols</td>
+<td align="left" nowrap="">left</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">&amp;   &amp;&amp;</span></td>
+<td align="left" nowrap="">left</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">or  ||</span></td>
+<td align="left" nowrap="">left</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">,</span></td>
+<td align="left" nowrap="">--</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">&lt;-   :=</span></td>
+<td align="left" nowrap="">right</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">if</span></td>
+<td align="left" nowrap="">--</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">;</span></td>
+<td align="left" nowrap="">right</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">let  match  fun  function  try</span></td>
+<td align="left" nowrap="">--</td>
+</tr></tbody></table></div><br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc66">6.7.1</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Basic expressions</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Constants</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+Expressions consisting in a constant evaluate to this constant.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Value paths</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="expr:var"></a><br>
+Expressions consisting in an access path evaluate to the value bound to
+this path in the current evaluation environment. The path can
+be either a value name or an access path to a value component of a module.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Parenthesized expressions</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<a name="@manual.kwd38"></a>
+<a name="@manual.kwd39"></a><br>
+The expressions <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span></span> <span class="font-tt">)</span></span> and <span class="syntax-token"><span class="font-tt">begin</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span></span> <span class="font-tt">end</span></span> have the same
+value as <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>. Both constructs are semantically equivalent, but it
+is good style to use <span class="syntax-token"><span class="font-tt">begin</span></span> ... <span class="syntax-token"><span class="font-tt">end</span></span> inside control structures:
+<pre>        if ... then begin ... ; ... end else begin ... ; ... end
+</pre>
+and <span class="syntax-token"><span class="font-tt">(</span></span> ... <span class="syntax-token"><span class="font-tt">)</span></span> for the other grouping situations.<br>
+<br>
+Parenthesized expressions can contain a type constraint, as in <span class="syntax-token"><span class="font-tt">(</span>
+<span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span></span> <span class="font-tt">:</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">type</span></span></span> <span class="font-tt">)</span></span>. This constraint forces the type of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> to be
+compatible with <span class="nonterminal"><span class="font-it"><span class="font-tt">type</span></span></span>.<br>
+<br>
+Parenthesized expressions can also contain coercions <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">:</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">type</span></span></span>] <span class="syntax-token"><span class="font-tt">:&gt;</span> &nbsp;<span class="font-tt"><span class="nonterminal"><span class="font-it">type</span></span>)</span></span> (see subsection&nbsp;<a href="#s:objects">6.7.5</a> below).<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Function application</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+Function application is denoted by juxtaposition of (possibly labeled)
+expressions. The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span> &nbsp;<span class="font-tt">argument</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">argument</span></span><span size="2"><sub>n</sub></span></span>
+evaluates the expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> and those appearing in <span class="nonterminal"><span class="font-it"><span class="font-tt">argument</span></span></span><span size="2"><sub>1</sub></span>
+to <span class="font-it"><span class="nonterminal"><span class="font-tt">argument</span></span><span size="2"><sub>n</sub></span></span>. The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> must evaluate to a
+functional value <span class="nonterminal"><span class="font-it"><span class="font-tt">f</span></span></span>, which is then applied to the values of 
+<span class="nonterminal"><span class="font-it"><span class="font-tt">argument</span></span></span><span size="2"><sub>1</sub></span>, ..., &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">argument</span></span><span size="2"><sub>n</sub></span></span>.<br>
+<br>
+The order in which the expressions <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>, &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">argument</span></span></span><span size="2"><sub>1</sub></span>, ...,
+&nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">argument</span></span><span size="2"><sub>n</sub></span></span> are evaluated is not specified.<br>
+<br>
+Arguments and parameters are matched according to their respective
+labels. Argument order is irrelevant, except among arguments with the
+same label, or no label.<br>
+<br>
+If a parameter is specified as optional (label prefixed by <span class="font-tt">?</span>) in the
+type of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>, the corresponding argument will be automatically
+wrapped with the constructor <span class="font-tt">Some</span>, except if the argument itself is
+also prefixed by <span class="font-tt">?</span>, in which case it is passed as is.
+If a non-labeled argument is passed, and its corresponding parameter
+is preceded by one or several optional parameters, then these
+parameters are <em>defaulted</em>, <em>i.e.</em> the value <span class="font-tt">None</span> will be
+passed for them.
+All other missing parameters (without corresponding argument), both
+optional and non-optional, will be kept, and the result of the
+function will still be a function of these missing parameters to the
+body of <span class="nonterminal"><span class="font-it"><span class="font-tt">f</span></span></span>.<br>
+<br>
+As a special case, if the function has a known arity, all the
+arguments are unlabeled, and their number matches the number of
+non-optional parameters, then labels are ignored and non-optional
+parameters are matched in their definition order. Optional arguments
+are defaulted.<br>
+<br>
+In all cases but exact match of order and labels, without optional
+parameters, the function type should be known at the application
+point. This can be ensured by adding a type constraint. Principality
+of the derivation can be checked in the <span class="font-tt">-principal</span> mode.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Function definition</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+Two syntactic forms are provided to define functions. The first form
+is introduced by the keyword <span class="font-tt">function</span>:
+<a name="@manual.kwd40"></a><br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">function</span></span></td>
+<td align="left" nowrap=""><span class="nonterminal"><span class="font-it">pattern</span></span><span size="2"><sub>1</sub></span></td>
+<td align="left" nowrap=""><span class="syntax-token"><span class="font-tt">-&gt;</span></span></td>
+<td align="left" nowrap=""><span class="nonterminal"><span class="font-it">expr</span></span><span size="2"><sub>1</sub></span></td>
+</tr>
+<tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">|</span></span></td>
+<td align="left" nowrap="">...</td>
+</tr>
+<tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">|</span></span></td>
+<td align="left" nowrap=""><span class="font-it"><span class="nonterminal">pattern</span><span size="2"><sub>n</sub></span></span></td>
+<td align="left" nowrap=""><span class="syntax-token"><span class="font-tt">-&gt;</span></span></td>
+<td align="left" nowrap=""><span class="font-it"><span class="nonterminal">expr</span><span size="2"><sub>n</sub></span></span></td>
+</tr></tbody></table></div>
+This expression evaluates to a functional value with one argument.
+When this function is applied to a value <span class="font-it">v</span>, this value is
+matched against each pattern <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span><span size="2"><sub>1</sub></span> to <span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>n</sub></span></span>.
+If one of these matchings succeeds, that is, if the value <span class="font-it">v</span>
+matches the pattern <span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>i</sub></span></span> for some <span class="font-it">i</span>,
+then the expression <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>i</sub></span></span> associated to the selected pattern
+is evaluated, and its value becomes the value of the function
+application. The evaluation of <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>i</sub></span></span> takes place in an
+environment enriched by the bindings performed during the matching.<br>
+<br>
+If several patterns match the argument <span class="font-it">v</span>, the one that occurs
+first in the function definition is selected. If none of the patterns
+matches the argument, the exception <span class="font-tt">Match_failure</span> is raised.
+<a name="@manual0"></a><br>
+<br>
+<br>
+<br>
+<br>
+The other form of function definition is introduced by the keyword <span class="font-tt">fun</span>:
+<a name="@manual.kwd41"></a>
+<div align="center">
+<span class="syntax-token"><span class="font-tt">fun</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">parameter</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">parameter</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+</div>
+This expression is equivalent to:
+<div align="center">
+<span class="syntax-token"><span class="font-tt">fun</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">parameter</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> ... <span class="syntax-token"><span class="font-tt">fun</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">parameter</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+</div>
+Functions of the form <span class="syntax-token"><span class="font-tt">fun</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">optlabel</span></span> <span class="syntax-token"><span class="font-tt">(</span></span> &nbsp;<span class="font-tt"><span class="font-it">pattern</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span><span size="2"><sub>0</sub></span> <span class="syntax-token"><span class="font-tt">)</span> <span class="font-tt">-&gt;</span></span>
+&nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> are equivalent to
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="syntax-token"><span class="font-tt">fun</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">optlabel</span> &nbsp;<span class="font-tt">x</span></span> <span class="syntax-token"><span class="font-tt">-&gt;</span>
+ <span class="font-tt">let</span></span> &nbsp;<span class="font-tt"><span class="font-it">pattern</span></span> <span class="syntax-token"><span class="font-tt">=</span>
+ <span class="font-tt">match</span></span> &nbsp;<span class="font-tt"><span class="font-it">x</span></span> <span class="syntax-token"><span class="font-tt">with</span> <span class="font-tt">Some</span></span> &nbsp;<span class="font-tt"><span class="font-it">x</span></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="font-tt"><span class="font-it">x</span></span> <span class="syntax-token"><span class="font-tt">|</span> <span class="font-tt">None</span> <span class="font-tt">-&gt;</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span><span size="2"><sub>0</sub></span>
+ <span class="syntax-token"><span class="font-tt">in</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span></td>
+</tr></tbody></table></div>
+where <span class="nonterminal"><span class="font-it"><span class="font-tt">x</span></span></span> is a fresh variable. When <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>0</sub></span> will be evaluated is left
+unspecified.<br>
+<br>
+After these two transformations, expressions are of the form
+<div align="center">
+<span class="syntax-token"><span class="font-tt">fun</span></span> [<span class="nonterminal"><span class="font-it"><span class="font-tt">label</span></span></span><span size="2"><sub>1</sub></span>] &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> ... <span class="syntax-token"><span class="font-tt">fun</span></span> &nbsp;[<span class="font-it"><span class="nonterminal"><span class="font-tt">label</span></span><span size="2"><sub>n</sub></span></span>] &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+</div>
+If we ignore labels, which will only be meaningful at function
+application, this is equivalent to
+<div align="center">
+<span class="syntax-token"><span class="font-tt">function</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> ... <span class="syntax-token"><span class="font-tt">function</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+</div>
+That is, the <span class="font-tt">fun</span> expression above evaluates to a curried function
+with <span class="font-it">n</span> arguments: after applying this function <span class="font-it">n</span> times to the
+values <span class="font-it">v</span><span size="2"><sub>1</sub></span>&nbsp;...&nbsp;<span class="font-it">v<span size="2"><sub>m</sub></span></span>, the values will be matched
+in parallel against the patterns <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>n</sub></span></span>.
+If the matching succeeds, the function returns the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> in
+an environment enriched by the bindings performed during the matchings.
+If the matching fails, the exception <span class="font-tt">Match_failure</span> is raised.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Guards in pattern-matchings</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd42"></a>
+Cases of a pattern matching (in the <span class="font-tt">function</span>, <span class="font-tt">fun</span>, <span class="font-tt">match</span> and
+<span class="font-tt">try</span> constructs) can include guard expressions, which are
+arbitrary boolean expressions that must evaluate to <span class="font-tt">true</span> for the
+match case to be selected. Guards occur just before the <span class="font-tt">-&gt;</span> token and
+are introduced by the <span class="font-tt">when</span> keyword:<br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">function</span></span></td>
+<td align="left" nowrap=""><span class="nonterminal"><span class="font-it">pattern</span></span><span size="2"><sub>1</sub></span> &nbsp; [<span class="syntax-token"><span class="font-tt">when</span></span> &nbsp; <span class="nonterminal"><span class="font-it">cond</span></span><span size="2"><sub>1</sub></span>]</td>
+<td align="left" nowrap=""><span class="syntax-token"><span class="font-tt">-&gt;</span></span></td>
+<td align="left" nowrap=""><span class="nonterminal"><span class="font-it">expr</span></span><span size="2"><sub>1</sub></span></td>
+</tr>
+<tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">|</span></span></td>
+<td align="left" nowrap="">...</td>
+</tr>
+<tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">|</span></span></td>
+<td align="left" nowrap=""><span class="font-it"><span class="nonterminal">pattern</span><span size="2"><sub>n</sub></span></span> &nbsp; [<span class="syntax-token"><span class="font-tt">when</span></span> &nbsp; <span class="font-it"><span class="nonterminal">cond</span><span size="2"><sub>n</sub></span></span>]</td>
+<td align="left" nowrap=""><span class="syntax-token"><span class="font-tt">-&gt;</span></span></td>
+<td align="left" nowrap=""><span class="font-it"><span class="nonterminal">expr</span><span size="2"><sub>n</sub></span></span></td>
+</tr></tbody></table></div><br>
+Matching proceeds as described before, except that if the value
+matches some pattern <span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>i</sub></span></span> which has a guard <span class="font-it"><span class="nonterminal"><span class="font-tt">cond</span></span><span size="2"><sub>i</sub></span></span>, then the
+expression <span class="font-it"><span class="nonterminal"><span class="font-tt">cond</span></span><span size="2"><sub>i</sub></span></span> is evaluated (in an environment enriched by the
+bindings performed during matching). If <span class="font-it"><span class="nonterminal"><span class="font-tt">cond</span></span><span size="2"><sub>i</sub></span></span> evaluates to <span class="font-tt">true</span>,
+then <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>i</sub></span></span> is evaluated and its value returned as the result of the
+matching, as usual. But if <span class="font-it"><span class="nonterminal"><span class="font-tt">cond</span></span><span size="2"><sub>i</sub></span></span> evaluates to <span class="font-tt">false</span>, the matching
+is resumed against the patterns following <span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>i</sub></span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Local definitions</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="s:localdef"></a><br>
+<a name="@manual.kwd43"></a><br>
+The <span class="font-tt">let</span> and <span class="font-tt">let rec</span> constructs bind value names locally.
+The construct
+<div align="center">
+<span class="syntax-token"><span class="font-tt">let</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">and</span></span> ... <span class="syntax-token"><span class="font-tt">and</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">in</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+</div>
+evaluates <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> in some unspecified order, then matches
+their values against the patterns <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>n</sub></span></span>. If the
+matchings succeed, <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> is evaluated in the environment enriched by
+the bindings performed during matching, and the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> is
+returned as the value of the whole <span class="font-tt">let</span> expression. If one of the
+matchings fails, the exception <span class="font-tt">Match_failure</span> is raised.
+<a name="@manual1"></a><br>
+<br>
+An alternate syntax is provided to bind variables to functional
+values: instead of writing
+<div align="center">
+<span class="syntax-token"><span class="font-tt">let</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">ident</span></span> <span class="syntax-token"><span class="font-tt">=</span> <span class="font-tt">fun</span></span> &nbsp;<span class="font-tt"><span class="font-it">parameter</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">parameter</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+</div>
+in a <span class="font-tt">let</span> expression, one may instead write
+<div align="center">
+<span class="syntax-token"><span class="font-tt">let</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span> &nbsp;<span class="font-tt">parameter</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">parameter</span></span><span size="2"><sub>m</sub></span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+</div><br>
+<br>
+Recursive definitions of names are introduced by <span class="font-tt">let rec</span>:
+<div align="center">
+<span class="syntax-token"><span class="font-tt">let</span> <span class="font-tt">rec</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">and</span></span> ... <span class="syntax-token"><span class="font-tt">and</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span>
+ <span class="syntax-token"><span class="font-tt">in</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+</div>
+The only difference with the <span class="font-tt">let</span> construct described above is
+that the bindings of names to values performed by the
+pattern-matching are considered already performed when the expressions
+<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> to <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> are evaluated. That is, the expressions <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span>
+to <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> can reference identifiers that are bound by one of the
+patterns <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span><span size="2"><sub>1</sub></span>, ..., &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>n</sub></span></span>, and expect them to have the
+same value as in <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>, the body of the <span class="font-tt">let rec</span> construct.<br>
+<br>
+The recursive definition is guaranteed to behave as described above if
+the expressions <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> to <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> are function definitions
+(<span class="syntax-token"><span class="font-tt">fun</span></span> ... or <span class="syntax-token"><span class="font-tt">function</span></span> ...), and the patterns <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span><span size="2"><sub>1</sub></span>
+... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>n</sub></span></span> are just value names, as in:
+<div align="center">
+<span class="syntax-token"><span class="font-tt">let</span> <span class="font-tt">rec</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span> <span class="font-tt">fun</span></span> ...
+<span class="syntax-token"><span class="font-tt">and</span></span> ...
+<span class="syntax-token"><span class="font-tt">and</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">=</span> <span class="font-tt">fun</span></span> ...
+<span class="syntax-token"><span class="font-tt">in</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+</div>
+This defines <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span> as mutually recursive functions
+local to <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>. <br>
+<br>
+The behavior of other forms of <span class="font-tt">let rec</span> definitions is
+implementation-dependent. The current implementation also supports
+a certain class of recursive definitions of non-functional values,
+as explained in section&nbsp;<a href="manual021.html#s:letrecvalues">7.3</a>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc67">6.7.2</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Control structures</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Sequence</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> evaluates <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> first, then
+<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span>, and returns the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Conditional</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<a name="@manual.kwd44"></a><br>
+The expression <span class="syntax-token"><span class="font-tt">if</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">then</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">else</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>3</sub></span> evaluates to
+the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> if <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> evaluates to the boolean <span class="syntax-token"><span class="font-tt">true</span></span>,
+and to the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>3</sub></span> if <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> evaluates to the boolean
+<span class="syntax-token"><span class="font-tt">false</span></span>.<br>
+<br>
+The <span class="syntax-token"><span class="font-tt">else</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>3</sub></span> part can be omitted, in which case it defaults to
+<span class="syntax-token"><span class="font-tt">else</span> <span class="font-tt">()</span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Case expression</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><a name="@manual.kwd45"></a><br>
+The expression
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">match</span></span></td>
+<td align="left" nowrap=""><span class="nonterminal"><span class="font-it">expr</span></span></td>
+</tr>
+<tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">with</span></span></td>
+<td align="left" nowrap=""><span class="nonterminal"><span class="font-it">pattern</span></span><span size="2"><sub>1</sub></span></td>
+<td align="left" nowrap=""><span class="syntax-token"><span class="font-tt">-&gt;</span></span></td>
+<td align="left" nowrap=""><span class="nonterminal"><span class="font-it">expr</span></span><span size="2"><sub>1</sub></span></td>
+</tr>
+<tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">|</span></span></td>
+<td align="left" nowrap="">...</td>
+</tr>
+<tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">|</span></span></td>
+<td align="left" nowrap=""><span class="font-it"><span class="nonterminal">pattern</span><span size="2"><sub>n</sub></span></span></td>
+<td align="left" nowrap=""><span class="syntax-token"><span class="font-tt">-&gt;</span></span></td>
+<td align="left" nowrap=""><span class="font-it"><span class="nonterminal">expr</span><span size="2"><sub>n</sub></span></span></td>
+</tr></tbody></table></div>
+matches the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> against the patterns <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span><span size="2"><sub>1</sub></span> to
+<span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>n</sub></span></span>. If the matching against <span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>i</sub></span></span> succeeds, the
+associated expression <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>i</sub></span></span> is evaluated, and its value becomes the
+value of the whole <span class="syntax-token"><span class="font-tt">match</span></span> expression. The evaluation of
+<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>i</sub></span></span> takes place in an environment enriched by the bindings
+performed during matching. If several patterns match the value of
+<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>, the one that occurs first in the <span class="syntax-token"><span class="font-tt">match</span></span> expression is
+selected. If none of the patterns match the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>, the
+exception <span class="syntax-token"><span class="font-tt">Match_failure</span></span> is raised.
+<a name="@manual2"></a><br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Boolean operators</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">&amp;&amp;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> evaluates to <span class="syntax-token"><span class="font-tt">true</span></span> if both
+<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> and <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> evaluate to <span class="syntax-token"><span class="font-tt">true</span></span>; otherwise, it evaluates to
+<span class="syntax-token"><span class="font-tt">false</span></span>. The first component, <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span>, is evaluated first. The
+second component, <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span>, is not evaluated if the first component
+evaluates to <span class="syntax-token"><span class="font-tt">false</span></span>. Hence, the expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">&amp;&amp;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> behaves 
+exactly as
+<div align="center">
+<span class="syntax-token"><span class="font-tt">if</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">then</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">else</span> <span class="font-tt">false</span></span>.
+</div><br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">||</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> evaluates to <span class="syntax-token"><span class="font-tt">true</span></span> if one of
+<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> and <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> evaluates to <span class="syntax-token"><span class="font-tt">true</span></span>; otherwise, it evaluates to
+<span class="syntax-token"><span class="font-tt">false</span></span>. The first component, <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span>, is evaluated first. The
+second component, <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span>, is not evaluated if the first component
+evaluates to <span class="syntax-token"><span class="font-tt">true</span></span>. Hence, the expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">||</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> behaves 
+exactly as
+<div align="center">
+<span class="syntax-token"><span class="font-tt">if</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">then</span> <span class="font-tt">true</span> <span class="font-tt">else</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span>.
+</div><br>
+<a name="@manual.kwd46"></a>
+The boolean operator <span class="syntax-token"><span class="font-tt">&amp;</span></span> is synonymous for <span class="syntax-token"><span class="font-tt">&amp;&amp;</span></span>. The boolean operator
+<span class="syntax-token"><span class="font-tt">or</span></span> is synonymous for <span class="syntax-token"><span class="font-tt">||</span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Loops</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd47"></a>
+The expression <span class="syntax-token"><span class="font-tt">while</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">do</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">done</span></span> repeatedly
+evaluates <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> while <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> evaluates to <span class="syntax-token"><span class="font-tt">true</span></span>. The loop
+condition <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> is evaluated and tested at the beginning of each
+iteration. The whole <span class="syntax-token"><span class="font-tt">while</span></span> ... <span class="syntax-token"><span class="font-tt">done</span></span> expression evaluates to
+the unit value <span class="syntax-token"><span class="font-tt">()</span></span>.<br>
+<br>
+<a name="@manual.kwd48"></a>
+The expression <span class="syntax-token"><span class="font-tt">for</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">to</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">do</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>3</sub></span> <span class="syntax-token"><span class="font-tt">done</span></span>
+first evaluates the expressions <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> and <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> (the boundaries)
+into integer values <span class="font-it">n</span> and <span class="font-it">p</span>. Then, the loop body <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>3</sub></span> is
+repeatedly evaluated in an environment where <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span> is successively
+bound to the values
+ <span class="font-it">n</span>, <span class="font-it">n</span>+1, ..., <span class="font-it">p</span>-1, <span class="font-it">p</span>.
+ The loop body is never evaluated if <span class="font-it">n</span> &gt; <span class="font-it">p</span>.<br>
+<br>
+The expression <span class="syntax-token"><span class="font-tt">for</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">downto</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">do</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>3</sub></span> <span class="syntax-token"><span class="font-tt">done</span></span>
+evaluates similarly, except that <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span> is successively bound to the values
+ <span class="font-it">n</span>, <span class="font-it">n</span>-1, ..., <span class="font-it">p</span>+1, <span class="font-it">p</span>.
+ The loop body is never evaluated if <span class="font-it">n</span> &lt; <span class="font-it">p</span>.<br>
+<br>
+In both cases, the whole <span class="syntax-token"><span class="font-tt">for</span></span> expression evaluates to the unit
+value <span class="syntax-token"><span class="font-tt">()</span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Exception handling</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<a name="@manual.kwd49"></a><br>
+The expression
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">try&nbsp;</span></span></td>
+<td align="left" nowrap=""><span class="nonterminal"><span class="font-it">expr</span></span></td>
+</tr>
+<tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">with</span></span></td>
+<td align="left" nowrap=""><span class="nonterminal"><span class="font-it">pattern</span></span><span size="2"><sub>1</sub></span></td>
+<td align="left" nowrap=""><span class="syntax-token"><span class="font-tt">-&gt;</span></span></td>
+<td align="left" nowrap=""><span class="nonterminal"><span class="font-it">expr</span></span><span size="2"><sub>1</sub></span></td>
+</tr>
+<tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">|</span></span></td>
+<td align="left" nowrap="">...</td>
+</tr>
+<tr><td align="right" nowrap=""><span class="syntax-token"><span class="font-tt">|</span></span></td>
+<td align="left" nowrap=""><span class="font-it"><span class="nonterminal">pattern</span><span size="2"><sub>n</sub></span></span></td>
+<td align="left" nowrap=""><span class="syntax-token"><span class="font-tt">-&gt;</span></span></td>
+<td align="left" nowrap=""><span class="font-it"><span class="nonterminal">expr</span><span size="2"><sub>n</sub></span></span></td>
+</tr></tbody></table></div>
+evaluates the expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> and returns its value if the
+evaluation of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> does not raise any exception. If the evaluation
+of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> raises an exception, the exception value is matched against
+the patterns <span class="nonterminal"><span class="font-it"><span class="font-tt">pattern</span></span></span><span size="2"><sub>1</sub></span> to <span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>n</sub></span></span>. If the matching against
+<span class="font-it"><span class="nonterminal"><span class="font-tt">pattern</span></span><span size="2"><sub>i</sub></span></span> succeeds, the associated expression <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>i</sub></span></span> is evaluated,
+and its value becomes the value of the whole <span class="syntax-token"><span class="font-tt">try</span></span> expression. The
+evaluation of <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>i</sub></span></span> takes place in an environment enriched by the
+bindings performed during matching. If several patterns match the value of
+<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>, the one that occurs first in the <span class="syntax-token"><span class="font-tt">try</span></span> expression is
+selected. If none of the patterns matches the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>, the
+exception value is raised again, thereby transparently ``passing
+through'' the <span class="syntax-token"><span class="font-tt">try</span></span> construct.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc68">6.7.3</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Operations on data structures</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Products</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">,</span></span> ... <span class="syntax-token"><span class="font-tt">,</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> evaluates to the
+<span class="font-it">n</span>-tuple of the values of expressions <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> to <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span>. The
+evaluation order for the subexpressions is not specified.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Variants</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">constr</span> &nbsp;<span class="font-tt">expr</span></span></span> evaluates to the variant value whose
+constructor is <span class="nonterminal"><span class="font-it"><span class="font-tt">constr</span></span></span>, and whose argument is the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>.<br>
+<br>
+For lists, some syntactic sugar is provided. The expression
+<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">::</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> stands for the constructor <span class="syntax-token"><span class="font-tt">(</span> <span class="font-tt">::</span> <span class="font-tt">)</span></span> 
+applied to the argument <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">,</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">)</span></span>, and therefore
+evaluates to the list whose head is the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> and whose tail
+is the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span>. The expression <span class="syntax-token"><span class="font-tt">[</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span>
+&nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">]</span></span> is equivalent to <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">::</span></span> ... <span class="syntax-token"><span class="font-tt">::</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">::</span>
+<span class="font-tt">[]</span></span>, and therefore evaluates to the list whose elements are the
+values of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> to <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Polymorphic variants</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The expression <span class="syntax-token"><span class="font-tt">`</span></span><span class="nonterminal"><span class="font-it"><span class="font-tt">tag-name</span> &nbsp;<span class="font-tt">expr</span></span></span> evaluates to the variant value whose
+tag is <span class="nonterminal"><span class="font-it"><span class="font-tt">tag-name</span></span></span>, and whose argument is the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Records</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The expression <span class="syntax-token"><span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">field</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">=</span></span>
+&nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">}</span></span> evaluates to the record value
+<span class="syntax-token"><span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">v</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">field</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">v</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">}</span></span>,
+where <span class="font-it"><span class="nonterminal"><span class="font-tt">v</span></span><span size="2"><sub>i</sub></span></span> is the value of <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>i</sub></span></span> for <span class="font-it">i</span> = 1,... , <span class="font-it">n</span>.
+The fields <span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span><span size="2"><sub>1</sub></span> to <span class="font-it"><span class="nonterminal"><span class="font-tt">field</span></span><span size="2"><sub>n</sub></span></span> must all belong to the same record
+types; all fields belonging to this record type must appear exactly
+once in the record expression, though they can appear in any
+order. The order in which <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> to <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> are evaluated is not
+specified.<br>
+<br>
+The expression
+<span class="syntax-token"><span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">with</span></span> &nbsp;<span class="font-tt"><span class="font-it">field</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">field</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">}</span></span>
+builds a fresh record with fields <span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">field</span></span><span size="2"><sub>n</sub></span></span> equal to
+<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span>, and all other fields having the same value as
+in the record <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>. In other terms, it returns a shallow copy of
+the record <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>, except for the fields <span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">field</span></span><span size="2"><sub>n</sub></span></span>,
+which are initialized to <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> ... &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span>.<br>
+<br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span> evaluates <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> to a record
+value, and returns the value associated to <span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span> in this record
+value.<br>
+<br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">field</span></span> <span class="syntax-token"><span class="font-tt">&lt;-</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span><span size="2"><sub>2</sub></span> evaluates <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> to a record
+value, which is then modified in-place by replacing the value
+associated to <span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span> in this record by the value of
+<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span>. This operation is permitted only if <span class="nonterminal"><span class="font-it"><span class="font-tt">field</span></span></span> has been
+declared <span class="syntax-token"><span class="font-tt">mutable</span></span> in the definition of the record type. The whole
+expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">field</span></span> <span class="syntax-token"><span class="font-tt">&lt;-</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span><span size="2"><sub>2</sub></span> evaluates to the unit value
+<span class="syntax-token"><span class="font-tt">()</span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Arrays</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The expression <span class="syntax-token"><span class="font-tt">[|</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">;</span></span> ... <span class="syntax-token"><span class="font-tt">;</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">|]</span></span> evaluates to
+a <span class="font-it">n</span>-element array, whose elements are initialized with the values of
+<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> to <span class="font-it"><span class="nonterminal"><span class="font-tt">expr</span></span><span size="2"><sub>n</sub></span></span> respectively. The order in which these
+expressions are evaluated is unspecified.<br>
+<br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">.(</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">)</span></span> returns the value of element
+number <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> in the array denoted by <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span>. The first element
+has number 0; the last element has number <span class="font-it">n</span>-1, where <span class="font-it">n</span> is the
+size of the array. The exception <span class="font-tt">Invalid_argument</span> is raised if the
+access is out of bounds.<br>
+<br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">.(</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">)</span> <span class="font-tt">&lt;-</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>3</sub></span> modifies in-place
+the array denoted by <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span>, replacing element number <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> by
+the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>3</sub></span>. The exception <span class="font-tt">Invalid_argument</span> is raised if
+the access is out of bounds. The value of the whole expression is <span class="syntax-token"><span class="font-tt">()</span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Strings</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">.[</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">]</span></span> returns the value of character
+number <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> in the string denoted by <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span>. The first character
+has number 0; the last character has number <span class="font-it">n</span>-1, where <span class="font-it">n</span> is the
+length of the string. The exception <span class="font-tt">Invalid_argument</span> is raised if the
+access is out of bounds.<br>
+<br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">.[</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">]</span> <span class="font-tt">&lt;-</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>3</sub></span> modifies in-place
+the string denoted by <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span>, replacing character number <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> by
+the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>3</sub></span>. The exception <span class="font-tt">Invalid_argument</span> is raised if
+the access is out of bounds. The value of the whole expression is <span class="syntax-token"><span class="font-tt">()</span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc69">6.7.4</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Operators</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+Symbols from the class <span class="syntax-token"><span class="font-tt">infix-symbols</span></span>, as well as the keywords
+<span class="font-tt">*</span>, <span class="font-tt">=</span>, <span class="font-tt">or</span> and <span class="font-tt">&amp;</span>, can appear in infix position (between two
+expressions). Symbols from the class <span class="syntax-token"><span class="font-tt">prefix-symbols</span></span>
+can appear in prefix position (in front of an expression).<br>
+<br>
+Infix and prefix symbols do not have a fixed meaning: they are simply
+interpreted as applications of functions bound to the names
+corresponding to the symbols. The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">prefix-symbol</span> &nbsp;<span class="font-tt">expr</span></span></span> is
+interpreted as the application <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">prefix-symbol</span></span> <span class="syntax-token"><span class="font-tt">)</span></span>
+&nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span>. Similarly, the expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>1</sub></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">infix-symbol</span> &nbsp;<span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span> is
+interpreted as the application <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">infix-symbol</span></span> <span class="syntax-token"><span class="font-tt">)</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span><span size="2"><sub>1</sub></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span><span size="2"><sub>2</sub></span>.<br>
+<br>
+The table below lists the symbols defined in the initial environment
+and their initial meaning. (See the description of the standard
+library module <span class="font-tt">Pervasive</span> in chapter&nbsp;<a href="manual034.html#c:stdlib">20</a> for more
+details). Their meaning may be changed at any time using
+<span class="syntax-token"><span class="font-tt">let</span></span> <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">infix-op</span></span> <span class="syntax-token"><span class="font-tt">)</span></span> &nbsp;<span class="font-tt"><span class="font-it">name</span></span></span><span size="2"><sub>1</sub></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">=</span></span> ...<br>
+<div align="center"><table border="1" cellspacing="0" cellpadding="1" width="80%">
+<tbody><tr><td align="center" nowrap=""><span class="font-bold">Operator</span></td>
+<td align="center" nowrap=""><span class="font-bold">Initial meaning</span></td>
+</tr>
+<tr><td valign="top" align="left" nowrap="">
+<span class="font-tt">+</span></td>
+<td valign="top" align="left">Integer addition.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">-</span> (infix)</td>
+<td valign="top" align="left">Integer subtraction.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">-</span> (prefix)</td>
+<td valign="top" align="left">Integer negation.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">*</span></td>
+<td valign="top" align="left">Integer multiplication.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">/</span></td>
+<td valign="top" align="left">Integer division.
+ Raise <span class="font-tt">Division_by_zero</span> if second argument is zero.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">mod</span></td>
+<td valign="top" align="left">Integer modulus. Raise
+ <span class="font-tt">Division_by_zero</span> if second argument is zero.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">land</span></td>
+<td valign="top" align="left">Bitwise logical ``and'' on integers.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">lor</span></td>
+<td valign="top" align="left">Bitwise logical ``or'' on integers.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">lxor</span></td>
+<td valign="top" align="left">Bitwise logical ``exclusive or'' on integers.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">lsl</span></td>
+<td valign="top" align="left">Bitwise logical shift left on integers.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">lsr</span></td>
+<td valign="top" align="left">Bitwise logical shift right on integers.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">asr</span></td>
+<td valign="top" align="left">Bitwise arithmetic shift right on integers.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">+.</span></td>
+<td valign="top" align="left">Floating-point addition.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">-.</span> (infix)</td>
+<td valign="top" align="left">Floating-point subtraction.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">-.</span> (prefix)</td>
+<td valign="top" align="left">Floating-point negation.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">*.</span></td>
+<td valign="top" align="left">Floating-point multiplication.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">/.</span></td>
+<td valign="top" align="left">Floating-point division.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">**</span></td>
+<td valign="top" align="left">Floating-point exponentiation.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">@</span> </td>
+<td valign="top" align="left">List concatenation.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">^</span> </td>
+<td valign="top" align="left">String concatenation.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">!</span> </td>
+<td valign="top" align="left">Dereferencing (return the current
+ contents of a reference).</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">:=</span></td>
+<td valign="top" align="left">Reference assignment (update the
+ reference given as first argument with the value of the second
+ argument).</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">=</span> </td>
+<td valign="top" align="left">Structural equality test.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">&lt;&gt;</span> </td>
+<td valign="top" align="left">Structural inequality test.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">==</span> </td>
+<td valign="top" align="left">Physical equality test.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">!=</span> </td>
+<td valign="top" align="left">Physical inequality test.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">&lt;</span> </td>
+<td valign="top" align="left">Test ``less than''.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">&lt;=</span> </td>
+<td valign="top" align="left">Test ``less than or equal''.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">&gt;</span> </td>
+<td valign="top" align="left">Test ``greater than''.</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">&gt;=</span> </td>
+<td valign="top" align="left">Test ``greater than or equal''.</td>
+</tr></tbody></table></div><br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc70">6.7.5</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Objects</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="s:objects"></a><br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Object creation</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd50"></a><br>
+When <span class="nonterminal"><span class="font-it"><span class="font-tt">class-path</span></span></span> evaluates to a class body, <span class="syntax-token"><span class="font-tt">new</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">class-path</span></span></span>
+evaluates to an object containing the instance variables and
+methods of this class.<br>
+<br>
+When <span class="nonterminal"><span class="font-it"><span class="font-tt">class-path</span></span></span> evaluates to a class function, <span class="syntax-token"><span class="font-tt">new</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">class-path</span></span></span>
+evaluates to a function expecting the same number of arguments and
+returning a new object of this class.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Message sending</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The expression <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">#</span></span> &nbsp;<span class="font-tt"><span class="font-it">method-name</span></span></span> invokes the method
+<span class="nonterminal"><span class="font-it"><span class="font-tt">method-name</span></span></span> of the object denoted by <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>.<br>
+<br>
+If <span class="nonterminal"><span class="font-it"><span class="font-tt">method-name</span></span></span> is a polymorphic method, its type should be known at
+the invocation site. This is true for instance if <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> is the name
+of a fresh object (<span class="syntax-token"><span class="font-tt">let</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span> = <span class="syntax-token"><span class="font-tt">new</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">class-path</span></span></span> ... ) or if
+there is a type constraint. Principality of the derivation can be
+checked in the <span class="font-tt">-principal</span> mode.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Accessing and modifying instance variables</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The instance variables of a class are visible only in the body of the
+methods defined in the same class or a class that inherits from the
+class defining the instance variables. The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">inst-var-name</span></span></span>
+evaluates to the value of the given instance variable. The expression
+<span class="nonterminal"><span class="font-tt"><span class="font-it">inst-var-name</span></span> <span class="syntax-token"><span class="font-tt">&lt;-</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> assigns the value of <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> to the instance
+variable <span class="nonterminal"><span class="font-it"><span class="font-tt">inst-var-name</span></span></span>, which must be mutable. The whole expression
+<span class="nonterminal"><span class="font-tt"><span class="font-it">inst-var-name</span></span> <span class="syntax-token"><span class="font-tt">&lt;-</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> evaluates to <span class="syntax-token"><span class="font-tt">()</span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Coercion</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The type of an object can be coerced (weakened) to a supertype.
+The expression <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span></span> <span class="font-tt">:&gt;</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">typexpr</span></span></span> <span class="font-tt">)</span></span> coerces the expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+to type <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>.
+The expression <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">expr</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">:&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>2</sub></span> <span class="syntax-token"><span class="font-tt">)</span></span> coerces the
+expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> from type <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>1</sub></span> to type <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span><span size="2"><sub>2</sub></span>.
+The former operator will sometimes fail to coerce an expression <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>
+from a type <span class="nonterminal"><span class="font-it"><span class="font-tt">t</span></span></span><span size="2"><sub>1</sub></span> to a type <span class="nonterminal"><span class="font-it"><span class="font-tt">t</span></span></span><span size="2"><sub>2</sub></span> even if type <span class="nonterminal"><span class="font-it"><span class="font-tt">t</span></span></span><span size="2"><sub>1</sub></span> is a subtype of type
+<span class="nonterminal"><span class="font-it"><span class="font-tt">t</span></span></span><span size="2"><sub>2</sub></span>: in the current implementation it only expands two levels of
+type abbreviations containing objects and/or variants, keeping only
+recursion when it is explicit in the class type. In case of failure,
+the latter operator should be used.<br>
+<br>
+In a class definition, coercion to the type this class defines is the
+identity, as this type abbreviation is not yet completely defined.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Object duplication</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+An object can be duplicated using the library function <span class="font-tt">Oo.copy</span>
+(see 
+<a href="api/index.html">Module <span class="font-tt">Oo</span></a>). Inside a method, the expression
+ <span class="syntax-token"><span class="font-tt">{&lt;</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">inst-var-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">inst-var-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">expr</span></span></span> } <span class="syntax-token"><span class="font-tt">&gt;}</span></span>
+returns a copy of self with the given instance variables replaced by
+the values of the associated expressions; other instance variables
+have the same value in the returned object as in self.<br>
+<br>
+
+<br>
+<br>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual014.html">« manual014.html</a><a class="next" href="manual016.html">manual016.html »</a></div></section></div></body></html>

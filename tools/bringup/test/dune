@@ -1,0 +1,5 @@
+(test
+ (name bringup_test)
+ (deps
+  (glob_files fixtures/*))
+ (libraries bringup_lib lambdasoup str unix))

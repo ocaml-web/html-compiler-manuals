@@ -1,42 +1,43 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.32">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>8.19  Documentation comments</title>
-</head>
-<body>
-<a href="manual040.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="manual042.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
-<h2 class="section" id="sec275">8.19  Documentation comments</h2>
+<title>OCaml - 8.19&nbsp;&nbsp;Documentation comments</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>language</nav><ul id="part-menu"><li><a href="language.html">language</a></li><li><a href="extn.html">extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.08</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">8.19&nbsp;&nbsp;Documentation comments</a></li><li><a href="manual041.html#sec276">8.19.1&nbsp;&nbsp;Floating comments</a>
+</li><li><a href="manual041.html#sec277">8.19.2&nbsp;&nbsp;Item comments</a>
+</li><li><a href="manual041.html#sec278">8.19.3&nbsp;&nbsp;Label comments</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h2 class="section" id="sec275">8.19&nbsp;&nbsp;Documentation comments</h2>
 <ul>
-<li><a href="manual041.html#sec276">8.19.1  Floating comments</a>
-</li><li><a href="manual041.html#sec277">8.19.2  Item comments</a>
-</li><li><a href="manual041.html#sec278">8.19.3  Label comments</a>
+<li><a href="manual041.html#sec276">8.19.1&nbsp;&nbsp;Floating comments</a>
+</li><li><a href="manual041.html#sec277">8.19.2&nbsp;&nbsp;Item comments</a>
+</li><li><a href="manual041.html#sec278">8.19.3&nbsp;&nbsp;Label comments</a>
 </li></ul>
 <p>
-(Introduced in OCaml 4.03)</p><p>Comments which start with <span class="c003">**</span> are treated specially by the
+(Introduced in OCaml 4.03)</p><p>Comments which start with <span class="font-tt">**</span> are treated specially by the
 compiler. They are automatically converted during parsing into
 attributes (see <a href="manual035.html#s%3Aattributes">8.13</a>) to allow tools to process them as
 documentation.</p><p>Such comments can take three forms: <em>floating comments</em>, <em>item
-comments</em> and <em>label comments</em>. Any comment starting with <span class="c003">**</span> which
+comments</em> and <em>label comments</em>. Any comment starting with <span class="font-tt">**</span> which
 does not match one of these forms will cause the compiler to emit
-warning 50.</p><p>Comments which start with <span class="c003">**</span> are also used by the ocamldoc
+warning 50.</p><p>Comments which start with <span class="font-tt">**</span> are also used by the ocamldoc
 documentation generator (see <a href="ocamldoc.html#c%3Aocamldoc">16</a>). The three comment forms
 recognised by the compiler are a subset of the forms accepted by
 ocamldoc (see <a href="ocamldoc.html#s%3Aocamldoc-comments">16.2</a>).</p>
-<h3 class="subsection" id="sec276">8.19.1  Floating comments</h3>
+<h3 class="subsection" id="sec276">8.19.1&nbsp;&nbsp;Floating comments</h3>
 <p>Comments surrounded by blank lines that appear within structures,
 signatures, classes or class types are converted into
-<a class="syntax" href="manual035.html#floating-attribute"><span class="c010">floating-attribute</span></a>s. For example:</p><div class="caml-example verbatim">
+<a class="syntax" href="manual035.html#floating-attribute"><span class="nonterminal">floating-attribute</span></a>s. For example:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t = T
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t = T
 
  (** Now some definitions for [t] *)
 
@@ -47,7 +48,7 @@ signatures, classes or class types are converted into
 
 </div><p>will be converted to:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t = T
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t = T
 
  [@@@ocaml.text " Now some definitions for [t] "]
 
@@ -57,14 +58,14 @@ signatures, classes or class types are converted into
 
 
 </div>
-<h3 class="subsection" id="sec277">8.19.2  Item comments</h3>
+<h3 class="subsection" id="sec277">8.19.2&nbsp;&nbsp;Item comments</h3>
 <p>Comments which appear <em>immediately before</em> or <em>immediately
 after</em> a structure item, signature item, class item or class type item
-are converted into <a class="syntax" href="manual035.html#item-attribute"><span class="c010">item-attribute</span></a>s. Immediately before or immediately
-after means that there must be no blank lines, <span class="c003">;;</span>, or other
+are converted into <a class="syntax" href="manual035.html#item-attribute"><span class="nonterminal">item-attribute</span></a>s. Immediately before or immediately
+after means that there must be no blank lines, <span class="font-tt">;;</span>, or other
 documentation comments between them. For example:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t = T
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t = T
  (** A description of [t] *)
 
 </div>
@@ -73,7 +74,7 @@ documentation comments between them. For example:</p><div class="caml-example ve
 
 </div><p>or</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> (** A description of [t] *)
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> (** A description of [t] *)
  type t = T
 </div>
 </pre>
@@ -81,7 +82,7 @@ documentation comments between them. For example:</p><div class="caml-example ve
 
 </div><p>will be converted to:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t = T
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t = T
  [@@ocaml.doc " A description of [t] "]
 </div>
 </pre>
@@ -90,7 +91,7 @@ documentation comments between them. For example:</p><div class="caml-example ve
 </div><p>Note that, if a comment appears immediately next to multiple items,
 as in:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t = T
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t = T
  (** An ambiguous comment *)
  type s = S
 </div>
@@ -99,7 +100,7 @@ as in:</p><div class="caml-example verbatim">
 
 </div><p>then it will be attached to both items:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t = T
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t = T
  [@@ocaml.doc " An ambiguous comment "]
  type s = S
  [@@ocaml.doc " An ambiguous comment "]
@@ -108,14 +109,14 @@ as in:</p><div class="caml-example verbatim">
 
 
 </div><p>and the compiler will emit warning 50.</p>
-<h3 class="subsection" id="sec278">8.19.3  Label comments</h3>
+<h3 class="subsection" id="sec278">8.19.3&nbsp;&nbsp;Label comments</h3>
 <p>Comments which appear <em>immediately after</em> a labelled argument,
 record field, variant constructor, object method or polymorphic variant
-constructor are are converted into <a class="syntax" href="manual035.html#attribute"><span class="c010">attribute</span></a>s. Immediately
+constructor are are converted into <a class="syntax" href="manual035.html#attribute"><span class="nonterminal">attribute</span></a>s. Immediately
 after means that there must be no blank lines or other documentation
 comments between them. For example:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t1 = lbl:int (** Labelled argument *) -&gt; unit
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t1 = lbl:int (** Labelled argument *) -&gt; unit
 
  type t2 = {
    fld: int; (** Record field *)
@@ -137,7 +138,7 @@ comments between them. For example:</p><div class="caml-example verbatim">
 
 </div><p>will be converted to:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t1 = lbl:(int [@ocaml.doc " Labelled argument "]) -&gt; unit
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t1 = lbl:(int [@ocaml.doc " Labelled argument "]) -&gt; unit
 
  type t2 = {
    fld: int [@ocaml.doc " Record field "];
@@ -159,7 +160,7 @@ comments between them. For example:</p><div class="caml-example verbatim">
 
 </div><p>Note that label comments take precedence over item comments, so:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t = T of string
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t = T of string
  (** Attaches to T not t *)
 </div>
 </pre>
@@ -167,14 +168,14 @@ comments between them. For example:</p><div class="caml-example verbatim">
 
 </div><p>will be converted to:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t =  T of string [@ocaml.doc " Attaches to T not t "]
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t =  T of string [@ocaml.doc " Attaches to T not t "]
 </div>
 </pre>
 
 
 </div><p>whilst:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t = T of string
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t = T of string
  (** Attaches to T not t *)
  (** Attaches to t *)
 </div>
@@ -183,16 +184,16 @@ comments between them. For example:</p><div class="caml-example verbatim">
 
 </div><p>will be converted to:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t =  T of string [@ocaml.doc " Attaches to T not t "]
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t =  T of string [@ocaml.doc " Attaches to T not t "]
  [@@ocaml.doc " Attaches to t "]
 </div>
 </pre>
 
 
 </div><p>In the absence of meaningful comment on the last constructor of
-a type, an empty comment <span class="c003">(**)</span> can be used instead:</p><div class="caml-example verbatim">
+a type, an empty comment&nbsp;<span class="font-tt">(**)</span> can be used instead:</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t = T of string
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t = T of string
  (**)
  (** Attaches to t *)
 </div>
@@ -201,16 +202,17 @@ a type, an empty comment <span class="c003">(**)</span> can be used instead:</p
 
 </div><p>will be converted directly to</p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t =  T of string
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t =  T of string
  [@@ocaml.doc " Attaches to t "]
 </div>
 </pre>
 
 
 </div>
-<hr>
-<a href="manual040.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="manual042.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual040.html">« records</a><a class="next" href="manual042.html">indexing operators »</a></div></section></div></body></html>

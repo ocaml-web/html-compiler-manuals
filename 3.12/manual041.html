@@ -1,35 +1,35 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"
-            "http://www.w3.org/TR/REC-html40/loose.dtd">
-<HTML>
-<HEAD>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
 
-<META http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
-<META name="GENERATOR" content="hevea 1.10">
-<LINK rel="stylesheet" type="text/css" href="manual.css">
-<TITLE>The dynlink library: dynamic loading and linking of object files</TITLE>
-</HEAD>
-<BODY >
-<A HREF="manual040.html"><IMG SRC="previous_motif.gif" ALT="Previous"></A>
-<A HREF="index.html"><IMG SRC="contents_motif.gif" ALT="Up"></A>
-<A HREF="manual042.html"><IMG SRC="next_motif.gif" ALT="Next"></A>
-<HR>
-<H1 CLASS="chapter"><A NAME="htoc273">Chapter 27</A>  The dynlink library: dynamic loading and linking of object files</H1><P>The <TT>dynlink</TT> library supports type-safe dynamic loading and linking
-of bytecode object files (<TT>.cmo</TT> and <TT>.cma</TT> files) in a running
-bytecode program, or of native plugins (usually <TT>.cmxs</TT> files) in a
+
+<meta name="GENERATOR" content="hevea 1.10">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - The dynlink library: dynamic loading and linking of object files</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>â˜°</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.12</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">The dynlink library: dynamic loading and linking of object files</a></li><li class="li-links">
+<a href="api/Dynlink.html">Module <span class="font-tt">Dynlink</span>: dynamic loading of bytecode object files</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter"><a name="htoc273">Chapter&nbsp;27</a>&nbsp;&nbsp;The dynlink library: dynamic loading and linking of object files</h1><p>The <span class="font-tt">dynlink</span> library supports type-safe dynamic loading and linking
+of bytecode object files (<span class="font-tt">.cmo</span> and <span class="font-tt">.cma</span> files) in a running
+bytecode program, or of native plugins (usually <span class="font-tt">.cmxs</span> files) in a
 running native program. Type safety is ensured by limiting the set of
 modules from the running program that the loaded object file can
 access, and checking that the running program and the loaded object
 file have been compiled against the same interfaces for these modules.
 In native code, there are also some compatibility checks on the
 implementations (to avoid errors with cross-module optimizations); it
-might be useful to hide <TT>.cmx</TT> files when building native plugins so
+might be useful to hide <span class="font-tt">.cmx</span> files when building native plugins so
 that they remain independent of the implementation of modules in the
-main program.</P><P>Programs that use the <TT>dynlink</TT> library simply need to link
-<TT>dynlink.cma</TT> or <TT>dynlink.cmxa</TT> with their object files and other libraries. </P><UL CLASS="ftoc2"><LI CLASS="li-links">
-<A HREF="libref/Dynlink.html">Module <TT>Dynlink</TT>: dynamic loading of bytecode object files</A>
-</LI></UL><HR>
-<A HREF="manual040.html"><IMG SRC="previous_motif.gif" ALT="Previous"></A>
-<A HREF="index.html"><IMG SRC="contents_motif.gif" ALT="Up"></A>
-<A HREF="manual042.html"><IMG SRC="next_motif.gif" ALT="Next"></A>
-</BODY>
-</HTML>
+main program.</p><p>Programs that use the <span class="font-tt">dynlink</span> library simply need to link
+<span class="font-tt">dynlink.cma</span> or <span class="font-tt">dynlink.cmxa</span> with their object files and other libraries. </p><ul class="ftoc2"><li class="li-links">
+<a href="api/Dynlink.html">Module <span class="font-tt">Dynlink</span>: dynamic loading of bytecode object files</a>
+</li></ul>
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual040.html">Â« library: access to NDBM databases</a><a class="next" href="manual042.html">library: Tcl/Tk GUI interface Â»</a></div></section></div></body></html>

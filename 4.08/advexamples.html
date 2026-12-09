@@ -1,27 +1,28 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.32">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>Chapter 6  Advanced examples with classes and modules</title>
-</head>
-<body>
-<a href="polymorphism.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="language.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
-<h1 class="chapter" id="sec64">Chapter 6  Advanced examples with classes and modules</h1>
+<title>OCaml - Chapter&nbsp;6&nbsp;&nbsp;Advanced examples with classes and modules</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.08</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Chapter&nbsp;6&nbsp;&nbsp;Advanced examples with classes and modules</a></li><li><a href="advexamples.html#sec65">6.1&nbsp;&nbsp;Extended example: bank accounts</a>
+</li><li><a href="advexamples.html#sec66">6.2&nbsp;&nbsp;Simple modules as classes</a>
+</li><li><a href="advexamples.html#sec71">6.3&nbsp;&nbsp;The subject/observer pattern</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter" id="sec64">Chapter&nbsp;6&nbsp;&nbsp;Advanced examples with classes and modules</h1>
 <ul>
-<li><a href="advexamples.html#sec65">6.1  Extended example: bank accounts</a>
-</li><li><a href="advexamples.html#sec66">6.2  Simple modules as classes</a>
-</li><li><a href="advexamples.html#sec71">6.3  The subject/observer pattern</a>
+<li><a href="advexamples.html#sec65">6.1&nbsp;&nbsp;Extended example: bank accounts</a>
+</li><li><a href="advexamples.html#sec66">6.2&nbsp;&nbsp;Simple modules as classes</a>
+</li><li><a href="advexamples.html#sec71">6.3&nbsp;&nbsp;The subject/observer pattern</a>
 </li></ul>
 <p>
-<a id="c:advexamples"></a></p><p><span class="c009">(Chapter written by Didier Rémy)</span></p><p><br>
+<a id="c:advexamples"></a></p><p></p><p><br>
 <br>
 </p><p>In this chapter, we show some larger examples using objects, classes
 and modules. We review many of the object features simultaneously on
@@ -29,29 +30,29 @@ the example of a bank account. We show how modules taken from the
 standard library can be expressed as classes. Lastly, we describe a
 programming pattern known as <em>virtual types</em> through the example
 of window managers.</p>
-<h2 class="section" id="sec65">6.1  Extended example: bank accounts</h2>
+<h2 class="section" id="sec65">6.1&nbsp;&nbsp;Extended example: bank accounts</h2>
 <p>
 <a id="ss:bank-accounts"></a></p><p>In this section, we illustrate most aspects of Object and inheritance
 by refining, debugging, and specializing the following
 initial naive definition of a simple bank account. (We reuse the
-module <span class="c003">Euro</span> defined at the end of chapter <a href="objectexamples.html#c%3Aobjectexamples">3</a>.)
+module <span class="font-tt">Euro</span> defined at the end of chapter&nbsp;<a href="objectexamples.html#c%3Aobjectexamples">3</a>.)
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let euro = new Euro.c;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let euro = new Euro.c;;
 </div><div class="caml-output ok">val euro : float -&gt; Euro.c = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> let zero = euro 0.;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let zero = euro 0.;;
 </div><div class="caml-output ok">val zero : Euro.c = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> let neg x = x#times (-1.);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let neg x = x#times (-1.);;
 </div><div class="caml-output ok">val neg : &lt; times : float -&gt; 'a; .. &gt; -&gt; 'a = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> class account =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class account =
     object
       val mutable balance = zero
       method balance = balance
@@ -68,7 +69,7 @@ module <span class="c003">Euro</span> defined at the end of chapter <a href="ob
   end
 </div></pre>
 
-<pre><div class="caml-input"> let c = new account in c # deposit (euro 100.); c # withdraw (euro 50.);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let c = new account in c # deposit (euro 100.); c # withdraw (euro 50.);;
 </div><div class="caml-output ok">- : Euro.c = &lt;obj&gt;
 </div></pre>
 
@@ -80,7 +81,7 @@ We now refine this definition with a method to compute interest.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class account_with_interests =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class account_with_interests =
     object (self)
       inherit account
       method private interest = self # deposit (self # balance # times 0.03)
@@ -98,7 +99,7 @@ We now refine this definition with a method to compute interest.
 
 </div><p>
 
-We make the method <span class="c003">interest</span> private, since clearly it should not be
+We make the method <span class="font-tt">interest</span> private, since clearly it should not be
 called freely from the outside. Here, it is only made accessible to subclasses
 that will manage monthly or yearly updates of the account.</p><p>We should soon fix a bug in the current definition: the deposit method can
 be used for withdrawing money by depositing negative amounts. We can
@@ -107,7 +108,7 @@ fix this directly:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class safe_account =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class safe_account =
     object
       inherit account
       method deposit x = if zero#leq x then balance &lt;- balance#plus x
@@ -129,7 +130,7 @@ However, the bug might be fixed more safely by the following definition:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class safe_account =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class safe_account =
     object
       inherit account as unsafe
       method deposit x =
@@ -149,18 +150,18 @@ However, the bug might be fixed more safely by the following definition:
 </div><p>
 
 In particular, this does not require the knowledge of the implementation of
-the method <span class="c003">deposit</span>.</p><p>To keep track of operations, we extend the class with a mutable field
-<span class="c003">history</span> and a private method <span class="c003">trace</span> to add an operation in the
+the method <span class="font-tt">deposit</span>.</p><p>To keep track of operations, we extend the class with a mutable field
+<span class="font-tt">history</span> and a private method <span class="font-tt">trace</span> to add an operation in the
 log. Then each method to be traced is redefined.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> type 'a operation = Deposit of 'a | Retrieval of 'a;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type 'a operation = Deposit of 'a | Retrieval of 'a;;
 </div><div class="caml-output ok">type 'a operation = Deposit of 'a | Retrieval of 'a
 </div></pre>
 
-<pre><div class="caml-input"> class account_with_history =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class account_with_history =
     object (self)
       inherit safe_account as super
       val mutable history = []
@@ -191,7 +192,7 @@ requirement, it can be achieved by using an initializer.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class account_with_deposit x =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class account_with_deposit x =
     object
       inherit account_with_history
       initializer balance &lt;- x
@@ -217,7 +218,7 @@ A better alternative is:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class account_with_deposit x =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class account_with_deposit x =
     object (self)
       inherit account_with_history
       initializer self#deposit x
@@ -238,14 +239,14 @@ A better alternative is:
 
 </div><p>
 
-Indeed, the latter is safer since the call to <span class="c003">deposit</span> will automatically
+Indeed, the latter is safer since the call to <span class="font-tt">deposit</span> will automatically
 benefit from safety checks and from the trace.
 Let’s test it:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let ccp = new account_with_deposit (euro 100.) in
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let ccp = new account_with_deposit (euro 100.) in
   let _balance = ccp#withdraw (euro 50.) in
   ccp#history;;
 </div><div class="caml-output ok">- : Euro.c operation list = [Deposit &lt;obj&gt;; Retrieval &lt;obj&gt;]
@@ -259,20 +260,20 @@ Closing an account can be done with the following polymorphic function:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let close c = c#withdraw c#balance;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let close c = c#withdraw c#balance;;
 </div><div class="caml-output ok">val close : &lt; balance : 'a; withdraw : 'a -&gt; 'b; .. &gt; -&gt; 'b = &lt;fun&gt;
 </div></pre>
 
 
 </div><p>
 
-Of course, this applies to all sorts of accounts.</p><p>Finally, we gather several versions of the account into a module <span class="c003">Account</span>
+Of course, this applies to all sorts of accounts.</p><p>Finally, we gather several versions of the account into a module <span class="font-tt">Account</span>
 abstracted over some currency.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let today () = (01,01,2000) (* an approximation *)
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let today () = (01,01,2000) (* an approximation *)
   module Account (M:MONEY) =
     struct
       type m = M.c
@@ -335,47 +336,47 @@ This shows the use of modules to group several class definitions that can in
 fact be thought of as a single unit. This unit would be provided by a bank
 for both internal and external uses.
 This is implemented as a functor that abstracts over the currency so that
-the same code can be used to provide accounts in different currencies.</p><p>The class <span class="c003">bank</span> is the <em>real</em> implementation of the bank account (it
+the same code can be used to provide accounts in different currencies.</p><p>The class <span class="font-tt">bank</span> is the <em>real</em> implementation of the bank account (it
 could have been inlined). This is the one that will be used for further
 extensions, refinements, etc. Conversely, the client will only be given the client view.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> module Euro_account = Account(Euro);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module Euro_account = Account(Euro);;
 </div>
 </pre>
 
-<pre><div class="caml-input"> module Client = Euro_account.Client (Euro_account);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module Client = Euro_account.Client (Euro_account);;
 </div>
 </pre>
 
-<pre><div class="caml-input"> new Client.account (new Euro.c 100.);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> new Client.account (new Euro.c 100.);;
 </div>
 </pre>
 
 
 </div><p>
 
-Hence, the clients do not have direct access to the <span class="c003">balance</span>, nor the
-<span class="c003">history</span> of their own accounts. Their only way to change their balance is
+Hence, the clients do not have direct access to the <span class="font-tt">balance</span>, nor the
+<span class="font-tt">history</span> of their own accounts. Their only way to change their balance is
 to deposit or withdraw money. It is important to give the clients
 a class and not just the ability to create accounts (such as the
-promotional <span class="c003">discount</span> account), so that they can
+promotional <span class="font-tt">discount</span> account), so that they can
 personalize their account.
-For instance, a client may refine the <span class="c003">deposit</span> and <span class="c003">withdraw</span> methods
+For instance, a client may refine the <span class="font-tt">deposit</span> and <span class="font-tt">withdraw</span> methods
 so as to do his own financial bookkeeping, automatically. On the
-other hand, the function <span class="c003">discount</span> is given as such, with no
+other hand, the function <span class="font-tt">discount</span> is given as such, with no
 possibility for further personalization.</p><p>It is important to provide the client’s view as a functor
-<span class="c003">Client</span> so that client accounts can still be built after a possible
-specialization of the <span class="c003">bank</span>.
-The functor <span class="c003">Client</span> may remain unchanged and be passed
+<span class="font-tt">Client</span> so that client accounts can still be built after a possible
+specialization of the <span class="font-tt">bank</span>.
+The functor <span class="font-tt">Client</span> may remain unchanged and be passed
 the new definition to initialize a client’s view of the extended account.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> module Investment_account (M : MONEY) =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module Investment_account (M : MONEY) =
     struct
       type m = M.c
       module A = Account(M)
@@ -397,13 +398,13 @@ the new definition to initialize a client’s view of the extended account.
 
 </div><p>
 
-The functor <span class="c003">Client</span> may also be redefined when some new features of the
+The functor <span class="font-tt">Client</span> may also be redefined when some new features of the
 account can be given to the client.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> module Internet_account (M : MONEY) =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module Internet_account (M : MONEY) =
     struct
       type m = M.c
       module A = Account(M)
@@ -437,21 +438,21 @@ account can be given to the client.
 
 
 </div>
-<h2 class="section" id="sec66">6.2  Simple modules as classes</h2>
+<h2 class="section" id="sec66">6.2&nbsp;&nbsp;Simple modules as classes</h2>
 <p>
 <a id="ss:modules-as-classes"></a></p><p>One may wonder whether it is possible to treat primitive types such as
 integers and strings as objects. Although this is usually uninteresting
 for integers or strings, there may be some situations where
-this is desirable. The class <span class="c003">money</span> above is such an example.
+this is desirable. The class <span class="font-tt">money</span> above is such an example.
 We show here how to do it for strings.</p>
-<h3 class="subsection" id="sec67">6.2.1  Strings</h3>
+<h3 class="subsection" id="sec67">6.2.1&nbsp;&nbsp;Strings</h3>
 <p>
 <a id="module:string"></a></p><p>A naive definition of strings as objects could be:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ostring s =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ostring s =
     object
        method get n = String.get s n
        method print = print_string s
@@ -469,15 +470,15 @@ We show here how to do it for strings.</p>
 
 </div><p>
 
-However, the method <span class="c003">escaped</span> returns an object of the class <span class="c003">ostring</span>,
+However, the method <span class="font-tt">escaped</span> returns an object of the class <span class="font-tt">ostring</span>,
 and not an object of the current class. Hence, if the class is further
-extended, the method <span class="c003">escaped</span> will only return an object of the parent
+extended, the method <span class="font-tt">escaped</span> will only return an object of the parent
 class.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class sub_string s =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class sub_string s =
     object
        inherit ostring s
        method sub start len = new sub_string (String.sub s  start len)
@@ -497,12 +498,12 @@ class.
 
 As seen in section <a href="objectexamples.html#ss%3Abinary-methods">3.16</a>, the solution is to use
 functional update instead. We need to create an instance variable
-containing the representation <span class="c003">s</span> of the string.
+containing the representation <span class="font-tt">s</span> of the string.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class better_string s =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class better_string s =
     object
        val repr = s
        method get n = String.get repr n
@@ -524,17 +525,17 @@ containing the representation <span class="c003">s</span> of the string.
 
 </div><p>
 
-As shown in the inferred type, the methods <span class="c003">escaped</span> and <span class="c003">sub</span> now return
-objects of the same type as the one of the class.</p><p>Another difficulty is the implementation of the method <span class="c003">concat</span>.
+As shown in the inferred type, the methods <span class="font-tt">escaped</span> and <span class="font-tt">sub</span> now return
+objects of the same type as the one of the class.</p><p>Another difficulty is the implementation of the method <span class="font-tt">concat</span>.
 In order to concatenate a string with another string of the same class,
 one must be able to access the instance variable externally. Thus, a method
-<span class="c003">repr</span> returning s must be defined. Here is the correct definition of
+<span class="font-tt">repr</span> returning s must be defined. Here is the correct definition of
 strings:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ostring s =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ostring s =
     object (self : 'mytype)
        val repr = s
        method repr = repr
@@ -566,7 +567,7 @@ string of a given length:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class cstring n = ostring (String.make n ' ');;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class cstring n = ostring (String.make n ' ');;
 </div><div class="caml-output ok">class cstring : int -&gt; ostring
 </div></pre>
 
@@ -575,7 +576,7 @@ string of a given length:
 
 Here, exposing the representation of strings is probably harmless. We do
 could also hide the representation of strings as we hid the currency in the
-class <span class="c003">money</span> of section <a href="objectexamples.html#ss%3Afriends">3.17</a>.</p>
+class <span class="font-tt">money</span> of section&nbsp;<a href="objectexamples.html#ss%3Afriends">3.17</a>.</p>
 <h4 class="subsubsection" id="sec68">Stacks</h4>
 <p>
 <a id="module:stack"></a></p><p>There is sometimes an alternative between using modules or classes for
@@ -586,11 +587,11 @@ For instance, a stack can be straightforwardly implemented as a class:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> exception Empty;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> exception Empty;;
 </div><div class="caml-output ok">exception Empty
 </div></pre>
 
-<pre><div class="caml-input"> class ['a] stack =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a] stack =
     object
       val mutable l = ([] : 'a list)
       method push x = l &lt;- x::l
@@ -612,16 +613,16 @@ For instance, a stack can be straightforwardly implemented as a class:
 </div><p>
 
 However, writing a method for iterating over a stack is more
-problematic. A method <span class="c003">fold</span> would have type
-<span class="c003">('b -&gt; 'a -&gt; 'b) -&gt; 'b -&gt; 'b</span>. Here <span class="c003">'a</span> is the parameter of the stack.
-The parameter <span class="c003">'b</span> is not related to the class <span class="c003">'a stack</span> but to the
-argument that will be passed to the method <span class="c003">fold</span>.
-A naive approach is to make <span class="c003">'b</span> an extra parameter of class <span class="c003">stack</span>:
+problematic. A method <span class="font-tt">fold</span> would have type
+<span class="font-tt">('b -&gt; 'a -&gt; 'b) -&gt; 'b -&gt; 'b</span>. Here <span class="font-tt">'a</span> is the parameter of the stack.
+The parameter <span class="font-tt">'b</span> is not related to the class <span class="font-tt">'a stack</span> but to the
+argument that will be passed to the method <span class="font-tt">fold</span>.
+A naive approach is to make <span class="font-tt">'b</span> an extra parameter of class <span class="font-tt">stack</span>:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['a, 'b] stack2 =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a, 'b] stack2 =
     object
       inherit ['a] stack
       method fold f (x : 'b) = List.fold_left f x l
@@ -640,21 +641,21 @@ A naive approach is to make <span class="c003">'b</span> an extra parameter of c
 
 </div><p>
 
-However, the method <span class="c003">fold</span> of a given object can only be
+However, the method <span class="font-tt">fold</span> of a given object can only be
 applied to functions that all have the same type:
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let s = new stack2;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let s = new stack2;;
 </div><div class="caml-output ok">val s : ('_weak1, '_weak2) stack2 = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> s#fold ( + ) 0;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> s#fold ( + ) 0;;
 </div><div class="caml-output ok">- : int = 0
 </div></pre>
 
-<pre><div class="caml-input"> s;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> s;;
 </div><div class="caml-output ok">- : (int, int) stack2 = &lt;obj&gt;
 </div></pre>
 
@@ -663,16 +664,16 @@ applied to functions that all have the same type:
 
 A better solution is to use polymorphic methods, which were
 introduced in OCaml version 3.05. Polymorphic methods makes
-it possible to treat the type variable <span class="c003">'b</span> in the type of <span class="c003">fold</span> as
-universally quantified, giving <span class="c003">fold</span> the polymorphic type
-<span class="c003">Forall 'b. ('b -&gt; 'a -&gt; 'b) -&gt; 'b -&gt; 'b</span>.
-An explicit type declaration on the method <span class="c003">fold</span> is required, since
+it possible to treat the type variable <span class="font-tt">'b</span> in the type of <span class="font-tt">fold</span> as
+universally quantified, giving <span class="font-tt">fold</span> the polymorphic type
+<span class="font-tt">Forall 'b. ('b -&gt; 'a -&gt; 'b) -&gt; 'b -&gt; 'b</span>.
+An explicit type declaration on the method <span class="font-tt">fold</span> is required, since
 the type checker cannot infer the polymorphic type by itself.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['a] stack3 =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a] stack3 =
     object
       inherit ['a] stack
       method fold : 'b. ('b -&gt; 'a -&gt; 'b) -&gt; 'b -&gt; 'b
@@ -691,7 +692,7 @@ the type checker cannot infer the polymorphic type by itself.
 
 
 </div>
-<h3 class="subsection" id="sec69">6.2.2  Hashtbl</h3>
+<h3 class="subsection" id="sec69">6.2.2&nbsp;&nbsp;Hashtbl</h3>
 <p>
 <a id="module:hashtbl"></a></p><p>A simplified version of object-oriented hash tables should have the
 following class type.
@@ -699,7 +700,7 @@ following class type.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class type ['a, 'b] hash_table =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class type ['a, 'b] hash_table =
     object
       method find : 'a -&gt; 'b
       method add : 'a -&gt; 'b -&gt; unit
@@ -717,7 +718,7 @@ to use an association list:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['a, 'b] small_hashtbl : ['a, 'b] hash_table =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a, 'b] small_hashtbl : ['a, 'b] hash_table =
     object
       val mutable table = []
       method find key = List.assoc key table
@@ -735,7 +736,7 @@ true hash table… whose elements are small hash tables!
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['a, 'b] hashtbl size : ['a, 'b] hash_table =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['a, 'b] hashtbl size : ['a, 'b] hash_table =
     object (self)
       val table = Array.init size (fun i -&gt; new small_hashtbl)
       method private hash key =
@@ -748,24 +749,24 @@ true hash table… whose elements are small hash tables!
 
 
 </div>
-<h3 class="subsection" id="sec70">6.2.3  Sets</h3>
+<h3 class="subsection" id="sec70">6.2.3&nbsp;&nbsp;Sets</h3>
 <p>
 <a id="module:set"></a></p><p>Implementing sets leads to another difficulty. Indeed, the method
-<span class="c003">union</span> needs to be able to access the internal representation of
+<span class="font-tt">union</span> needs to be able to access the internal representation of
 another object of the same class.</p><p>This is another instance of friend functions as seen in section
 <a href="objectexamples.html#ss%3Afriends">3.17</a>. Indeed, this is the same mechanism used in the module
-<span class="c003">Set</span> in the absence of objects.</p><p>In the object-oriented version of sets, we only need to add an additional
-method <span class="c003">tag</span> to return the representation of a set. Since sets are
-parametric in the type of elements, the method <span class="c003">tag</span> has a parametric type
-<span class="c003">'a tag</span>, concrete within
+<span class="font-tt">Set</span> in the absence of objects.</p><p>In the object-oriented version of sets, we only need to add an additional
+method <span class="font-tt">tag</span> to return the representation of a set. Since sets are
+parametric in the type of elements, the method <span class="font-tt">tag</span> has a parametric type
+<span class="font-tt">'a tag</span>, concrete within
 the module definition but abstract in its signature.
-From outside, it will then be guaranteed that two objects with a method <span class="c003">tag</span>
+From outside, it will then be guaranteed that two objects with a method <span class="font-tt">tag</span>
 of the same type will share the same representation.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> module type SET =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module type SET =
     sig
       type 'a tag
       class ['a] c :
@@ -781,7 +782,7 @@ of the same type will share the same representation.
 </div>
 </pre>
 
-<pre><div class="caml-input"> module Set : SET =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module Set : SET =
     struct
       let rec merge l1 l2 =
         match l1 with
@@ -810,19 +811,19 @@ of the same type will share the same representation.
 
 
 </div>
-<h2 class="section" id="sec71">6.3  The subject/observer pattern</h2>
+<h2 class="section" id="sec71">6.3&nbsp;&nbsp;The subject/observer pattern</h2>
 <p>
 <a id="ss:subject-observer"></a></p><p>The following example, known as the subject/observer pattern, is often
 presented in the literature as a difficult inheritance problem with
 inter-connected classes.
 The general pattern amounts to the definition a pair of two
-classes that recursively interact with one another.</p><p>The class <span class="c003">observer</span> has a distinguished method <span class="c003">notify</span> that requires
+classes that recursively interact with one another.</p><p>The class <span class="font-tt">observer</span> has a distinguished method <span class="font-tt">notify</span> that requires
 two arguments, a subject and an event to execute an action.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class virtual ['subject, 'event] observer =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class virtual ['subject, 'event] observer =
     object
       method virtual notify : 'subject -&gt;  'event -&gt; unit
     end;;
@@ -833,14 +834,14 @@ two arguments, a subject and an event to execute an action.
 
 </div><p>
 
-The class <span class="c003">subject</span> remembers a list of observers in an instance variable,
-and has a distinguished method <span class="c003">notify_observers</span> to broadcast the message
-<span class="c003">notify</span> to all observers with a particular event <span class="c003">e</span>.
+The class <span class="font-tt">subject</span> remembers a list of observers in an instance variable,
+and has a distinguished method <span class="font-tt">notify_observers</span> to broadcast the message
+<span class="font-tt">notify</span> to all observers with a particular event <span class="font-tt">e</span>.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['observer, 'event] subject =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['observer, 'event] subject =
     object (self)
       val mutable observers = ([]:'observer list)
       method add_observer obs = observers &lt;- (obs :: observers)
@@ -866,20 +867,20 @@ OCaml, as shown on the following example manipulating windows.
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> type event = Raise | Resize | Move;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type event = Raise | Resize | Move;;
 </div><div class="caml-output ok">type event = Raise | Resize | Move
 </div></pre>
 
-<pre><div class="caml-input"> let string_of_event = function
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let string_of_event = function
       Raise -&gt; "Raise" | Resize -&gt; "Resize" | Move -&gt; "Move";;
 </div><div class="caml-output ok">val string_of_event : event -&gt; string = &lt;fun&gt;
 </div></pre>
 
-<pre><div class="caml-input"> let count = ref 0;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let count = ref 0;;
 </div><div class="caml-output ok">val count : int ref = {contents = 0}
 </div></pre>
 
-<pre><div class="caml-input"> class ['observer] window_subject =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['observer] window_subject =
     let id = count := succ !count; !count in
     object (self)
       inherit ['observer, event] subject
@@ -901,7 +902,7 @@ OCaml, as shown on the following example manipulating windows.
   end
 </div></pre>
 
-<pre><div class="caml-input"> class ['subject] window_observer =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['subject] window_observer =
     object
       inherit ['subject, event] observer
       method notify s e = s#draw
@@ -916,12 +917,12 @@ OCaml, as shown on the following example manipulating windows.
 
 </div><p>
 
-As can be expected, the type of <span class="c003">window</span> is recursive.
+As can be expected, the type of <span class="font-tt">window</span> is recursive.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let window = new window_subject;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let window = new window_subject;;
 </div><div class="caml-output ok">val window : &lt; notify : 'a -&gt; event -&gt; unit; _.. &gt; window_subject as 'a =
   &lt;obj&gt;
 </div></pre>
@@ -929,34 +930,34 @@ As can be expected, the type of <span class="c003">window</span> is recursive.
 
 </div><p>
 
-However, the two classes of <span class="c003">window_subject</span> and <span class="c003">window_observer</span> are not
+However, the two classes of <span class="font-tt">window_subject</span> and <span class="font-tt">window_observer</span> are not
 mutually recursive.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let window_observer = new window_observer;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let window_observer = new window_observer;;
 </div><div class="caml-output ok">val window_observer : &lt; draw : unit; _.. &gt; window_observer = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> window#add_observer window_observer;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> window#add_observer window_observer;;
 </div><div class="caml-output ok">- : unit = ()
 </div></pre>
 
-<pre><div class="caml-input"> window#move 1;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> window#move 1;;
 </div><div class="caml-output ok">{Position = 1}
 - : unit = ()
 </div></pre>
 
 
-</div><p>Classes <span class="c003">window_observer</span> and <span class="c003">window_subject</span> can still be extended by
-inheritance. For instance, one may enrich the <span class="c003">subject</span> with new
+</div><p>Classes <span class="font-tt">window_observer</span> and <span class="font-tt">window_subject</span> can still be extended by
+inheritance. For instance, one may enrich the <span class="font-tt">subject</span> with new
 behaviors and refine the behavior of the observer.
 
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['observer] richer_window_subject =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['observer] richer_window_subject =
     object (self)
       inherit ['observer] window_subject
       val mutable size = 1
@@ -982,7 +983,7 @@ behaviors and refine the behavior of the observer.
   end
 </div></pre>
 
-<pre><div class="caml-input"> class ['subject] richer_window_observer =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['subject] richer_window_observer =
     object
       inherit ['subject] window_observer as super
       method notify s e = if e &lt;&gt; Raise then s#raise; super#notify s e
@@ -1002,7 +1003,7 @@ We can also create a different kind of observer:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> class ['subject] trace_observer =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> class ['subject] trace_observer =
     object
       inherit ['subject, event] observer
       method notify s e =
@@ -1024,20 +1025,20 @@ and attach several observers to the same object:
 
 </p><div class="caml-example toplevel">
 
-<pre><div class="caml-input"> let window = new richer_window_subject;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let window = new richer_window_subject;;
 </div><div class="caml-output ok">val window :
   &lt; notify : 'a -&gt; event -&gt; unit; _.. &gt; richer_window_subject as 'a = &lt;obj&gt;
 </div></pre>
 
-<pre><div class="caml-input"> window#add_observer (new richer_window_observer);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> window#add_observer (new richer_window_observer);;
 </div><div class="caml-output ok">- : unit = ()
 </div></pre>
 
-<pre><div class="caml-input"> window#add_observer (new trace_observer);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> window#add_observer (new trace_observer);;
 </div><div class="caml-output ok">- : unit = ()
 </div></pre>
 
-<pre><div class="caml-input"> window#move 1; window#resize 2;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> window#move 1; window#resize 2;;
 </div><div class="caml-output ok">&lt;Window 1 &lt;== Move&gt;
 &lt;Window 1 &lt;== Raise&gt;
 {Position = 1; Size = 1}
@@ -1051,9 +1052,10 @@ and attach several observers to the same object:
 
 
 </div>
-<hr>
-<a href="polymorphism.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="language.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<span class="authors font-it">(Chapter written by Didier Rémy)</span><div class="bottom-navigation"><a class="previous" href="polymorphism.html">« its limitations</a><a class="next" href="language.html">language »</a></div></section></div></body></html>

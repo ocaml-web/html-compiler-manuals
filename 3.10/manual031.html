@@ -1,0 +1,113 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.09">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - Profiling (ocamlprof)</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.10</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Profiling (ocamlprof)</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter"><a name="htoc199">Chapter&nbsp;17</a>&nbsp;&nbsp;Profiling (ocamlprof)</h1><p> <a name="c:profiler"></a>
+</p><p>This chapter describes how the execution of Objective Caml
+programs can be profiled, by recording how many times functions are
+called, branches of conditionals are taken, …</p><h2 class="section"><a name="htoc200">17.1</a>&nbsp;&nbsp;Compiling for profiling</h2><p>Before profiling an execution, the program must be compiled in
+profiling mode, using the <span class="font-tt">ocamlcp</span> front-end to the <span class="font-tt">ocamlc</span> compiler
+(see chapter&nbsp;<a href="manual022.html#c:camlc">8</a>). When compiling modules separately,
+<span class="font-tt">ocamlcp</span> must be used when compiling the modules (production
+of <span class="font-tt">.cmo</span> files), and can also be used (though this is not strictly
+necessary) when linking them together.</p><h5 class="paragraph">Note</h5><p> If a module (<span class="font-tt">.ml</span> file) doesn't have a corresponding
+interface (<span class="font-tt">.mli</span> file), then compiling it with <span class="font-tt">ocamlcp</span> will produce
+object files (<span class="font-tt">.cmi</span> and <span class="font-tt">.cmo</span>) that are not compatible with the ones
+produced by <span class="font-tt">ocamlc</span>, which may lead to problems (if the <span class="font-tt">.cmi</span> or
+<span class="font-tt">.cmo</span> is still around) when switching between profiling and
+non-profiling compilations. To avoid this problem, you should always
+have a <span class="font-tt">.mli</span> file for each <span class="font-tt">.ml</span> file.</p><h5 class="paragraph">Note</h5><p> To make sure your programs can be compiled in
+profiling mode, avoid using any identifier that begins with
+<span class="font-tt">__ocaml_prof</span>.</p><p>The amount of profiling information can be controlled through the <span class="font-tt">-p</span>
+option to <span class="font-tt">ocamlcp</span>, followed by one or several letters indicating which
+parts of the program should be profiled:</p><dl class="description"><dt class="dt-description">
+<span class="font-tt"><span class="font-bold">a</span></span></dt><dd class="dd-description"> all options
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">f</span></span></dt><dd class="dd-description"> function calls : a count point is set at the beginning of
+function bodies
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">i</span></span></dt><dd class="dd-description"> <span class="font-bold">if …then …else …</span> : count points are set in
+both <span class="font-bold">then</span> branch and <span class="font-bold">else</span> branch
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">l</span></span></dt><dd class="dd-description"> <span class="font-bold">while, for</span> loops: a count point is set at the beginning of
+the loop body
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">m</span></span></dt><dd class="dd-description"> <span class="font-bold">match</span> branches: a count point is set at the beginning of the
+body of each branch
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">t</span></span></dt><dd class="dd-description"> <span class="font-bold">try …with …</span> branches: a count point is set at the
+beginning of the body of each branch
+</dd></dl><p>For instance, compiling with <span class="font-tt">ocamlcp -p film</span> profiles function calls,
+if…then…else…, loops and pattern matching.</p><p>Calling <span class="font-tt">ocamlcp</span> without the <span class="font-tt">-p</span> option defaults to <span class="font-tt">-p fm</span>, meaning
+that only function calls and pattern matching are profiled.</p><p><span class="font-bold">Note:</span> Due to the implementation of streams and stream patterns as
+syntactic sugar, it is hard to predict what parts of stream expressions
+and patterns will be profiled by a given flag. To profile a program with
+streams, we recommend using <span class="font-tt">ocamlcp -p a</span>.</p><h2 class="section"><a name="htoc201">17.2</a>&nbsp;&nbsp;Profiling an execution</h2><p>Running a bytecode executable file that has been compiled with <span class="font-tt">ocamlcp</span>
+records the execution counts for the specified parts of the program
+and saves them in a file called <span class="font-tt">ocamlprof.dump</span> in the current directory.</p><p>If the environment variable <span class="font-tt">OCAMLPROF_DUMP</span> is set when the program
+exits, its value is used as the file name instead of <span class="font-tt">ocamlprof.dump</span>.</p><p>The dump file is written only if the program terminates
+normally (by calling <span class="font-tt">exit</span> or by falling through). It is not written
+if the program terminates with an <span class="font-tt">uncaught exception</span>.</p><p>If a compatible dump file already exists in the current directory, then the
+profiling information is accumulated in this dump file. This allows, for
+instance, the profiling of several executions of a program on
+different inputs.</p><h2 class="section"><a name="htoc202">17.3</a>&nbsp;&nbsp;Printing profiling information</h2><p>The <span class="font-tt">ocamlprof</span> command produces a source listing of the program modules
+where execution counts have been inserted as comments. For instance,
+</p><pre class="verbatim">        ocamlprof foo.ml
+</pre><p>prints the source code for the <span class="font-tt">foo</span> module, with comments indicating
+how many times the functions in this module have been called. Naturally,
+this information is accurate only if the source file has not been modified
+since the profiling execution took place.</p><p>The following options are recognized by <span class="font-tt">ocamlprof</span>:</p><dl class="description"><dt class="dt-description">
+<span class="font-bold"><span class="font-tt">-f</span> <span class="font-it">dumpfile</span></span></dt><dd class="dd-description"> 
+Specifies an alternate dump file of profiling information to be read.
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-F</span> <span class="font-it">string</span></span></dt><dd class="dd-description">
+Specifies an additional string to be output with profiling information.
+By default, <span class="font-tt">ocamlprof</span> will annotate programs with comments of the form
+<span class="font-tt">(* <span class="font-it">n</span> *)</span> where <span class="font-it">n</span> is the counter value for a profiling
+point. With option <span class="font-tt">-F <span class="font-it">s</span></span>, the annotation will be
+<span class="font-tt">(* <span class="font-it">sn</span> *)</span>.
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-impl</span> <span class="font-it">sourcefile</span></span></dt><dd class="dd-description">
+Treat <span class="font-it">sourcefile</span> as an implementation file (<em>i.e.</em> as if its
+name ended with <span class="font-tt">.ml</span>).
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-intf</span> <span class="font-it">sourcefile</span></span></dt><dd class="dd-description">
+Treat <span class="font-it">sourcefile</span> as an interface file (<em>i.e.</em> as if its
+name ended with <span class="font-tt">.mli</span>).
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-version</span></span></dt><dd class="dd-description">
+Print the version number of ocamlprof and exit.
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-instrument</span></span></dt><dd class="dd-description">
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-m</span> <span class="font-it">flags</span></span></dt><dd class="dd-description">
+These options are undocumented; they are used internally by <span class="font-tt">ocamlcp</span>.
+</dd></dl><h2 class="section"><a name="htoc203">17.4</a>&nbsp;&nbsp;Time profiling</h2><p>Profiling with <span class="font-tt">ocamlprof</span> only records execution counts, not the actual
+time spent into each function. There is currently no way to perform
+time profiling on bytecode programs generated by <span class="font-tt">ocamlc</span>.</p><p>Native-code programs generated by <span class="font-tt">ocamlopt</span> can be profiled for time
+and execution counts using the <span class="font-tt">-p</span> option and the standard Unix
+profiler <span class="font-tt">gprof</span>. Just add the <span class="font-tt">-p</span> option when compiling and linking
+the program:
+</p><pre>        ocamlopt -o myprog -p <span class="font-it">other-options files</span>
+        ./myprog
+        gprof myprog
+</pre><p>
+Caml function names in the output of <span class="font-tt">gprof</span> have the following format:
+</p><pre>        <span class="font-it">Module-name</span>_<span class="font-it">function-name</span>_<span class="font-it">unique-number</span>
+</pre><p>
+Other functions shown are either parts of the Caml run-time system or
+external C functions linked with the program.</p><p>The output of <span class="font-tt">gprof</span> is described in the Unix manual page for
+<span class="font-tt">gprof(1)</span>. It generally consists of two parts: a “flat” profile
+showing the time spent in each function and the number of invocation
+of each function, and a “hierarchical” profile based on the call
+graph. Currently, only the Intel x86/Linux and Alpha/Digital Unix
+ports of <span class="font-tt">ocamlopt</span> support the two profiles. On other platforms,
+<span class="font-tt">gprof</span> will report only the “flat” profile with just time
+information. When reading the output of <span class="font-tt">gprof</span>, keep in mind that
+the accumulated times computed by <span class="font-tt">gprof</span> are based on heuristics and
+may not be exact.
+
+</p>
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual030.html">« (ocamldebug)</a><a class="next" href="manual032.html">with Objective Caml »</a></div></section></div></body></html>

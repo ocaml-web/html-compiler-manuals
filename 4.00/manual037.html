@@ -1,41 +1,41 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"
-            "http://www.w3.org/TR/REC-html40/loose.dtd">
-<HTML>
-<HEAD>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
 
-<META http-equiv="Content-Type" content="text/html; charset=US-ASCII">
-<META name="GENERATOR" content="hevea 1.10">
-<LINK rel="stylesheet" type="text/css" href="manual.css">
-<TITLE>The num library: arbitrary-precision rational arithmetic</TITLE>
-</HEAD>
-<BODY >
-<A HREF="manual036.html"><IMG SRC="previous_motif.gif" ALT="Previous"></A>
-<A HREF="index.html"><IMG SRC="contents_motif.gif" ALT="Up"></A>
-<A HREF="manual038.html"><IMG SRC="next_motif.gif" ALT="Next"></A>
-<HR>
-<H1 CLASS="chapter"><A NAME="htoc301">Chapter&#XA0;23</A>&#XA0;&#XA0;The num library: arbitrary-precision rational arithmetic</H1><P>The <TT>num</TT> library implements integer arithmetic and rational
-arithmetic in arbitrary precision.</P><P>More documentation on the functions provided in this library can be found
-in <EM>The CAML Numbers Reference Manual</EM> by
-Val&#XE9;rie M&#XE9;nissier-Morain, technical report 141, INRIA, july 1992
+
+<meta name="GENERATOR" content="hevea 1.10">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - The num library: arbitrary-precision rational arithmetic</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.00</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">The num library: arbitrary-precision rational arithmetic</a></li><li class="li-links">
+<a href="api/Num.html">Module <span class="font-tt">Num</span>: operation on arbitrary-precision numbers</a>
+</li><li class="li-links"><a href="api/Big_int.html">Module <span class="font-tt">Big_int</span>: operations on arbitrary-precision integers</a>
+</li><li class="li-links"><a href="api/Arith_status.html">Module <span class="font-tt">Arith_status</span>: flags that control rational arithmetic</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter"><a name="htoc301">Chapter&nbsp;23</a>&nbsp;&nbsp;The num library: arbitrary-precision rational arithmetic</h1><p>The <span class="font-tt">num</span> library implements integer arithmetic and rational
+arithmetic in arbitrary precision.</p><p>More documentation on the functions provided in this library can be found
+in <em>The CAML Numbers Reference Manual</em> by
+Valérie Ménissier-Morain, technical report 141, INRIA, july 1992
 (available electronically,
-<TT><A HREF="http://hal.inria.fr/docs/00/07/00/27/PDF/RT-0141.pdf">http://hal.inria.fr/docs/00/07/00/27/PDF/RT-0141.pdf</A></TT>).</P><P>Programs that use the <TT>num</TT> library must be linked as follows:
-</P><PRE>
-        ocamlc <I>other options</I> nums.cma <I>other files</I>
-        ocamlopt <I>other options</I> nums.cmxa <I>other files</I>
-</PRE><P>
-For interactive use of the <TT>nums</TT> library, do:
-</P><PRE>
-        ocamlmktop -o mytop nums.cma
+<span class="font-tt"><a href="http://hal.inria.fr/docs/00/07/00/27/PDF/RT-0141.pdf">http://hal.inria.fr/docs/00/07/00/27/PDF/RT-0141.pdf</a></span>).</p><p>Programs that use the <span class="font-tt">num</span> library must be linked as follows:
+</p><pre>        ocamlc <span class="font-it">other options</span> nums.cma <span class="font-it">other files</span>
+        ocamlopt <span class="font-it">other options</span> nums.cmxa <span class="font-it">other files</span>
+</pre><p>
+For interactive use of the <span class="font-tt">nums</span> library, do:
+</p><pre>        ocamlmktop -o mytop nums.cma
         ./mytop
-</PRE><P>
+</pre><p>
 or (if dynamic linking of C libraries is supported on your platform),
-start <TT>ocaml</TT> and type <TT>#load "nums.cma";;</TT>.</P><UL CLASS="ftoc2"><LI CLASS="li-links">
-<A HREF="libref/Num.html">Module <TT>Num</TT>: operation on arbitrary-precision numbers</A>
-</LI><LI CLASS="li-links"><A HREF="libref/Big_int.html">Module <TT>Big_int</TT>: operations on arbitrary-precision integers</A>
-</LI><LI CLASS="li-links"><A HREF="libref/Arith_status.html">Module <TT>Arith_status</TT>: flags that control rational arithmetic</A>
-</LI></UL><HR>
-<A HREF="manual036.html"><IMG SRC="previous_motif.gif" ALT="Previous"></A>
-<A HREF="index.html"><IMG SRC="contents_motif.gif" ALT="Up"></A>
-<A HREF="manual038.html"><IMG SRC="next_motif.gif" ALT="Next"></A>
-</BODY>
-</HTML>
+start <span class="font-tt">ocaml</span> and type <span class="font-tt">#load "nums.cma";;</span>.</p><ul class="ftoc2"><li class="li-links">
+<a href="api/Num.html">Module <span class="font-tt">Num</span>: operation on arbitrary-precision numbers</a>
+</li><li class="li-links"><a href="api/Big_int.html">Module <span class="font-tt">Big_int</span>: operations on arbitrary-precision integers</a>
+</li><li class="li-links"><a href="api/Arith_status.html">Module <span class="font-tt">Arith_status</span>: flags that control rational arithmetic</a>
+</li></ul>
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual036.html">« library: Unix system calls</a><a class="next" href="manual038.html">library: regular expressions and string processing »</a></div></section></div></body></html>

@@ -1,17 +1,27 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+
 <meta name="generator" content="hevea 2.18">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>Chapter&#XA0;6&#XA0;&#XA0;The OCaml language</title>
-</head>
-<body>
-<a href="advexamples.html"><img src="previous_motif.gif" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.gif" alt="Up"></a>
-<a href="extn.html"><img src="next_motif.gif" alt="Next"></a>
-<hr>
-<h1 class="chapter" id="sec59">Chapter&#XA0;6&#XA0;&#XA0;The OCaml language</h1>
+<title>OCaml - Chapter&nbsp;6&nbsp;&nbsp;The OCaml language</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.05</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Chapter&nbsp;6&nbsp;&nbsp;The OCaml language</a></li><li><a href="lex.html">6.1&nbsp;&nbsp;Lexical conventions</a>
+</li><li><a href="values.html">6.2&nbsp;&nbsp;Values</a>
+</li><li><a href="names.html">6.3&nbsp;&nbsp;Names</a>
+</li><li><a href="types.html">6.4&nbsp;&nbsp;Type expressions</a>
+</li><li><a href="const.html">6.5&nbsp;&nbsp;Constants</a>
+</li><li><a href="patterns.html">6.6&nbsp;&nbsp;Patterns</a>
+</li><li><a href="expr.html">6.7&nbsp;&nbsp;Expressions</a>
+</li><li><a href="typedecl.html">6.8&nbsp;&nbsp;Type and exception definitions</a>
+</li><li><a href="classes.html">6.9&nbsp;&nbsp;Classes</a>
+</li><li><a href="modtypes.html">6.10&nbsp;&nbsp;Module types (module specifications)</a>
+</li><li><a href="modules.html">6.11&nbsp;&nbsp;Module expressions (module implementations)</a>
+</li><li><a href="compunit.html">6.12&nbsp;&nbsp;Compilation units</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter" id="sec59">Chapter&nbsp;6&nbsp;&nbsp;The OCaml language</h1>
 <p> <a id="c:refman"></a>
 
 </p><h3 class="subsection" id="sec60">Foreword</h3>
@@ -25,30 +35,31 @@ consequence, the typing rules have been left out, by lack of the
 mathematical framework required to express them, while they are
 definitely part of a full formal definition of the language.</p><h3 class="subsection" id="sec61">Notations</h3>
 <p>The syntax of the language is given in BNF-like notation. Terminal
-symbols are set in typewriter font (<span class="c002"><span class="c003">like</span> <span class="c003">this</span></span>).
-Non-terminal symbols are set in italic font (<span class="c010">like</span> &#XA0;<span class="c010">that</span>).
-Square brackets [&#X2026;] denote optional components. Curly brackets
-{&#X2026;} denotes zero, one or several repetitions of the enclosed
-components. Curly brackets with a trailing plus sign {&#X2026;}<sup>+</sup>
+symbols are set in typewriter font (<span class="legacy-blue"><span class="font-tt">like</span> <span class="font-tt">this</span></span>).
+Non-terminal symbols are set in italic font (<span class="nonterminal">like</span> &nbsp;<span class="nonterminal">that</span>).
+Square brackets […] denote optional components. Curly brackets
+{…} denotes zero, one or several repetitions of the enclosed
+components. Curly brackets with a trailing plus sign {…}<sup>+</sup>
 denote one or several repetitions of the enclosed components.
-Parentheses (&#X2026;) denote grouping.</p><ul>
-<li><a href="lex.html">6.1&#XA0;&#XA0;Lexical conventions</a>
-</li><li><a href="values.html">6.2&#XA0;&#XA0;Values</a>
-</li><li><a href="names.html">6.3&#XA0;&#XA0;Names</a>
-</li><li><a href="types.html">6.4&#XA0;&#XA0;Type expressions</a>
-</li><li><a href="const.html">6.5&#XA0;&#XA0;Constants</a>
-</li><li><a href="patterns.html">6.6&#XA0;&#XA0;Patterns</a>
-</li><li><a href="expr.html">6.7&#XA0;&#XA0;Expressions</a>
-</li><li><a href="typedecl.html">6.8&#XA0;&#XA0;Type and exception definitions</a>
-</li><li><a href="classes.html">6.9&#XA0;&#XA0;Classes</a>
-</li><li><a href="modtypes.html">6.10&#XA0;&#XA0;Module types (module specifications)</a>
-</li><li><a href="modules.html">6.11&#XA0;&#XA0;Module expressions (module implementations)</a>
-</li><li><a href="compunit.html">6.12&#XA0;&#XA0;Compilation units</a>
+Parentheses (…) denote grouping.</p><ul>
+<li><a href="lex.html">6.1&nbsp;&nbsp;Lexical conventions</a>
+</li><li><a href="values.html">6.2&nbsp;&nbsp;Values</a>
+</li><li><a href="names.html">6.3&nbsp;&nbsp;Names</a>
+</li><li><a href="types.html">6.4&nbsp;&nbsp;Type expressions</a>
+</li><li><a href="const.html">6.5&nbsp;&nbsp;Constants</a>
+</li><li><a href="patterns.html">6.6&nbsp;&nbsp;Patterns</a>
+</li><li><a href="expr.html">6.7&nbsp;&nbsp;Expressions</a>
+</li><li><a href="typedecl.html">6.8&nbsp;&nbsp;Type and exception definitions</a>
+</li><li><a href="classes.html">6.9&nbsp;&nbsp;Classes</a>
+</li><li><a href="modtypes.html">6.10&nbsp;&nbsp;Module types (module specifications)</a>
+</li><li><a href="modules.html">6.11&nbsp;&nbsp;Module expressions (module implementations)</a>
+</li><li><a href="compunit.html">6.12&nbsp;&nbsp;Compilation units</a>
 </li></ul>
 
-<hr>
-<a href="advexamples.html"><img src="previous_motif.gif" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.gif" alt="Up"></a>
-<a href="extn.html"><img src="next_motif.gif" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="advexamples.html">« with classes and modules</a><a class="next" href="extn.html">extensions »</a></div></section></div></body></html>

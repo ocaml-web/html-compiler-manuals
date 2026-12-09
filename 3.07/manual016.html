@@ -1,0 +1,276 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.06">
+<title>OCaml - Type and exception definitions</title>
+<link href="manual.css" type="text/css" rel="stylesheet"><script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content" text="black" bgcolor="white"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.07</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Type and exception definitions</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc71">6.8</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Type and exception definitions</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc72">6.8.1</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Type definitions</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<a name="s:type-defs"></a><br>
+Type definitions bind type constructors to data types: either
+variant types, record types, type abbreviations, or abstract data
+types. They also bind the value constructors and record fields
+associated with the definition.<br>
+<br>
+<a name="@manual.kwd51"></a><br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">type-definition</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="syntax-token"><span class="font-tt">type</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typedef</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typedef</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">typedef</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ [<span class="nonterminal"><span class="font-it"><span class="font-tt">type-params</span></span></span>] &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">typeconstr-name</span></span></span> &nbsp;[<span class="nonterminal"><span class="font-it"><span class="font-tt">type-information</span></span></span>]</td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">type-information</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ [<span class="nonterminal"><span class="font-it"><span class="font-tt">type-equation</span></span></span>] &nbsp;[<span class="nonterminal"><span class="font-it"><span class="font-tt">type-representation</span></span></span>] &nbsp;{ <span class="nonterminal"><span class="font-it"><span class="font-tt">type-constraint</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">type-equation</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="syntax-token"><span class="font-tt">=</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">type-representation</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="syntax-token"><span class="font-tt">=</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">|</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">=</span> <span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">field-decl</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">field-decl</span></span></span> } <span class="syntax-token"><span class="font-tt">}</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">type-params</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">type-param</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">type-param</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">,</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">type-param</span></span></span> } <span class="syntax-token"><span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">type-param</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="syntax-token"><span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">+</span> <span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">-</span> <span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-name</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">constr-name</span></span> <span class="syntax-token"><span class="font-tt">of</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">field-decl</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="nonterminal"><span class="font-tt"><span class="font-it">field-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">poly-typexpr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">mutable</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">field-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">poly-typexpr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">type-constraint</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="syntax-token"><span class="font-tt">constraint</span></span> <span class="syntax-token"><span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">ident</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span></span></td>
+</tr></tbody></table></div>
+<a name="@manual.kwd52"></a>
+<a name="@manual.kwd53"></a><br>
+Type definitions are introduced by the <span class="font-tt">type</span> keyword, and
+consist in one or several simple definitions, possibly mutually
+recursive, separated by the <span class="font-tt">and</span> keyword. Each simple definition
+defines one type constructor.<br>
+<br>
+A simple definition consists in a lowercase identifier, possibly
+preceded by one or several type parameters, and followed by an
+optional type equation, then an optional type representation, and then
+a constraint clause. The identifier is the name of the type
+constructor being defined.<br>
+<br>
+The optional type parameters are either one type variable <span class="syntax-token"><span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span>,
+for type constructors with one parameter, or a list of type variables
+(<span class="font-tt"><span class="syntax-token">'</span><span class="nonterminal"><span class="font-it">ident</span></span></span><span size="2"><sub>1</sub></span>,...,<span class="syntax-token"><span class="font-tt">'</span></span>&nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">ident</span></span><span size="2"><sub>n</sub></span></span>), for type constructors with several
+parameters. Each type parameter may be prefixed by a variance
+constraint <span class="syntax-token"><span class="font-tt">+</span></span> (resp. <span class="syntax-token"><span class="font-tt">-</span></span>) indicating that the parameter is
+covariant (resp. contravariant). These type parameters can appear in
+the type expressions of the right-hand side of the definition,
+restricted eventually by a variance constraint ; <em>i.e.</em> a
+covariant parameter may only appear on the right side of a functional
+arrow (more precisely, follow the left branch of an even number of
+arrows), and a convariant parameter only the left side (left branch of
+an odd number of arrows).<br>
+<br>
+The optional type equation <span class="syntax-token"><span class="font-tt">=</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> makes the defined type
+equivalent to the type expression <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> on the right of the <span class="syntax-token"><span class="font-tt">=</span></span>
+sign: one can be substituted for the other during typing.
+If no type equation is given, a new type is generated: the defined type
+is incompatible with any other type.<br>
+<br>
+The optional type representation describes the data structure
+representing the defined type, by giving the list of associated
+constructors (if it is a variant type) or associated fields (if it is
+a record type). If no type representation is given, nothing is
+assumed on the structure of the type besides what is stated in the
+optional type equation.<br>
+<br>
+The type representation <span class="syntax-token"><span class="font-tt">=</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">|</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span> }
+describes a variant type. The constructor declarations
+<span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span><span size="2"><sub>1</sub></span>, ..., &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">constr-decl</span></span><span size="2"><sub>n</sub></span></span> describe the constructors
+associated to this variant type. The constructor
+declaration <span class="nonterminal"><span class="font-tt"><span class="font-it">constr-name</span></span> <span class="syntax-token"><span class="font-tt">of</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span></span> declares the name
+<span class="nonterminal"><span class="font-it"><span class="font-tt">constr-name</span></span></span> as a non-constant constructor, whose
+argument has type <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>. The constructor declaration <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-name</span></span></span>
+declares the name <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-name</span></span></span> as a constant
+constructor. Constructor names must be capitalized.<br>
+<br>
+The type representation <span class="syntax-token"><span class="font-tt">=</span> <span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">field-decl</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">field-decl</span></span></span> } <span class="syntax-token"><span class="font-tt">}</span></span>
+describes a record type. The field declarations <span class="nonterminal"><span class="font-it"><span class="font-tt">field-decl</span></span></span><span size="2"><sub>1</sub></span>, ...,
+&nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">field-decl</span></span><span size="2"><sub>n</sub></span></span> describe the fields associated to this record type.
+The field declaration <span class="nonterminal"><span class="font-tt"><span class="font-it">field-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">poly-typexpr</span></span></span> declares
+<span class="nonterminal"><span class="font-it"><span class="font-tt">field-name</span></span></span> as a field whose argument has type <span class="nonterminal"><span class="font-it"><span class="font-tt">poly-typexpr</span></span></span>.
+The field declaration <span class="syntax-token"><span class="font-tt">mutable</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">field-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">poly-typexpr</span></span></span>
+<a name="@manual.kwd54"></a>
+behaves similarly; in addition, it allows physical modification over
+the argument to this field.
+Immutable fields are covariant, but mutable fields are neither
+covariant nor contravariant.
+Both mutable and immutable field may have an explicitly polymorphic
+type. The polymorphism of the contents is statically checked whenever
+a record value is created or modified. Extracted values may have their
+types instanciated.<br>
+<br>
+The two components of a type definition, the optional equation and the
+optional representation, can be combined independently, giving
+rise to four typical situations:
+<dl compact="compact"><dt>
+<span class="font-bold">Abstract type: no equation, no representation.</span></dt><dd> &nbsp;<br>
+When appearing in a module signature, this definition specifies
+nothing on the type constructor, besides its number of parameters: 
+its representation is hidden and it is assumed incompatible with any
+other type.<br>
+<br>
+</dd><dt><span class="font-bold">Type abbreviation: an equation, no representation.</span></dt><dd> &nbsp;<br>
+This defines the type constructor as an abbreviation for the type
+expression on the right of the <span class="syntax-token"><span class="font-tt">=</span></span> sign. <br>
+<br>
+</dd><dt><span class="font-bold">New variant type or record type: no equation, a representation.</span></dt><dd> &nbsp;<br>
+This generates a new type constructor and defines associated
+constructors or fields, through which values of that type can be
+directly built or inspected.<br>
+<br>
+</dd><dt><span class="font-bold">Re-exported variant type or record type: an equation,
+a representation.</span></dt><dd> &nbsp;<br>
+In this case, the type constructor is defined as an abbreviation for
+the type expression given in the equation, but in addition the
+constructors or fields given in the representation remain attached to
+the defined type constructor. The type expression in the equation part
+must agree with the representation: it must be of the same kind
+(record or variant) and have exactly the same constructors or fields,
+in the same order, with the same arguments. 
+</dd></dl>
+The type variables appearing as type parameters can optionally be
+prefixed by <span class="font-tt">+</span> or <span class="font-tt">-</span> to indicate that the type constructor is
+covariant or contravariant with respect to this parameter. This
+variance information is used to decide subtyping relations when
+checking the validity of <span class="syntax-token"><span class="font-tt">&gt;:</span></span> coercions (see section <a href="manual015.html#s:objects">6.7.5</a>).<br>
+<br>
+For instance, <span class="font-tt">type +'a t</span> declares <span class="font-tt">t</span> as an abstract type that is
+covariant in its parameter; this means that if the type <span face="symbol">t</span> is a
+subtype of the type <span face="symbol">s</span>, then <span face="symbol">t</span> <span class="font-it"><span class="font-tt">  t</span></span> is a subtype of <span face="symbol">s</span>
+<span class="font-it"><span class="font-tt">  t</span></span>. Similarly, <span class="font-tt">type -'a t</span> declares that the abstract type <span class="font-tt">t</span> is
+contravariant in its parameter: if <span face="symbol">t</span> is subtype of <span face="symbol">s</span>, then
+<span face="symbol">s</span> <span class="font-it"><span class="font-tt">  t</span></span> is subtype of <span face="symbol">t</span> <span class="font-it"><span class="font-tt">  t</span></span>. If no <span class="font-tt">+</span> or <span class="font-tt">-</span> variance
+annotation is given, the type constructor is assumed invariant in the
+corresponding parameter. For instance, the abstract type declaration
+<span class="font-tt">type 'a t</span> means that <span face="symbol">t</span> <span class="font-it"><span class="font-tt">  t</span></span> is neither a subtype nor a
+supertype of <span face="symbol">s</span> <span class="font-it"><span class="font-tt">  t</span></span> if <span face="symbol">t</span> is subtype of <span face="symbol">s</span>.<br>
+<br>
+The variance indicated by the <span class="font-tt">+</span> and <span class="font-tt">-</span> annotations on parameters
+are required only for abstract types. For abbreviations, variant
+types or record types, the variance properties of the type constructor
+are inferred from its definition, and the variance annotations are
+only checked for conformance with the definition.<br>
+<br>
+<a name="@manual.kwd55"></a>
+The construct  <span class="syntax-token"><span class="font-tt">constraint</span></span> <span class="syntax-token"><span class="font-tt">'</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">ident</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span></span>  allows to specify
+type parameters. Any actual type argument corresponding to the type
+parameter <span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span> has to be an instance of <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> (more precisely,
+<span class="nonterminal"><span class="font-it"><span class="font-tt">ident</span></span></span> and <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> are unified). Type variables of <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> can
+appear in the type equation and the type declaration.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc73">6.8.2</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Exception definitions</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="s:excdef"></a>
+<a name="@manual.kwd56"></a><br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">exception-definition</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="syntax-token"><span class="font-tt">exception</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">exception-name</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">of</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>]</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">exception</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">exception-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">constr</span></span></span></td>
+</tr></tbody></table></div><br>
+Exception definitions add new constructors to the built-in variant
+type <code>exn</code> of exception values. The constructors are declared as
+for a definition of a variant type.<br>
+<br>
+The form <span class="syntax-token"><span class="font-tt">exception</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">exception-name</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">of</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span>]
+generates a new exception, distinct from all other exceptions in the system.
+The form <span class="syntax-token"><span class="font-tt">exception</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">exception-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">constr</span></span></span>
+gives an alternate name to an existing exception.
+
+<br>
+<br>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual015.html">« manual015.html</a><a class="next" href="manual017.html">manual017.html »</a></div></section></div></body></html>

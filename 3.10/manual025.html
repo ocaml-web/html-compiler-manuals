@@ -1,0 +1,357 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.09">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - Native-code compilation (ocamlopt)</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.10</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Native-code compilation (ocamlopt)</a></li><li class="li-itemize">
+Arguments ending in <span class="font-tt">.mli</span> are taken to be source files for
+compilation unit interfaces. Interfaces specify the names exported by
+compilation units: they declare value names with their types, define
+public data types, declare abstract data types, and so on. From the
+file <span class="font-it">x</span><span class="font-tt">.mli</span>, the <span class="font-tt">ocamlopt</span> compiler produces a compiled interface
+in the file <span class="font-it">x</span><span class="font-tt">.cmi</span>. The interface produced is identical to that
+produced by the bytecode compiler <span class="font-tt">ocamlc</span>.</li><li class="li-itemize">Arguments ending in <span class="font-tt">.ml</span> are taken to be source files for compilation
+unit implementations. Implementations provide definitions for the
+names exported by the unit, and also contain expressions to be
+evaluated for their side-effects. From the file <span class="font-it">x</span><span class="font-tt">.ml</span>, the <span class="font-tt">ocamlopt</span>
+compiler produces two files: <span class="font-it">x</span><span class="font-tt">.o</span>, containing native object code,
+and <span class="font-it">x</span><span class="font-tt">.cmx</span>, containing extra information for linking and
+optimization of the clients of the unit. The compiled implementation
+should always be referred to under the name <span class="font-it">x</span><span class="font-tt">.cmx</span> (when given
+a <span class="font-tt">.o</span> file, <span class="font-tt">ocamlopt</span> assumes that it contains code compiled from C,
+not from Caml).<p>The implementation is checked against the interface file <span class="font-it">x</span><span class="font-tt">.mli</span>
+(if it exists) as described in the manual for <span class="font-tt">ocamlc</span>
+(chapter&nbsp;<a href="manual022.html#c:camlc">8</a>).</p></li><li class="li-itemize">Arguments ending in <span class="font-tt">.cmx</span> are taken to be compiled object code. These
+files are linked together, along with the object files obtained
+by compiling <span class="font-tt">.ml</span> arguments (if any), and the Caml standard
+library, to produce a native-code executable program. The order in
+which <span class="font-tt">.cmx</span> and <span class="font-tt">.ml</span> arguments are presented on the command line is
+relevant: compilation units are initialized in that order at
+run-time, and it is a link-time error to use a component of a unit
+before having initialized it. Hence, a given <span class="font-it">x</span><span class="font-tt">.cmx</span> file must come
+before all <span class="font-tt">.cmx</span> files that refer to the unit <span class="font-it">x</span>.</li><li class="li-itemize">Arguments ending in <span class="font-tt">.cmxa</span> are taken to be libraries of object code.
+Such a library packs in two files (<span class="font-it">lib</span><span class="font-tt">.cmxa</span> and <span class="font-it">lib</span><span class="font-tt">.a</span>)
+a set of object files (<span class="font-tt">.cmx</span>/<span class="font-tt">.o</span> files). Libraries are build with
+<span class="font-tt">ocamlopt -a</span> (see the description of the <span class="font-tt">-a</span> option below). The object
+files contained in the library are linked as regular <span class="font-tt">.cmx</span> files (see
+above), in the order specified when the library was built. The only
+difference is that if an object file contained in a library is not
+referenced anywhere in the program, then it is not linked in.</li><li class="li-itemize">Arguments ending in <span class="font-tt">.c</span> are passed to the C compiler, which generates
+a <span class="font-tt">.o</span> object file. This object file is linked with the program.</li><li class="li-itemize">Arguments ending in <span class="font-tt">.o</span>, <span class="font-tt">.a</span> or <span class="font-tt">.so</span> (<span class="font-tt">.obj</span>, <span class="font-tt">.lib</span> and <span class="font-tt">.dll</span>
+under Windows) are assumed to be C object files and
+libraries. They are linked with the program.</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter"><a name="htoc120">Chapter&nbsp;11</a>&nbsp;&nbsp;Native-code compilation (ocamlopt)</h1><p> <a name="c:nativecomp"></a>
+</p><p>This chapter describes the Objective Caml high-performance
+native-code compiler <span class="font-tt">ocamlopt</span>, which compiles Caml source files to
+native code object files and link these object files to produce
+standalone executables. </p><p>The native-code compiler is only available on certain platforms.
+It produces code that runs faster than the bytecode produced by
+<span class="font-tt">ocamlc</span>, at the cost of increased compilation time and executable code
+size. Compatibility with the bytecode compiler is extremely high: the
+same source code should run identically when compiled with <span class="font-tt">ocamlc</span> and
+<span class="font-tt">ocamlopt</span>.</p><p>It is not possible to mix native-code object files produced by <span class="font-tt">ocamlopt</span>
+with bytecode object files produced by <span class="font-tt">ocamlc</span>: a program must be
+compiled entirely with <span class="font-tt">ocamlopt</span> or entirely with <span class="font-tt">ocamlc</span>. Native-code
+object files produced by <span class="font-tt">ocamlopt</span> cannot be loaded in the toplevel
+system <span class="font-tt">ocaml</span>.</p><h2 class="section"><a name="htoc121">11.1</a>&nbsp;&nbsp;Overview of the compiler</h2><p>The <span class="font-tt">ocamlopt</span> command has a command-line interface very close to that
+of <span class="font-tt">ocamlc</span>. It accepts the same types of arguments, and processes them
+sequentially:</p><ul class="itemize"><li class="li-itemize">
+Arguments ending in <span class="font-tt">.mli</span> are taken to be source files for
+compilation unit interfaces. Interfaces specify the names exported by
+compilation units: they declare value names with their types, define
+public data types, declare abstract data types, and so on. From the
+file <span class="font-it">x</span><span class="font-tt">.mli</span>, the <span class="font-tt">ocamlopt</span> compiler produces a compiled interface
+in the file <span class="font-it">x</span><span class="font-tt">.cmi</span>. The interface produced is identical to that
+produced by the bytecode compiler <span class="font-tt">ocamlc</span>.</li><li class="li-itemize">Arguments ending in <span class="font-tt">.ml</span> are taken to be source files for compilation
+unit implementations. Implementations provide definitions for the
+names exported by the unit, and also contain expressions to be
+evaluated for their side-effects. From the file <span class="font-it">x</span><span class="font-tt">.ml</span>, the <span class="font-tt">ocamlopt</span>
+compiler produces two files: <span class="font-it">x</span><span class="font-tt">.o</span>, containing native object code,
+and <span class="font-it">x</span><span class="font-tt">.cmx</span>, containing extra information for linking and
+optimization of the clients of the unit. The compiled implementation
+should always be referred to under the name <span class="font-it">x</span><span class="font-tt">.cmx</span> (when given
+a <span class="font-tt">.o</span> file, <span class="font-tt">ocamlopt</span> assumes that it contains code compiled from C,
+not from Caml).<p>The implementation is checked against the interface file <span class="font-it">x</span><span class="font-tt">.mli</span>
+(if it exists) as described in the manual for <span class="font-tt">ocamlc</span>
+(chapter&nbsp;<a href="manual022.html#c:camlc">8</a>).</p></li><li class="li-itemize">Arguments ending in <span class="font-tt">.cmx</span> are taken to be compiled object code. These
+files are linked together, along with the object files obtained
+by compiling <span class="font-tt">.ml</span> arguments (if any), and the Caml standard
+library, to produce a native-code executable program. The order in
+which <span class="font-tt">.cmx</span> and <span class="font-tt">.ml</span> arguments are presented on the command line is
+relevant: compilation units are initialized in that order at
+run-time, and it is a link-time error to use a component of a unit
+before having initialized it. Hence, a given <span class="font-it">x</span><span class="font-tt">.cmx</span> file must come
+before all <span class="font-tt">.cmx</span> files that refer to the unit <span class="font-it">x</span>.</li><li class="li-itemize">Arguments ending in <span class="font-tt">.cmxa</span> are taken to be libraries of object code.
+Such a library packs in two files (<span class="font-it">lib</span><span class="font-tt">.cmxa</span> and <span class="font-it">lib</span><span class="font-tt">.a</span>)
+a set of object files (<span class="font-tt">.cmx</span>/<span class="font-tt">.o</span> files). Libraries are build with
+<span class="font-tt">ocamlopt -a</span> (see the description of the <span class="font-tt">-a</span> option below). The object
+files contained in the library are linked as regular <span class="font-tt">.cmx</span> files (see
+above), in the order specified when the library was built. The only
+difference is that if an object file contained in a library is not
+referenced anywhere in the program, then it is not linked in.</li><li class="li-itemize">Arguments ending in <span class="font-tt">.c</span> are passed to the C compiler, which generates
+a <span class="font-tt">.o</span> object file. This object file is linked with the program.</li><li class="li-itemize">Arguments ending in <span class="font-tt">.o</span>, <span class="font-tt">.a</span> or <span class="font-tt">.so</span> (<span class="font-tt">.obj</span>, <span class="font-tt">.lib</span> and <span class="font-tt">.dll</span>
+under Windows) are assumed to be C object files and
+libraries. They are linked with the program.</li></ul><p>The output of the linking phase is a regular Unix or Windows
+executable file. It does not need <span class="font-tt">ocamlrun</span> to run.</p><h2 class="section"><a name="htoc122">11.2</a>&nbsp;&nbsp;Options</h2><p>The following command-line options are recognized by <span class="font-tt">ocamlopt</span>.</p><dl class="description"><dt class="dt-description"><span class="font-tt"><span class="font-bold">-a</span></span></dt><dd class="dd-description">
+Build a library (<span class="font-tt">.cmxa</span>/<span class="font-tt">.a</span> file) with the object files (<span class="font-tt">.cmx</span>/<span class="font-tt">.o</span>
+files) given on the command line, instead of linking them into an
+executable file. The name of the library can be set with the <span class="font-tt">-o</span>
+option. The default name is <span class="font-tt">library.cmxa</span>.<p>If <span class="font-tt">-cclib</span> or <span class="font-tt">-ccopt</span> options are passed on the command
+line, these options are stored in the resulting <span class="font-tt">.cmxa</span> library. Then,
+linking with this library automatically adds back the 
+<span class="font-tt">-cclib</span> and <span class="font-tt">-ccopt</span> options as if they had been provided on the
+command line, unless the <span class="font-tt">-noautolink</span> option is given.</p></dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-c</span></span></dt><dd class="dd-description">
+Compile only. Suppress the linking phase of the
+compilation. Source code files are turned into compiled files, but no
+executable file is produced. This option is useful to
+compile modules separately.</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-cc</span> <span class="font-it">ccomp</span></span></dt><dd class="dd-description">
+Use <span class="font-it">ccomp</span> as the C linker called to build the final executable
+and as the C compiler for compiling <span class="font-tt">.c</span> source files.</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-cclib</span> <span class="font-tt">-l</span><span class="font-it">libname</span></span></dt><dd class="dd-description">
+Pass the <span class="font-tt">-l</span><span class="font-it">libname</span> option to the linker. This causes the given
+C library to be linked with the program.</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-ccopt</span> <span class="font-it">option</span></span></dt><dd class="dd-description">
+Pass the given option to the C compiler and linker. For instance,
+<span class="font-tt">-ccopt -L</span><span class="font-it">dir</span> causes the C linker to search for C libraries in
+directory <span class="font-it">dir</span>.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-compact</span></span></dt><dd class="dd-description">
+Optimize the produced code for space rather than for time. This
+results in slightly smaller but slightly slower programs. The default is to
+optimize for speed.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-dtypes</span></span></dt><dd class="dd-description">
+Dump detailed type information. The information for file <span class="font-it">x</span><span class="font-tt">.ml</span>
+is put into file <span class="font-it">x</span><span class="font-tt">.annot</span>. In case of a type error, dump
+all the information inferred by the type-checker before the error.
+The <span class="font-it">x</span><span class="font-tt">.annot</span> file can be used with the emacs commands given in
+<span class="font-tt">emacs/caml-types.el</span> to display types interactively.</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-for-pack</span> <span class="font-it">module-path</span></span></dt><dd class="dd-description">
+Generate an object file (<span class="font-tt">.cmx</span>/<span class="font-tt">.o</span> file) that can later be included
+as a sub-module (with the given access path) of a compilation unit
+constructed with <span class="font-tt">-pack</span>. For instance, <span class="font-tt">ocamlopt -for-pack P -c A.ml</span>
+will generate <span class="font-tt">a.cmx</span> and <span class="font-tt">a.o</span> files that can later be used with
+<span class="font-tt">ocamlopt -pack -o P.cmx a.cmx</span>.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-g</span></span></dt><dd class="dd-description">
+Add debugging information while compiling and linking. This option is
+required in order to produce stack backtraces when
+the program terminates on an uncaught exception (see
+section&nbsp;<a href="manual024.html#ocamlrun-options">10.2</a>).</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-i</span></span></dt><dd class="dd-description">
+Cause the compiler to print all defined names (with their inferred
+types or their definitions) when compiling an implementation (<span class="font-tt">.ml</span>
+file). No compiled files (<span class="font-tt">.cmo</span> and <span class="font-tt">.cmi</span> files) are produced.
+This can be useful to check the types inferred by the
+compiler. Also, since the output follows the syntax of interfaces, it
+can help in writing an explicit interface (<span class="font-tt">.mli</span> file) for a file:
+just redirect the standard output of the compiler to a <span class="font-tt">.mli</span> file,
+and edit that file to remove all declarations of unexported names.</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-I</span> <span class="font-it">directory</span></span></dt><dd class="dd-description">
+Add the given directory to the list of directories searched for
+compiled interface files (<span class="font-tt">.cmi</span>), compiled object code files
+(<span class="font-tt">.cmx</span>), and libraries (<span class="font-tt">.cmxa</span>). By default, the current directory
+is searched first, then the standard library directory. Directories
+added with <span class="font-tt">-I</span> are searched after the current directory, in the order
+in which they were given on the command line, but before the standard
+library directory.<p>If the given directory starts with <span class="font-tt">+</span>, it is taken relative to the
+standard library directory. For instance, <span class="font-tt">-I +labltk</span> adds the
+subdirectory <span class="font-tt">labltk</span> of the standard library to the search path.</p></dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-inline</span> <span class="font-it">n</span></span></dt><dd class="dd-description">
+Set aggressiveness of inlining to <span class="font-it">n</span>, where <span class="font-it">n</span> is a positive
+integer. Specifying <span class="font-tt">-inline 0</span> prevents all functions from being
+inlined, except those whose body is smaller than the call site. Thus,
+inlining causes no expansion in code size. The default aggressiveness,
+<span class="font-tt">-inline 1</span>, allows slightly larger functions to be inlined, resulting
+in a slight expansion in code size. Higher values for the <span class="font-tt">-inline</span>
+option cause larger and larger functions to become candidate for
+inlining, but can result in a serious increase in code size.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-linkall</span></span></dt><dd class="dd-description">
+Forces all modules contained in libraries to be linked in. If this
+flag is not given, unreferenced modules are not linked in. When
+building a library (<span class="font-tt">-a</span> flag), setting the <span class="font-tt">-linkall</span> flag forces all
+subsequent links of programs involving that library to link all the
+modules contained in the library.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-noassert</span></span></dt><dd class="dd-description">
+Turn assertion checking off: assertions are not compiled.
+This flag has no effect when linking already compiled files.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-noautolink</span></span></dt><dd class="dd-description">
+When linking <span class="font-tt">.cmxa</span> libraries, ignore <span class="font-tt">-cclib</span> and <span class="font-tt">-ccopt</span>
+options potentially contained in the libraries (if these options were
+given when building the libraries). This can be useful if a library
+contains incorrect specifications of C libraries or C options; in this
+case, during linking, set <span class="font-tt">-noautolink</span> and pass the correct C
+libraries and options on the command line.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-nolabels</span></span></dt><dd class="dd-description">
+Ignore non-optional labels in types. Labels cannot be used in
+applications, and parameter order becomes strict.</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-o</span> <span class="font-it">exec-file</span></span></dt><dd class="dd-description">
+Specify the name of the output file produced by the linker. The
+default output name is <span class="font-tt">a.out</span> under Unix and <span class="font-tt">camlprog.exe</span> under
+Windows. If the <span class="font-tt">-a</span> option is given, specify the name of the library
+produced. If the <span class="font-tt">-pack</span> option is given, specify the name of the
+packed object file produced. If the <span class="font-tt">-output-obj</span> option is given,
+specify the name of the output file produced.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-output-obj</span></span></dt><dd class="dd-description">
+Cause the linker to produce a C object file instead of an executable
+file. This is useful to wrap Caml code as a C library,
+callable from any C program. See chapter&nbsp;<a href="manual032.html#c:intf-c">18</a>,
+section&nbsp;<a href="manual032.html#s:embedded-code">18.7.5</a>. The name of the output object file is
+<span class="font-tt">camlprog.o</span> by default; it can be set with the <span class="font-tt">-o</span> option.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-p</span></span></dt><dd class="dd-description">
+Generate extra code to write profile information when the program is
+executed. The profile information can then be examined with the
+analysis program <span class="font-tt">gprof</span>. (See chapter&nbsp;<a href="manual031.html#c:profiler">17</a> for more
+information on profiling.) The <span class="font-tt">-p</span> option must be given both at
+compile-time and at link-time. Linking object files not compiled with
+<span class="font-tt">-p</span> is possible, but results in less precise profiling.<blockquote class="quote"><span>Unix:</span>&nbsp;&nbsp; See the Unix manual page for <span class="font-tt">gprof(1)</span> for more
+information about the profiles.<p>Full support for <span class="font-tt">gprof</span> is only available for certain platforms
+(currently: Intel x86/Linux and Alpha/Digital Unix).
+On other platforms, the <span class="font-tt">-p</span> option will result in a less precise
+profile (no call graph information, only a time profile).
+</p></blockquote><blockquote class="quote"><span>Windows:</span>&nbsp;&nbsp;
+The <span class="font-tt">-p</span> option does not work under Windows.
+</blockquote></dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-pack</span></span></dt><dd class="dd-description">
+Build an object file (<span class="font-tt">.cmx</span>/<span class="font-tt">.o</span> file) and its associated compiled
+interface (<span class="font-tt">.cmi</span>) that combines the <span class="font-tt">.cmx</span> object
+files given on the command line, making them appear as sub-modules of
+the output <span class="font-tt">.cmx</span> file. The name of the output <span class="font-tt">.cmx</span> file must be
+given with the <span class="font-tt">-o</span> option. For instance,
+<pre class="verbatim">        ocamlopt -pack -o P.cmx A.cmx B.cmx C.cmx
+</pre>generates compiled files <span class="font-tt">P.cmx</span>, <span class="font-tt">P.o</span> and <span class="font-tt">P.cmi</span> describing a
+compilation unit having three sub-modules <span class="font-tt">A</span>, <span class="font-tt">B</span> and <span class="font-tt">C</span>,
+corresponding to the contents of the object files <span class="font-tt">A.cmx</span>, <span class="font-tt">B.cmx</span> and
+<span class="font-tt">C.cmx</span>. These contents can be referenced as <span class="font-tt">P.A</span>, <span class="font-tt">P.B</span> and <span class="font-tt">P.C</span>
+in the remainder of the program.<p>The <span class="font-tt">.cmx</span> object files being combined must have been compiled with
+the appropriate <span class="font-tt">-for-pack</span> option. In the example above,
+<span class="font-tt">A.cmx</span>, <span class="font-tt">B.cmx</span> and <span class="font-tt">C.cmx</span> must have been compiled with
+<span class="font-tt">ocamlopt -for-pack P</span>.</p><p>Multiple levels of packing can be achieved by combining <span class="font-tt">-pack</span> with
+<span class="font-tt">-for-pack</span>. Consider the following example:
+</p><pre class="verbatim">        ocamlopt -for-pack P.Q -c A.ml
+        ocamlopt -pack -o Q.cmx -for-pack P A.cmx
+        ocamlopt -for-pack P -c B.ml
+        ocamlopt -pack -o P.cmx Q.cmx B.cmx
+</pre><p>The resulting <span class="font-tt">P.cmx</span> object file has sub-modules <span class="font-tt">P.Q</span>, <span class="font-tt">P.Q.A</span>
+and <span class="font-tt">P.B</span>.</p></dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-pp</span> <span class="font-it">command</span></span></dt><dd class="dd-description">
+Cause the compiler to call the given <span class="font-it">command</span> as a preprocessor
+for each source file. The output of <span class="font-it">command</span> is redirected to
+an intermediate file, which is compiled. If there are no compilation
+errors, the intermediate file is deleted afterwards. The name of this
+file is built from the basename of the source file with the extension
+<span class="font-tt">.ppi</span> for an interface (<span class="font-tt">.mli</span>) file and <span class="font-tt">.ppo</span> for an implementation
+(<span class="font-tt">.ml</span>) file.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-principal</span></span></dt><dd class="dd-description">
+Check information path during type-checking, to make sure that all
+types are derived in a principal way. All programs accepted in
+<span class="font-tt">-principal</span> mode are also accepted in default mode with equivalent
+types, but different binary signatures.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-rectypes</span></span></dt><dd class="dd-description">
+Allow arbitrary recursive types during type-checking. By default,
+only recursive types where the recursion goes through an object type
+are supported. Note that once you have created an interface using this
+flag, you must use it again for all dependencies.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-S</span></span></dt><dd class="dd-description">
+Keep the assembly code produced during the compilation. The assembly
+code for the source file <span class="font-it">x</span><span class="font-tt">.ml</span> is saved in the file <span class="font-it">x</span><span class="font-tt">.s</span>.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-thread</span></span></dt><dd class="dd-description">
+Compile or link multithreaded programs, in combination with the
+system <span class="font-tt">threads</span> library described in chapter&nbsp;<a href="manual038.html#c:threads">24</a>.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-unsafe</span></span></dt><dd class="dd-description">
+Turn bound checking off on array and string accesses (the <span class="font-tt">v.(i)</span> and
+<span class="font-tt">s.[i]</span> constructs). Programs compiled with <span class="font-tt">-unsafe</span> are therefore
+faster, but unsafe: anything can happen if the program accesses an
+array or string outside of its bounds. Additionally, turn off the
+check for zero divisor in integer division and modulus operations.
+With <span class="font-tt">-unsafe</span>, an integer division (or modulus) by zero can halt the
+program or continue with an unspecified result instead of raising a
+<span class="font-tt">Division_by_zero</span> exception.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-v</span></span></dt><dd class="dd-description">
+Print the version number of the compiler and the location of the
+standard library directory, then exit.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-verbose</span></span></dt><dd class="dd-description">
+Print all external commands before they are executed, in particular
+invocations of the assembler, C compiler, and linker.</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-version</span></span></dt><dd class="dd-description">
+Print the version number of the compiler in short form (e.g. <span class="font-tt">3.06</span>),
+then exit.</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-w</span> <span class="font-it">warning-list</span></span></dt><dd class="dd-description">
+Enable or disable warnings according to the argument
+<span class="font-it">warning-list</span>. The argument is a string of one or several
+characters, with the following meaning for each character:
+<dl class="description"><dt class="dt-description">
+<span class="font-bold"><span class="font-tt">A</span>/<span class="font-tt">a</span></span></dt><dd class="dd-description"> enable/disable all warnings.
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">C</span>/<span class="font-tt">c</span></span></dt><dd class="dd-description"> enable/disable warnings for suspicious comments.
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">D</span>/<span class="font-tt">d</span></span></dt><dd class="dd-description"> enable/disable warnings for deprecated features.
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">E</span>/<span class="font-tt">e</span></span></dt><dd class="dd-description"> enable/disable warnings for fragile pattern matchings
+(matchings that would remain complete if additional constructors are
+added to a variant type involved).
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">F</span>/<span class="font-tt">f</span></span></dt><dd class="dd-description"> enable/disable warnings for partially applied functions
+(i.e. <span class="font-tt">f x; </span><span class="font-it">expr</span> where the application <span class="font-tt">f x</span> has a function type).
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">L</span>/<span class="font-tt">l</span></span></dt><dd class="dd-description"> enable/disable warnings for labels omitted in application.
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">M</span>/<span class="font-tt">m</span></span></dt><dd class="dd-description"> enable/disable warnings for overriden methods.
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">P</span>/<span class="font-tt">p</span></span></dt><dd class="dd-description"> enable/disable warnings for partial matches (missing cases
+in pattern matchings).
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">S</span>/<span class="font-tt">s</span></span></dt><dd class="dd-description"> enable/disable warnings for statements that do not have
+type <span class="font-tt">unit</span> (e.g. <span class="font-it">expr1</span><span class="font-tt">; </span><span class="font-it">expr2</span> when <span class="font-it">expr1</span> does not
+have type <span class="font-tt">unit</span>).
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">U</span>/<span class="font-tt">u</span></span></dt><dd class="dd-description"> enable/disable warnings for unused (redundant) match cases.
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">V</span>/<span class="font-tt">v</span></span></dt><dd class="dd-description"> enable/disable warnings for hidden instance variables.
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">Y</span>/<span class="font-tt">y</span></span></dt><dd class="dd-description"> enable/disable warnings for unused variables bound with the
+<span class="font-tt">let</span> or <span class="font-tt">as</span> keywords and that don't start with an underscore.
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">Z</span>/<span class="font-tt">z</span></span></dt><dd class="dd-description"> enable/disable warnings for all unused variables that don't
+start with an underscore.
+</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">X</span>/<span class="font-tt">x</span></span></dt><dd class="dd-description"> enable/disable all other warnings.
+</dd></dl>
+The default setting is <span class="font-tt">-w Aelyz</span> (all warnings enabled except fragile
+matchings, omitted labels, unused variables).</dd><dt class="dt-description"><span class="font-bold"><span class="font-tt">-warn-error</span> <span class="font-it">warning-list</span></span></dt><dd class="dd-description">
+Turn the warnings indicated in the argument <span class="font-it">warning-list</span> into
+errors. The compiler will stop on an error as soon as one of these
+warnings is emitted, instead of going on. The <span class="font-it">warning-list</span>
+is a string of one or several characters, with the same meaning as for
+the <span class="font-tt">-w</span> option: an uppercase character turns the corresponding
+warning into an error, a lowercase character leaves it as a warning.
+The default setting is <span class="font-tt">-warn-error a</span> (all warnings are not treated
+as errors).</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-where</span></span></dt><dd class="dd-description">
+Print the location of the standard library.
+</dd></dl><h5 class="paragraph">Options for the IA32 architecture</h5><p>
+The IA32 code generator (Intel Pentium, AMD Athlon) supports the
+following additional option:</p><dl class="description"><dt class="dt-description">
+<span class="font-tt"><span class="font-bold">-ffast-math</span></span></dt><dd class="dd-description"> Use the IA32 instructions to compute
+trigonometric and exponential functions, instead of calling the
+corresponding library routines. The functions affected are:
+<span class="font-tt">atan</span>, <span class="font-tt">atan2</span>, <span class="font-tt">cos</span>, <span class="font-tt">log</span>, <span class="font-tt">log10</span>, <span class="font-tt">sin</span>, <span class="font-tt">sqrt</span>, and <span class="font-tt">tan</span>.
+The resulting code runs faster, but the range of supported arguments
+and the precision of the result can be reduced. In particular,
+trigonometric operations <span class="font-tt">cos</span>, <span class="font-tt">sin</span>, <span class="font-tt">tan</span> have their range reduced to
+[−2<sup>64</sup>, 2<sup>64</sup>].
+</dd></dl><h5 class="paragraph">Options for the Sparc architecture</h5><p>
+The Sparc code generator supports the following additional options:
+</p><dl class="description"><dt class="dt-description">
+<span class="font-tt"><span class="font-bold">-march=v8</span></span></dt><dd class="dd-description"> Generate SPARC version 8 code.
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">-march=v9</span></span></dt><dd class="dd-description"> Generate SPARC version 9 code.
+</dd></dl><p>
+The default is to generate code for SPARC version 7, which runs on all
+SPARC processors.</p><h2 class="section"><a name="htoc123">11.3</a>&nbsp;&nbsp;Common errors</h2><p>The error messages are almost identical to those of <span class="font-tt">ocamlc</span>.
+See section&nbsp;<a href="manual022.html#s:comp-errors">8.4</a>.</p><h2 class="section"><a name="htoc124">11.4</a>&nbsp;&nbsp;Running executables produced by ocamlopt</h2><p>Executables generated by <span class="font-tt">ocamlopt</span> are native, statically-linked,
+stand-alone executable files that can be invoked directly. They do
+not depend on the <span class="font-tt">ocamlrun</span> bytecode runtime system.</p><p>During execution of an <span class="font-tt">ocamlopt</span>-generated executable,
+the following environment variables are also consulted:
+</p><dl class="description"><dt class="dt-description">
+<span class="font-tt"><span class="font-bold">OCAMLRUNPARAM</span></span></dt><dd class="dd-description"> Same usage as in <span class="font-tt">ocamlrun</span>
+(see section&nbsp;<a href="manual024.html#ocamlrun-options">10.2</a>), except that option <span class="font-tt">l</span>
+is ignored (the operating system's stack size limit
+is used instead) and option <span class="font-tt">b</span> is ignored (stack backtraces on
+uncaught exceptions are not printed).
+</dd><dt class="dt-description"><span class="font-tt"><span class="font-bold">CAMLRUNPARAM</span></span></dt><dd class="dd-description"> If <span class="font-tt">OCAMLRUNPARAM</span> is not found in the
+environment, then <span class="font-tt">CAMLRUNPARAM</span> will be used instead. If
+<span class="font-tt">CAMLRUNPARAM</span> is not found, then the default values will be used.
+</dd></dl><h2 class="section"><a name="htoc125">11.5</a>&nbsp;&nbsp;Compatibility with the bytecode compiler</h2><p>
+<a name="s:compat-native-bytecode"></a></p><p>This section lists the known incompatibilities between the bytecode
+compiler and the native-code compiler. Except on those points, the two
+compilers should generate code that behave identically.</p><ul class="itemize"><li class="li-itemize">Signals are detected only when the program performs an
+allocation in the heap. That is, if a signal is delivered while in a
+piece of code that does not allocate, its handler will not be called
+until the next heap allocation.</li><li class="li-itemize">Stack overflow, typically caused by excessively deep recursion, 
+is handled in one of the following ways, depending on the
+platform used:
+<ul class="itemize"><li class="li-itemize">
+By raising a <span class="font-tt">Stack_overflow</span> exception, like the bytecode
+compiler does. (IA32/Linux, AMD64/Linux, PowerPC/MacOSX, MS Windows
+32-bit ports).
+</li><li class="li-itemize">By aborting the program on a “segmentation fault” signal.
+(All other Unix systems.)
+</li><li class="li-itemize">By terminating the program silently.
+(MS Windows 64 bits).
+</li></ul></li><li class="li-itemize">On IA32 processors only (Intel Pentium, AMD Athlon, etc, in
+32-bit mode), some intermediate results in floating-point computations
+are kept in extended precision rather than being rounded to double
+precision like the bytecode compiler always does. Floating-point
+results can therefore differ between bytecode and native code; in
+general, the results obtained with native code are “more exact”
+(less affected by rounding errors and loss of precision).</li><li class="li-itemize">On the Alpha processor only, floating-point operations involving
+infinite or denormalized numbers can abort the program on a
+“floating-point exception” signal.</li></ul>
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual024.html">« system (ocamlrun)</a><a class="next" href="manual026.html">parser generators (ocamllex, ocamlyacc) »</a></div></section></div></body></html>

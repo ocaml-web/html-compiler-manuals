@@ -1,0 +1,208 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.06">
+<title>OCaml - The browser/editor (ocamlbrowser)</title>
+<link href="manual.css" type="text/css" rel="stylesheet"><script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content" text="black" bgcolor="white"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.07</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">The browser/editor (ocamlbrowser)</a></li><li>
+navigation through Objective Caml's modules (using compiled interfaces).
+</li><li>source editing, type-checking, and browsing.
+</li><li>integrated Objective Caml shell, running as a subprocess.
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#2de52d"><div align="center"><table>
+<tbody><tr><td><span size="6"><span class="font-bold"><a name="htoc146">Chapter&nbsp;14</a></span></span></td>
+<td width="100%" align="center"><span size="6"><span class="font-bold">The browser/editor (ocamlbrowser)</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="c:browser"></a>
+<br>
+This chapter describes OCamlBrowser, a source and compiled interface
+browser, written using LablTk. This is a useful companion to the
+programmer.<br>
+<br>
+Its functions are:
+<ul><li>
+navigation through Objective Caml's modules (using compiled interfaces).
+</li><li>source editing, type-checking, and browsing.
+</li><li>integrated Objective Caml shell, running as a subprocess.
+</li></ul>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc147">14.1</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Invocation</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="s:browser-options"></a><br>
+The browser is started by the command <span class="font-tt">ocamlbrowser</span>, as follows:
+<pre>        ocamlbrowser <span class="font-it">options</span>
+</pre>
+The following command-line options are recognized by <span class="font-tt">ocamlbrowser</span>.
+<dl compact="compact"><dt><span class="font-bold"><span class="font-tt">-I</span> <span class="font-it">directory</span></span></dt><dd>
+Add the given directory to the list of directories searched for
+source and compiled files. By default, only the standard library
+directory is searched. The standard library can also be changed by
+setting the <span class="font-tt">OCAMLLIB</span> environment variable.<br>
+<br>
+</dd><dt><span class="font-tt"><span class="font-bold">-nolabels</span></span></dt><dd>
+Ignore non-optional labels in types. Labels cannot be used in
+applications, and parameter order becomes strict.<br>
+<br>
+</dd><dt><span class="font-tt"><span class="font-bold">-oldui</span></span></dt><dd>
+Old multi-window interface. The default is now more like Smalltalk's
+class browser.<br>
+<br>
+</dd><dt><span class="font-tt"><span class="font-bold">-rectypes</span></span></dt><dd>
+Allow arbitrary recursive types during type-checking. By default,
+only recursive types where the recursion goes through an object type
+are supported.<br>
+<br>
+</dd><dt><span class="font-bold"><span class="font-tt">-w</span> <span class="font-it">warning-list</span></span></dt><dd>
+Enable or disable warnings according to the argument <span class="font-it">warning-list</span>.</dd></dl>
+Most options can also be modified inside the application by the <span class="font-bold">Modules - Path editor</span> and <span class="font-bold">Compiler - Preferences</span> commands.
+They are inherited when you start a toplevel shell.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc148">14.2</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Viewer</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+This is the first window you get when you start OCamlBrowser.
+It displays a search window, and the list of modules in the load path.
+At the top a row of menus.
+<ul><li>
+<span class="font-bold">File - Open</span> and <span class="font-bold">File - Editor</span> give access to the
+ editor.<br>
+<br>
+</li><li><span class="font-bold">File - Shell</span> creates an Objective Caml subprocess in a shell.<br>
+<br>
+</li><li><span class="font-bold">View - Show all defs</span> displays the signature of the currently
+ selected module.<br>
+<br>
+</li><li><span class="font-bold">View - Search entry</span> shows/hides the search entry just
+ below the menu bar.<br>
+<br>
+</li><li><span class="font-bold">Modules - Path editor</span> changes the load path. <span class="font-bold">Modules
+ - Reset cache</span> rescans the load path and resets the module cache.
+ Do it if you recompile some interface, or get confused about what is 
+ in the cache.<br>
+<br>
+</li><li><span class="font-bold">Modules - Search symbol</span> allows to search a symbol either
+ by its name, like the bottom line of the viewer, or, more
+ interestingly, by its type. <span class="font-bold">Exact type</span> searches for a type
+ with exactly the same information as the pattern (variables match
+ only variables). <span class="font-bold">Included type</span> allows to give only partial
+ information: the actual type may take more arguments and return more
+ results, and variables in the pattern match anything. In both cases,
+ argument and tuple order is irrelevant<span size="2"><sup><a name="text2" href="#note2">1</a></sup></span>,
+ and unlabeled arguments in the pattern match any label.<br>
+<br>
+</li><li>The <span class="font-bold">Search entry</span> just below the menu bar allows one to
+ search for an identifier in all modules (wildcards ``?'' and ``*''
+ allowed). If you choose the <span class="font-tt">type</span> option, the search is done by type
+ inclusion (<em>cf.</em> Search Symbol - Included type).<br>
+<br>
+</li><li>The <span class="font-bold">Close all</span> button is there to dismiss the windows
+ created by the Detach button.
+ By double-clicking on it you will quit the browser.</li></ul>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc149">14.3</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Module browsing</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+You select a module in the leftmost box by either cliking on it or
+pressing return when it is selected. Fast access is available in all
+boxes pressing the first few letter of the desired name.
+Double-clicking / double-return displays the whole signature for the
+module.<br>
+<br>
+Defined identifiers inside the module are displayed in a box to the
+right of the previous one. If you click on one, this will either
+display its contents in another box (if this is a sub-module) or
+display the signature for this identifier below.<br>
+<br>
+Signatures are clickable. Double clicking with the left mouse
+button on an identifier in a signature brings you to its signature.
+A single click on the right button pops up a menu displaying the
+type declaration for the selected identifier. Its title, when
+selectable, also brings you to its signature.<br>
+<br>
+At the bottom, a series of buttons, depending on the context.
+<ul><li>
+<span class="font-bold">Detach</span> copies the currently displayed signature in a new window,
+ to keep it.
+</li><li><span class="font-bold">Impl</span> and <span class="font-bold">Intf</span> bring you to the implementation or
+ interface of the currently displayed signature, if it is available.
+</li></ul>
+Control-S lets you search a string in the signature.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc150">14.4</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">File editor</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+You can edit files with it, if you're not yet used to emacs. Otherwise
+you can use it as a browser, making occasional corrections.<br>
+<br>
+The <span class="font-bold">Edit</span> menu contains commands for jump (C-g), search (C-s),
+and sending the current phrase (or selection if some text is selected)
+to a sub-shell (M-x). For this last option, you may choose the shell
+via a dialog.<br>
+<br>
+Essential functions are in the <span class="font-bold">Compiler</span> menu.
+<ul><li>
+<span class="font-bold">Preferences</span> opens a dialog to set internals of the editor
+ and type-checker.<br>
+<br>
+</li><li><span class="font-bold">Lex</span> adds colors according to lexical categories.<br>
+<br>
+</li><li><span class="font-bold">Typecheck</span> verifies typing, and memorizes to let one see an
+ expression's type by double-clicking on it. This is also valid for
+ interfaces. If an error occurs, the part of the interface preceding
+ the error is computed.<br>
+<br>
+After typechecking, pressing the right button pops up a menu giving
+ the type of the pointed expression, and eventually allowing to
+ follow some links.<br>
+<br>
+</li><li><span class="font-bold">Clear errors</span> dismisses type-checker error messages and warnings.<br>
+<br>
+</li><li><span class="font-bold">Signature</span> shows the signature of the current file
+ (after type checking).
+</li></ul>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc151">14.5</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Shell</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+When you create a shell, a dialog is presented to you, letting you
+choose which command you want to run, and the title of the shell (to
+choose it in the Editor).<br>
+<br>
+The executed subshell is given the current load path.
+<ul><li>
+<span class="font-bold">File</span> use a source file or load a bytecode file. You may
+ also import the browser's path into the subprocess.
+</li><li><span class="font-bold">History</span> M-p and M-n browse up and down.
+</li><li><span class="font-bold">Signal</span> C-c interrupts, and you can also kill the subprocess.
+</li></ul>
+
+
+<dl><dt><span size="5"><a name="note2" href="#text2">1</a></span></dt><dd>To avoid
+ combinatorial explosion of the search space, optional arguments in
+ the actual type are ignored in the actual if (1) there are too many
+ of them, and (2) they do not appear explicitly in the pattern.
+</dd></dl>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual027.html">« manual027.html</a><a class="next" href="manual029.html">manual029.html »</a></div></section></div></body></html>
