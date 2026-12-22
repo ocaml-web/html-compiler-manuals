@@ -1,66 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.35">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>8.9 Overriding in open statements</title>
-</head>
-<body>
-<a href="modulealias.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="gadts.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
-<h2 class="section" id="s:explicit-overriding-open"><a class="section-anchor" href="#s:explicit-overriding-open" aria-hidden="true">﻿</a>8.9 Overriding in open statements</h2>
+<title>OCaml - 8.9 Overriding in open statements</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>The OCaml language</nav><ul id="part-menu"><li><a href="language.html">The OCaml language</a></li><li><a href="extn.html">Language extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.11</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">8.9 Overriding in open statements</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h2 class="section" id="s:explicit-overriding-open"><a class="section-anchor" href="#s:explicit-overriding-open" aria-hidden="true"></a>8.9 Overriding in open statements</h2>
 <p>
 <a id="hevea_manual.kwd224"></a>
-</p><p>(Introduced in OCaml 4.01)</p><div class="syntax"><table class="display dcenter"><tr class="c019"><td class="dcell"><table class="c001 cellpading0"><tr><td class="c018">
-<a class="syntax" href="modules.html#definition"><span class="c010">definition</span></a></td><td class="c015">::=</td><td class="c017">
+</p><p>(Introduced in OCaml 4.01)</p><div class="syntax"><table class="display dcenter"><tbody><tr class="hevea-c019"><td class="dcell"><table class="cellpading0 hevea-c001"><tbody><tr><td class="hevea-c018">
+<a class="syntax" href="modules.html#definition"><span class="nonterminal">definition</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
 ...
  </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017">  <span class="c004">open!</span> <a class="syntax" href="names.html#module-path"><span class="c010">module-path</span></a>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">  <span class="syntax-token">open!</span> <a class="syntax" href="names.html#module-path"><span class="nonterminal">module-path</span></a>
  </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="modtypes.html#specification"><span class="c010">specification</span></a></td><td class="c015">::=</td><td class="c017">
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="modtypes.html#specification"><span class="nonterminal">specification</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
 ...
  </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017">  <span class="c004">open!</span> <a class="syntax" href="names.html#module-path"><span class="c010">module-path</span></a>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">  <span class="syntax-token">open!</span> <a class="syntax" href="names.html#module-path"><span class="nonterminal">module-path</span></a>
  </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="expr.html#expr"><span class="c010">expr</span></a></td><td class="c015">::=</td><td class="c017">
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="expr.html#expr"><span class="nonterminal">expr</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
 ...
  </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">let</span> <span class="c004">open!</span> <a class="syntax" href="names.html#module-path"><span class="c010">module-path</span></a> <span class="c004">in</span>  <a class="syntax" href="expr.html#expr"><span class="c010">expr</span></a>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017"> <span class="syntax-token">let</span> <span class="syntax-token">open!</span> <a class="syntax" href="names.html#module-path"><span class="nonterminal">module-path</span></a> <span class="syntax-token">in</span>  <a class="syntax" href="expr.html#expr"><span class="nonterminal">expr</span></a>
  </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">class-body-type</span></td><td class="c015">::=</td><td class="c017">
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">class-body-type</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">
 ...
  </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017">  <span class="c004">let</span> <span class="c004">open!</span> <a class="syntax" href="names.html#module-path"><span class="c010">module-path</span></a> <span class="c004">in</span>  <a class="syntax" href="classes.html#class-body-type"><span class="c010">class-body-type</span></a>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">  <span class="syntax-token">let</span> <span class="syntax-token">open!</span> <a class="syntax" href="names.html#module-path"><span class="nonterminal">module-path</span></a> <span class="syntax-token">in</span>  <a class="syntax" href="classes.html#class-body-type"><span class="nonterminal">class-body-type</span></a>
  </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">class-expr</span></td><td class="c015">::=</td><td class="c017">
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">class-expr</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">
 ...
  </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017">  <span class="c004">let</span> <span class="c004">open!</span> <a class="syntax" href="names.html#module-path"><span class="c010">module-path</span></a> <span class="c004">in</span>  <a class="syntax" href="classes.html#class-expr"><span class="c010">class-expr</span></a>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">  <span class="syntax-token">let</span> <span class="syntax-token">open!</span> <a class="syntax" href="names.html#module-path"><span class="nonterminal">module-path</span></a> <span class="syntax-token">in</span>  <a class="syntax" href="classes.html#class-expr"><span class="nonterminal">class-expr</span></a>
  </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-</table></td></tr>
-</table></div><p>Since OCaml 4.01, <span class="c004">open</span> statements shadowing an existing identifier
-(which is later used) trigger the warning 44. Adding a <span class="c004">!</span>
-character after the <span class="c004">open</span> keyword indicates that such a shadowing is
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table></div><p>Since OCaml 4.01, <span class="syntax-token">open</span> statements shadowing an existing identifier
+(which is later used) trigger the warning 44. Adding a <span class="syntax-token">!</span>
+character after the <span class="syntax-token">open</span> keyword indicates that such a shadowing is
 intentional and should not trigger the warning.</p><p>This is also available (since OCaml 4.06) for local opens in class
 expressions and class type expressions.</p>
-<hr>
-<a href="modulealias.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="gadts.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="modulealias.html">« Type-level module aliases</a><a class="next" href="gadts.html">Generalized algebraic datatypes »</a></div></section></div></body></html>

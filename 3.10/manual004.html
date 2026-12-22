@@ -1,0 +1,400 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.09">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - The module system</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.10</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">The module system</a></li><li class="li-itemize">
+the implementation file <span class="font-it">A</span><span class="font-tt">.ml</span>, which contains a sequence
+of definitions, analogous to the inside of a <span class="font-tt">struct</span>…<span class="font-tt">end</span>
+construct;
+</li><li class="li-itemize">the interface file <span class="font-it">A</span><span class="font-tt">.mli</span>, which contains a sequence of
+specifications, analogous to the inside of a <span class="font-tt">sig</span>…<span class="font-tt">end</span>
+construct.
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter"><a name="htoc12">Chapter&nbsp;2</a>&nbsp;&nbsp;The module system</h1><p> <a name="c:moduleexamples"></a>
+</p><p>This chapter introduces the module system of Objective Caml.</p><h2 class="section"><a name="htoc13">2.1</a>&nbsp;&nbsp;Structures</h2><p>A primary motivation for modules is to package together related
+definitions (such as the definitions of a data type and associated
+operations over that type) and enforce a consistent naming scheme for
+these definitions. This avoids running out of names or accidentally
+confusing names. Such a package is called a <em>structure</em> and
+is introduced by the <span class="font-tt">struct</span>…<span class="font-tt">end</span> construct, which contains an
+arbitrary sequence of definitions. The structure is usually given a
+name with the <span class="font-tt">module</span> binding. Here is for instance a structure
+packaging together a type of priority queues and their operations:
+</p><pre><span>#</span><span class="syntax-token">module PrioQueue =
+   struct
+     type priority = int
+     type 'a queue = Empty | Node of priority * 'a * 'a queue * 'a queue
+     let empty = Empty
+     let rec insert queue prio elt =
+       match queue with
+         Empty -&gt; Node(prio, elt, Empty, Empty)
+       | Node(p, e, left, right) -&gt;
+           if prio &lt;= p
+           then Node(prio, elt, insert right p e, left)
+           else Node(p, e, insert right prio elt, left)
+     exception Queue_is_empty
+     let rec remove_top = function
+         Empty -&gt; raise Queue_is_empty
+       | Node(prio, elt, left, Empty) -&gt; left
+       | Node(prio, elt, Empty, right) -&gt; right
+       | Node(prio, elt, (Node(lprio, lelt, _, _) as left),
+                         (Node(rprio, relt, _, _) as right)) -&gt;
+           if lprio &lt;= rprio
+           then Node(lprio, lelt, remove_top left, right)
+           else Node(rprio, relt, left, remove_top right)
+     let extract = function
+         Empty -&gt; raise Queue_is_empty
+       | Node(prio, elt, _, _) as queue -&gt; (prio, elt, remove_top queue)
+   end;;
+</span><span class="nonterminal">module PrioQueue :
+  sig
+    type priority = int
+    type 'a queue = Empty | Node of priority * 'a * 'a queue * 'a queue
+    val empty : 'a queue
+    val insert : 'a queue -&gt; priority -&gt; 'a -&gt; 'a queue
+    exception Queue_is_empty
+    val remove_top : 'a queue -&gt; 'a queue
+    val extract : 'a queue -&gt; priority * 'a * 'a queue
+  end
+</span></pre><p>
+Outside the structure, its components can be referred to using the
+“dot notation”, that is, identifiers qualified by a structure name.
+For instance, <span class="font-tt">PrioQueue.insert</span> in a value context is
+the function <span class="font-tt">insert</span> defined inside the structure
+<span class="font-tt">PrioQueue</span>. Similarly, <span class="font-tt">PrioQueue.queue</span> in a type context is the
+type <span class="font-tt">queue</span> defined in <span class="font-tt">PrioQueue</span>. 
+</p><pre><span>#</span><span class="syntax-token">PrioQueue.insert PrioQueue.empty 1 "hello";;
+</span><span class="nonterminal">- : string PrioQueue.queue =
+PrioQueue.Node (1, "hello", PrioQueue.Empty, PrioQueue.Empty)
+</span></pre><h2 class="section"><a name="htoc14">2.2</a>&nbsp;&nbsp;Signatures</h2><p>Signatures are interfaces for structures. A signature specifies
+which components of a structure are accessible from the outside, and
+with which type. It can be used to hide some components of a structure 
+(e.g. local function definitions) or export some components with a
+restricted type. For instance, the signature below specifies the three
+priority queue operations <span class="font-tt">empty</span>, <span class="font-tt">insert</span> and <span class="font-tt">extract</span>, but not the
+auxiliary function <span class="font-tt">remove_top</span>. Similarly, it makes the <span class="font-tt">queue</span> type
+abstract (by not providing its actual representation as a concrete type).
+</p><pre><span>#</span><span class="syntax-token">module type PRIOQUEUE =
+   sig
+     type priority = int         (* still concrete *)
+     type 'a queue               (* now abstract *)
+     val empty : 'a queue
+     val insert : 'a queue -&gt; int -&gt; 'a -&gt; 'a queue
+     val extract : 'a queue -&gt; int * 'a * 'a queue
+     exception Queue_is_empty
+   end;;
+</span><span class="nonterminal">module type PRIOQUEUE =
+  sig
+    type priority = int
+    type 'a queue
+    val empty : 'a queue
+    val insert : 'a queue -&gt; int -&gt; 'a -&gt; 'a queue
+    val extract : 'a queue -&gt; int * 'a * 'a queue
+    exception Queue_is_empty
+  end
+</span></pre><p>
+Restricting the <span class="font-tt">PrioQueue</span> structure by this signature results in
+another view of the <span class="font-tt">PrioQueue</span> structure where the <span class="font-tt">remove_top</span>
+function is not accessible and the actual representation of priority
+queues is hidden:
+</p><pre><span>#</span><span class="syntax-token">module AbstractPrioQueue = (PrioQueue : PRIOQUEUE);;
+</span><span class="nonterminal">module AbstractPrioQueue : PRIOQUEUE
+&nbsp;
+<span>#</span><span class="syntax-token"><u>AbstractPrioQueue.remove_top</u>;;
+</span>Unbound value AbstractPrioQueue.remove_top
+&nbsp;
+<span>#</span><span class="syntax-token">AbstractPrioQueue.insert AbstractPrioQueue.empty 1 "hello";;
+</span>- : string AbstractPrioQueue.queue = &lt;abstr&gt;
+</span></pre><p>
+The restriction can also be performed during the definition of the
+structure, as in
+</p><pre class="verbatim">module PrioQueue = (struct ... end : PRIOQUEUE);;
+</pre><p>An alternate syntax is provided for the above:
+</p><pre class="verbatim">module PrioQueue : PRIOQUEUE = struct ... end;;
+</pre><h2 class="section"><a name="htoc15">2.3</a>&nbsp;&nbsp;Functors</h2><p>Functors are “functions” from structures to structures. They are used to
+express parameterized structures: a structure <span class="font-it">A</span> parameterized by a
+structure <span class="font-it">B</span> is simply a functor <span class="font-it">F</span> with a formal parameter
+<span class="font-it">B</span> (along with the expected signature for <span class="font-it">B</span>) which returns
+the actual structure <span class="font-it">A</span> itself. The functor <span class="font-it">F</span> can then be
+applied to one or several implementations <span class="font-it">B</span><sub>1</sub> …<span class="font-it">B<sub>n</sub></span>
+of <span class="font-it">B</span>, yielding the corresponding structures
+<span class="font-it">A</span><sub>1</sub> …<span class="font-it">A<sub>n</sub></span>.</p><p>For instance, here is a structure implementing sets as sorted lists,
+parameterized by a structure providing the type of the set elements
+and an ordering function over this type (used to keep the sets
+sorted):
+</p><pre><span>#</span><span class="syntax-token">type comparison = Less | Equal | Greater;;
+</span><span class="nonterminal">type comparison = Less | Equal | Greater
+&nbsp;
+<span>#</span><span class="syntax-token">module type ORDERED_TYPE =
+   sig
+     type t
+     val compare: t -&gt; t -&gt; comparison
+   end;;
+</span>module type ORDERED_TYPE = sig type t val compare : t -&gt; t -&gt; comparison end
+&nbsp;
+<span>#</span><span class="syntax-token">module Set =
+   functor (Elt: ORDERED_TYPE) -&gt;
+     struct
+       type element = Elt.t
+       type set = element list
+       let empty = []
+       let rec add x s =
+         match s with
+           [] -&gt; [x]
+         | hd::tl -&gt;
+            match Elt.compare x hd with
+              Equal   -&gt; s         (* x is already in s *)
+            | Less    -&gt; x :: s    (* x is smaller than all elements of s *)
+            | Greater -&gt; hd :: add x tl
+       let rec member x s =
+         match s with
+           [] -&gt; false
+         | hd::tl -&gt;
+             match Elt.compare x hd with
+               Equal   -&gt; true     (* x belongs to s *)
+             | Less    -&gt; false    (* x is smaller than all elements of s *)
+             | Greater -&gt; member x tl
+     end;;
+</span>module Set :
+  functor (Elt : ORDERED_TYPE) -&gt;
+    sig
+      type element = Elt.t
+      type set = element list
+      val empty : 'a list
+      val add : Elt.t -&gt; Elt.t list -&gt; Elt.t list
+      val member : Elt.t -&gt; Elt.t list -&gt; bool
+    end
+</span></pre><p>
+By applying the <span class="font-tt">Set</span> functor to a structure implementing an ordered
+type, we obtain set operations for this type:
+</p><pre><span>#</span><span class="syntax-token">module OrderedString =
+   struct
+     type t = string
+     let compare x y = if x = y then Equal else if x &lt; y then Less else Greater
+   end;;
+</span><span class="nonterminal">module OrderedString :
+  sig type t = string val compare : 'a -&gt; 'a -&gt; comparison end
+&nbsp;
+<span>#</span><span class="syntax-token">module StringSet = Set(OrderedString);;
+</span>module StringSet :
+  sig
+    type element = OrderedString.t
+    type set = element list
+    val empty : 'a list
+    val add : OrderedString.t -&gt; OrderedString.t list -&gt; OrderedString.t list
+    val member : OrderedString.t -&gt; OrderedString.t list -&gt; bool
+  end
+&nbsp;
+<span>#</span><span class="syntax-token">StringSet.member "bar" (StringSet.add "foo" StringSet.empty);;
+</span>- : bool = false
+</span></pre><h2 class="section"><a name="htoc16">2.4</a>&nbsp;&nbsp;Functors and type abstraction</h2><p>As in the <span class="font-tt">PrioQueue</span> example, it would be good style to hide the
+actual implementation of the type <span class="font-tt">set</span>, so that users of the
+structure will not rely on sets being lists, and we can switch later
+to another, more efficient representation of sets without breaking
+their code. This can be achieved by restricting <span class="font-tt">Set</span> by a suitable
+functor signature:
+</p><pre><span>#</span><span class="syntax-token">module type SETFUNCTOR =
+   functor (Elt: ORDERED_TYPE) -&gt;
+     sig
+       type element = Elt.t      (* concrete *)
+       type set                  (* abstract *)
+       val empty : set
+       val add : element -&gt; set -&gt; set
+       val member : element -&gt; set -&gt; bool
+     end;;
+</span><span class="nonterminal">module type SETFUNCTOR =
+  functor (Elt : ORDERED_TYPE) -&gt;
+    sig
+      type element = Elt.t
+      type set
+      val empty : set
+      val add : element -&gt; set -&gt; set
+      val member : element -&gt; set -&gt; bool
+    end
+&nbsp;
+<span>#</span><span class="syntax-token">module AbstractSet = (Set : SETFUNCTOR);;
+</span>module AbstractSet : SETFUNCTOR
+&nbsp;
+<span>#</span><span class="syntax-token">module AbstractStringSet = AbstractSet(OrderedString);;
+</span>module AbstractStringSet :
+  sig
+    type element = OrderedString.t
+    type set = AbstractSet(OrderedString).set
+    val empty : set
+    val add : element -&gt; set -&gt; set
+    val member : element -&gt; set -&gt; bool
+  end
+&nbsp;
+<span>#</span><span class="syntax-token">AbstractStringSet.add "gee" AbstractStringSet.empty;;
+</span>- : AbstractStringSet.set = &lt;abstr&gt;
+</span></pre><p>In an attempt to write the type constraint above more elegantly,
+one may wish to name the signature of the structure
+returned by the functor, then use that signature in the constraint:
+</p><pre><span>#</span><span class="syntax-token">module type SET =
+   sig
+     type element
+     type set
+     val empty : set
+     val add : element -&gt; set -&gt; set
+     val member : element -&gt; set -&gt; bool
+   end;;
+</span><span class="nonterminal">module type SET =
+  sig
+    type element
+    type set
+    val empty : set
+    val add : element -&gt; set -&gt; set
+    val member : element -&gt; set -&gt; bool
+  end
+&nbsp;
+<span>#</span><span class="syntax-token">module WrongSet = (Set : functor(Elt: ORDERED_TYPE) -&gt; SET);;
+</span>module WrongSet : functor (Elt : ORDERED_TYPE) -&gt; SET
+&nbsp;
+<span>#</span><span class="syntax-token">module WrongStringSet = WrongSet(OrderedString);;
+</span>module WrongStringSet :
+  sig
+    type element = WrongSet(OrderedString).element
+    type set = WrongSet(OrderedString).set
+    val empty : set
+    val add : element -&gt; set -&gt; set
+    val member : element -&gt; set -&gt; bool
+  end
+&nbsp;
+<span>#</span><span class="syntax-token">WrongStringSet.add <u>"gee"</u> WrongStringSet.empty;;
+</span>This expression has type string but is here used with type
+  WrongStringSet.element = WrongSet(OrderedString).element
+</span></pre><p>
+The problem here is that <span class="font-tt">SET</span> specifies the type <span class="font-tt">element</span>
+abstractly, so that the type equality between <span class="font-tt">element</span> in the result
+of the functor and <span class="font-tt">t</span> in its argument is forgotten. Consequently,
+<span class="font-tt">WrongStringSet.element</span> is not the same type as <span class="font-tt">string</span>, and the
+operations of <span class="font-tt">WrongStringSet</span> cannot be applied to strings.
+As demonstrated above, it is important that the type <span class="font-tt">element</span> in the
+signature <span class="font-tt">SET</span> be declared equal to <span class="font-tt">Elt.t</span>; unfortunately, this is
+impossible above since <span class="font-tt">SET</span> is defined in a context where <span class="font-tt">Elt</span> does
+not exist. To overcome this difficulty, Objective Caml provides a
+<span class="font-tt">with type</span> construct over signatures that allows to enrich a signature
+with extra type equalities:
+</p><pre><span>#</span><span class="syntax-token">module AbstractSet = 
+   (Set : functor(Elt: ORDERED_TYPE) -&gt; (SET with type element = Elt.t));;
+</span><span class="nonterminal">module AbstractSet :
+  functor (Elt : ORDERED_TYPE) -&gt;
+    sig
+      type element = Elt.t
+      type set
+      val empty : set
+      val add : element -&gt; set -&gt; set
+      val member : element -&gt; set -&gt; bool
+    end
+</span></pre><p>As in the case of simple structures, an alternate syntax is provided
+for defining functors and restricting their result:
+</p><pre class="verbatim">module AbstractSet(Elt: ORDERED_TYPE) : (SET with type element = Elt.t) =
+  struct ... end;;
+</pre><p>Abstracting a type component in a functor result is a powerful
+technique that provides a high degree of type safety, as we now
+illustrate. Consider an ordering over character strings that is
+different from the standard ordering implemented in the
+<span class="font-tt">OrderedString</span> structure. For instance, we compare strings without
+distinguishing upper and lower case.
+</p><pre><span>#</span><span class="syntax-token">module NoCaseString =
+   struct
+     type t = string
+     let compare s1 s2 =
+       OrderedString.compare (String.lowercase s1) (String.lowercase s2)
+   end;;
+</span><span class="nonterminal">module NoCaseString :
+  sig type t = string val compare : string -&gt; string -&gt; comparison end
+&nbsp;
+<span>#</span><span class="syntax-token">module NoCaseStringSet = AbstractSet(NoCaseString);;
+</span>module NoCaseStringSet :
+  sig
+    type element = NoCaseString.t
+    type set = AbstractSet(NoCaseString).set
+    val empty : set
+    val add : element -&gt; set -&gt; set
+    val member : element -&gt; set -&gt; bool
+  end
+&nbsp;
+<span>#</span><span class="syntax-token">NoCaseStringSet.add "FOO" <u>AbstractStringSet.empty</u>;;
+</span>This expression has type
+  AbstractStringSet.set = AbstractSet(OrderedString).set
+but is here used with type
+  NoCaseStringSet.set = AbstractSet(NoCaseString).set
+</span></pre><p>
+Notice that the two types <span class="font-tt">AbstractStringSet.set</span> and 
+<span class="font-tt">NoCaseStringSet.set</span> are not compatible, and values of these
+two types do not match. This is the correct behavior: even though both
+set types contain elements of the same type (strings), both are built
+upon different orderings of that type, and different invariants need
+to be maintained by the operations (being strictly increasing for the
+standard ordering and for the case-insensitive ordering). Applying
+operations from <span class="font-tt">AbstractStringSet</span> to values of type
+<span class="font-tt">NoCaseStringSet.set</span> could give incorrect results, or build
+lists that violate the invariants of <span class="font-tt">NoCaseStringSet</span>.</p><h2 class="section"><a name="htoc17">2.5</a>&nbsp;&nbsp;Modules and separate compilation</h2><p>All examples of modules so far have been given in the context of the
+interactive system. However, modules are most useful for large,
+batch-compiled programs. For these programs, it is a practical
+necessity to split the source into several files, called compilation
+units, that can be compiled separately, thus minimizing recompilation
+after changes.</p><p>In Objective Caml, compilation units are special cases of structures
+and signatures, and the relationship between the units can be
+explained easily in terms of the module system. A compilation unit <span class="font-it">A</span>
+comprises two files:
+</p><ul class="itemize"><li class="li-itemize">
+the implementation file <span class="font-it">A</span><span class="font-tt">.ml</span>, which contains a sequence
+of definitions, analogous to the inside of a <span class="font-tt">struct</span>…<span class="font-tt">end</span>
+construct;
+</li><li class="li-itemize">the interface file <span class="font-it">A</span><span class="font-tt">.mli</span>, which contains a sequence of
+specifications, analogous to the inside of a <span class="font-tt">sig</span>…<span class="font-tt">end</span>
+construct.
+</li></ul><p>
+Both files define a structure named <span class="font-it">A</span> as if
+the following definition was entered at top-level:
+</p><pre>module <span class="font-it">A</span>: sig (* contents of file <span class="font-it">A</span>.mli *) end
+        = struct (* contents of file <span class="font-it">A</span>.ml *) end;;
+</pre><p>
+The files defining the compilation units can be compiled separately
+using the <span class="font-tt">ocamlc -c</span> command (the <span class="font-tt">-c</span> option means “compile only, do
+not try to link”); this produces compiled interface files (with
+extension <span class="font-tt">.cmi</span>) and compiled object code files (with extension
+<span class="font-tt">.cmo</span>). When all units have been compiled, their <span class="font-tt">.cmo</span> files are
+linked together using the <span class="font-tt">ocaml</span> command. For instance, the following
+commands compile and link a program composed of two compilation units
+<span class="font-tt">Aux</span> and <span class="font-tt">Main</span>:
+</p><pre class="verbatim">$ ocamlc -c Aux.mli                     # produces aux.cmi
+$ ocamlc -c Aux.ml                      # produces aux.cmo
+$ ocamlc -c Main.mli                    # produces main.cmi
+$ ocamlc -c Main.ml                     # produces main.cmo
+$ ocamlc -o theprogram Aux.cmo Main.cmo
+</pre><p>The program behaves exactly as if the following phrases were entered
+at top-level:
+</p><pre>module Aux: sig (* contents of Aux.mli *) end
+          = struct (* contents of Aux.ml *) end;;
+module Main: sig (* contents of Main.mli *) end
+           = struct (* contents of Main.ml *) end;;
+</pre><p>
+In particular, <span class="font-tt">Main</span> can refer to <span class="font-tt">Aux</span>: the definitions and
+declarations contained in <span class="font-tt">Main.ml</span> and <span class="font-tt">Main.mli</span> can refer to
+definition in <span class="font-tt">Aux.ml</span>, using the <span class="font-tt">Aux.</span><span class="font-it">ident</span> notation, provided
+these definitions are exported in <span class="font-tt">Aux.mli</span>.</p><p>The order in which the <span class="font-tt">.cmo</span> files are given to <span class="font-tt">ocaml</span> during the
+linking phase determines the order in which the module definitions
+occur. Hence, in the example above, <span class="font-tt">Aux</span> appears first and <span class="font-tt">Main</span> can
+refer to it, but <span class="font-tt">Aux</span> cannot refer to <span class="font-tt">Main</span>.</p><p>Notice that only top-level structures can be mapped to
+separately-compiled files, but not functors nor module types.
+However, all module-class objects can appear as components of a
+structure, so the solution is to put the functor or module type
+inside a structure, which can then be mapped to a file.
+
+</p>
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual003.html">« language</a><a class="next" href="manual005.html">Caml »</a></div></section></div></body></html>

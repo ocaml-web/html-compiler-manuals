@@ -1,0 +1,280 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+
+
+<meta name="GENERATOR" content="hevea 1.08">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - Module expressions (module implementations)</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>Caml language</nav><ul id="part-menu"><li><a href="manual008.html">Caml language</a></li><li><a href="manual021.html">extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.09</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Module expressions (module implementations)</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+
+<h2 class="section"><a name="htoc86">6.11</a>&nbsp;&nbsp;Module expressions (module implementations)</h2> <a name="s:module-expr"></a>
+
+Module expressions are the module-level equivalent of value
+expressions: they evaluate to modules, thus providing implementations
+for the specifications expressed in module types.<br>
+<br>
+<a name="@manual.kwd143"></a>
+<a name="@manual.kwd144"></a>
+<a name="@manual.kwd145"></a>
+<a name="@manual.kwd146"></a>
+<a name="@manual.kwd147"></a>
+<a name="@manual.kwd148"></a>
+<a name="@manual.kwd149"></a>
+<a name="@manual.kwd150"></a>
+<a name="@manual.kwd151"></a>
+<a name="@manual.kwd152"></a>
+<a name="@manual.kwd153"></a><br>
+<br>
+<div class="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">module-path</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">struct</span></span> { <span class="nonterminal"><span class="font-it"><span class="font-tt">definition</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">;;</span></span>] } <span class="syntax-token"><span class="font-tt">end</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">functor</span></span> <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span> <span class="syntax-token"><span class="font-tt">)</span> <span class="font-tt">-&gt;</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-expr</span></span> <span class="syntax-token"><span class="font-tt">(</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-expr</span></span></span> <span class="syntax-token"><span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-expr</span></span></span> <span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-expr</span></span></span> <span class="font-tt">:</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">module-type</span></span></span> <span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">definition</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="syntax-token"><span class="font-tt">let</span></span> [<span class="syntax-token"><span class="font-tt">rec</span></span>] <span class="nonterminal"><span class="font-it"><span class="font-tt">let-binding</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">let-binding</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">external</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">value-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">external-declaration</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">type-definition</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">exception-definition</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">class-definition</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">classtype-definition</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">module-name</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span></span> <span class="font-tt">:</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">module-type</span></span></span> <span class="font-tt">)</span></span> }
+ &nbsp;[ <span class="syntax-token"><span class="font-tt">:</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span> ]  <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">module</span></span> <span class="syntax-token"><span class="font-tt">type</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">modtype-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">open</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">module-path</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">∣</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">include</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span></td>
+</tr></tbody></table></div><br>
+<br>
+
+<h3 class="subsection"><a name="htoc87">6.11.1</a>&nbsp;&nbsp;Simple module expressions</h3>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">module-path</span></span></span> evaluates to the module bound to the name
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-path</span></span></span>.<br>
+<br>
+The expression <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-expr</span></span></span> <span class="font-tt">)</span></span> evaluates to the same module as
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span>.<br>
+<br>
+The expression <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-expr</span></span></span> <span class="font-tt">:</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">module-type</span></span></span> <span class="font-tt">)</span></span> checks that the
+type of <span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span> is a subtype of <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span>, that is, that all
+components specified in <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span> are implemented in
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span>, and their implementation meets the requirements given
+in <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span>. In other terms, it checks that the implementation
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span> meets the type specification <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span>. The whole
+expression evaluates to the same module as <span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span>, except that
+all components not specified in <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span> are hidden and can no
+longer be accessed.<br>
+<br>
+
+<h3 class="subsection"><a name="htoc88">6.11.2</a>&nbsp;&nbsp;Structures</h3>
+<a name="@manual.kwd154"></a>
+<a name="@manual.kwd155"></a>
+Structures <span class="syntax-token"><span class="font-tt">struct</span></span> … <span class="syntax-token"><span class="font-tt">end</span></span> are collections of definitions for
+value names, type names, exceptions, module names and module type
+names. The definitions are evaluated in the order in which they appear
+in the structure. The scope of the bindings performed by the
+definitions extend to the end of the structure. As a consequence, a
+definition may refer to names bound by earlier definitions in the same
+structure.<br>
+<br>
+For compatibility with toplevel phrases (chapter&nbsp;<a href="manual023.html#c:camllight">9</a>)
+and with Caml Light, an optional <span class="font-tt">;;</span> is allowed after each
+definition in a structure. The <span class="font-tt">;;</span> has no semantic meaning. Also for
+compatibility, <span class="syntax-token"><span class="font-tt">;;</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> is allowed as a component of a structure,
+meaning <span class="syntax-token"><span class="font-tt">let</span> <span class="font-tt">_</span> <span class="font-tt">=</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span>, i.e. evaluate <span class="nonterminal"><span class="font-it"><span class="font-tt">expr</span></span></span> for its side-effects.<br>
+<br>
+
+<h4 class="subsubsection">Value definitions</h4>
+<a name="@manual.kwd156"></a>
+A value definition <span class="syntax-token"><span class="font-tt">let</span></span> [<span class="syntax-token"><span class="font-tt">rec</span></span>] <span class="nonterminal"><span class="font-it"><span class="font-tt">let-binding</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">let-binding</span></span></span> }
+bind value names in the same way as a <span class="syntax-token"><span class="font-tt">let</span></span> … <span class="syntax-token"><span class="font-tt">in</span></span> … expression
+(see section&nbsp;<a href="manual015.html#s:localdef">6.7.1</a>). The value names appearing in the
+left-hand sides of the bindings are bound to the corresponding values
+in the right-hand sides.<br>
+<br>
+<a name="@manual.kwd157"></a><br>
+<br>
+A value definition <span class="syntax-token"><span class="font-tt">external</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">value-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">external-declaration</span></span></span>
+implements <span class="nonterminal"><span class="font-it"><span class="font-tt">value-name</span></span></span> as the external function specified in
+<span class="nonterminal"><span class="font-it"><span class="font-tt">external-declaration</span></span></span> (see chapter&nbsp;<a href="manual032.html#c:intf-c">18</a>).<br>
+<br>
+
+<h4 class="subsubsection">Type definitions</h4>
+<a name="@manual.kwd158"></a>
+A definition of one or several type components is written
+<span class="syntax-token"><span class="font-tt">type</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typedef</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typedef</span></span></span> } and consists of a sequence
+of mutually recursive definitions of type names.<br>
+<br>
+
+<h4 class="subsubsection">Exception definitions</h4>
+<a name="@manual.kwd159"></a>
+Exceptions are defined with the syntax <span class="syntax-token"><span class="font-tt">exception</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span>
+or <span class="syntax-token"><span class="font-tt">exception</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">constr-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">constr</span></span></span>.<br>
+<br>
+
+<h4 class="subsubsection">Class definitions</h4>
+<a name="@manual.kwd160"></a>
+A definition of one or several classes is written <span class="syntax-token"><span class="font-tt">class</span></span>
+<span class="nonterminal"><span class="font-it"><span class="font-tt">class-binding</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">class-binding</span></span></span> } and consists of a sequence of
+mutually recursive definitions of class names. Class definitions are
+described more precisely in section&nbsp;<a href="manual017.html#s:classdef">6.9.3</a>.<br>
+<br>
+
+<h4 class="subsubsection">Class type definitions</h4>
+<a name="@manual.kwd161"></a>
+<a name="@manual.kwd162"></a>
+A definition of one or several classes is written
+<span class="syntax-token"><span class="font-tt">class</span> <span class="font-tt">type</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">classtype-def</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">classtype-def</span></span></span> } and consists of
+a sequence of mutually recursive definitions of class type names.
+Class type definitions are described more precisely in
+section&nbsp;<a href="manual017.html#s:classtype">6.9.5</a>.<br>
+<br>
+
+<h4 class="subsubsection">Module definitions</h4>
+<a name="@manual.kwd163"></a>
+The basic form for defining a module component is
+<span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-expr</span></span></span>, which evaluates <span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span> and binds
+the result to the name <span class="nonterminal"><span class="font-it"><span class="font-tt">module-name</span></span></span>.<br>
+<br>
+One can write
+<div class="center">
+<span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-expr</span></span></span>
+</div>
+instead of
+<div class="center">
+<span class="syntax-token"><span class="font-tt">module</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span></span> <span class="font-tt">=</span> <span class="font-tt">(</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">module-expr</span></span></span> <span class="font-tt">:</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">module-type</span></span></span> <span class="font-tt">)</span></span>.
+</div>
+Another derived form is
+<div class="center">
+<span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">(</span></span> &nbsp;<span class="font-tt"><span class="font-it">name</span></span></span><sub>1</sub> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span><sub>1</sub> <span class="syntax-token"><span class="font-tt">)</span></span> …
+ <span class="syntax-token"><span class="font-tt">(</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><sub>n</sub></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">module-type</span></span><sub>n</sub></span> <span class="syntax-token"><span class="font-tt">)</span> <span class="font-tt">=</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span>
+</div>
+which is equivalent to
+<div class="center">
+<span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">=</span>
+ <span class="font-tt">functor</span> <span class="font-tt">(</span></span> &nbsp;<span class="font-tt"><span class="font-it">name</span></span></span><sub>1</sub> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span><sub>1</sub> <span class="syntax-token"><span class="font-tt">)</span> <span class="font-tt">-&gt;</span></span> …
+ <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span>
+</div><br>
+<br>
+
+<h4 class="subsubsection">Module type definitions</h4>
+<a name="@manual.kwd164"></a>
+<a name="@manual.kwd165"></a>
+A definition for a module type is written
+<span class="syntax-token"><span class="font-tt">module</span></span> <span class="syntax-token"><span class="font-tt">type</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">modtype-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span></span>.
+It binds the name <span class="nonterminal"><span class="font-it"><span class="font-tt">modtype-name</span></span></span> to the module type denoted by the
+expression <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span>.<br>
+<br>
+
+<h4 class="subsubsection">Opening a module path</h4>
+<a name="@manual.kwd166"></a>
+The expression <span class="syntax-token"><span class="font-tt">open</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">module-path</span></span></span> in a structure does not define any
+components nor perform any bindings. It simply affects the parsing of
+the following items of the structure, allowing components of the
+module denoted by <span class="nonterminal"><span class="font-it"><span class="font-tt">module-path</span></span></span> to be referred to by their simple names
+<span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span> instead of path accesses <span class="nonterminal"><span class="font-tt"><span class="font-it">module-path</span></span> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="font-tt"><span class="font-it">name</span></span></span>. The scope of
+the <span class="font-tt">open</span> stops at the end of the structure expression.<br>
+<br>
+
+<h4 class="subsubsection">Including the components of another structure</h4>
+<a name="@manual.kwd167"></a>
+The expression <span class="syntax-token"><span class="font-tt">include </span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span> in a structure re-exports in
+the current structure all definitions of the structure denoted by
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span>. For instance, if the identifier <span class="font-tt">S</span> is bound to the
+module
+<pre class="verbatim">        struct type t = int  let x = 2 end
+</pre>the module expression
+<pre class="verbatim">        struct include S  let y = (x + 1 : t) end
+</pre>is equivalent to the module expression
+<pre class="verbatim">        struct type t = int  let x = 2  let y = (x + 1 : t) end
+</pre>The difference between <span class="syntax-token"><span class="font-tt">open</span></span> and <span class="syntax-token"><span class="font-tt">include</span></span> is that <span class="syntax-token"><span class="font-tt">open</span></span>
+simply provides short names for the components of the opened
+structure, without defining any components of the current structure,
+while <span class="syntax-token"><span class="font-tt">include</span></span> also adds definitions for the components of the
+included structure.<br>
+<br>
+
+<h3 class="subsection"><a name="htoc89">6.11.3</a>&nbsp;&nbsp;Functors</h3>
+
+<h4 class="subsubsection">Functor definition</h4>
+<a name="@manual.kwd168"></a>
+The expression <span class="syntax-token"><span class="font-tt">functor</span></span> <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span> <span class="syntax-token"><span class="font-tt">)</span> <span class="font-tt">-&gt;</span></span>
+&nbsp;<span class="font-tt"><span class="font-it">module-expr</span></span></span> evaluates to a functor that takes as argument modules of
+the type <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span><sub>1</sub>, binds <span class="nonterminal"><span class="font-it"><span class="font-tt">module-name</span></span></span> to these modules,
+evaluates <span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span> in the extended environment, and returns the
+resulting modules as results. No restrictions are placed on the type of the
+functor argument; in particular, a functor may take another functor as
+argument (“higher-order” functor).<br>
+<br>
+
+<h4 class="subsubsection">Functor application</h4>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span><sub>1</sub> <span class="syntax-token"><span class="font-tt">(</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span><sub>2</sub> <span class="syntax-token"><span class="font-tt">)</span></span> evaluates
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span><sub>1</sub> to a functor and <span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span><sub>2</sub> to a module, and
+applies the former to the latter. The type of <span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span><sub>2</sub> must
+match the type expected for the arguments of the functor <span class="nonterminal"><span class="font-it"><span class="font-tt">module-expr</span></span></span><sub>1</sub>.<br>
+<br>
+
+<br>
+<br>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual018.html">« types (module specifications)</a><a class="next" href="manual020.html">units »</a></div></section></div></body></html>

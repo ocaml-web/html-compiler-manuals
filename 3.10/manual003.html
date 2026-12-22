@@ -1,0 +1,621 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.09">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - The core language</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.10</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">The core language</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter"><a name="htoc2">Chapter&nbsp;1</a>&nbsp;&nbsp;The core language</h1><p> <a name="c:core-xamples"></a>
+</p><p>This part of the manual is a tutorial introduction to the Objective
+Caml language. A good familiarity with programming in a conventional
+languages (say, Pascal or C) is assumed, but no prior exposure to
+functional languages is required. The present chapter introduces the
+core language. Chapter&nbsp;<a href="manual005.html#c:objectexamples">3</a> deals with the
+object-oriented features, and chapter&nbsp;<a href="manual004.html#c:moduleexamples">2</a> with the
+module system.</p><h2 class="section"><a name="htoc3">1.1</a>&nbsp;&nbsp;Basics</h2><p>For this overview of Caml, we use the interactive system, which
+is started by running <span class="font-tt">ocaml</span> from the Unix shell, or by launching the
+<span class="font-tt">OCamlwin.exe</span> application under Windows. This tutorial is presented
+as the transcript of a session with the interactive system:
+lines starting with <span class="font-tt">#</span> represent user input; the system responses are
+printed below, without a leading <span class="font-tt">#</span>.</p><p>Under the interactive system, the user types Caml phrases, terminated
+by <span class="font-tt">;;</span>, in response to the <span class="font-tt">#</span> prompt, and the system compiles them
+on the fly, executes them, and prints the outcome of evaluation.
+Phrases are either simple expressions, or <span class="font-tt">let</span> definitions of
+identifiers (either values or functions).
+</p><pre><span>#</span><span class="syntax-token">1+2*3;;
+</span><span class="nonterminal">- : int = 7
+&nbsp;
+<span>#</span><span class="syntax-token">let pi = 4.0 *. atan 1.0;;
+</span>val pi : float = 3.14159265358979312
+&nbsp;
+<span>#</span><span class="syntax-token">let square x = x *. x;;
+</span>val square : float -&gt; float = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">square(sin pi) +. square(cos pi);;
+</span>- : float = 1.
+</span></pre><p>
+The Caml system computes both the value and the type for
+each phrase. Even function parameters need no explicit type declaration:
+the system infers their types from their usage in the
+function. Notice also that integers and floating-point numbers are
+distinct types, with distinct operators: <span class="font-tt">+</span> and <span class="font-tt">*</span> operate on
+integers, but <span class="font-tt">+.</span> and <span class="font-tt">*.</span> operate on floats.
+</p><pre><span>#</span><span class="syntax-token"><u>1.0</u> * 2;;
+</span><span class="nonterminal">This expression has type float but is here used with type int
+</span></pre><p>Recursive functions are defined with the <span class="font-tt">let rec</span> binding:
+</p><pre><span>#</span><span class="syntax-token">let rec fib n =
+   if n &lt; 2 then 1 else fib(n-1) + fib(n-2);;
+</span><span class="nonterminal">val fib : int -&gt; int = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">fib 10;;
+</span>- : int = 89
+</span></pre><h2 class="section"><a name="htoc4">1.2</a>&nbsp;&nbsp;Data types</h2><p>In addition to integers and floating-point numbers, Caml offers the
+usual basic data types: booleans, characters, and character strings.
+</p><pre><span>#</span><span class="syntax-token">(1 &lt; 2) = false;;
+</span><span class="nonterminal">- : bool = false
+&nbsp;
+<span>#</span><span class="syntax-token">'a';;
+</span>- : char = 'a'
+&nbsp;
+<span>#</span><span class="syntax-token">"Hello world";;
+</span>- : string = "Hello world"
+</span></pre><p>Predefined data structures include tuples, arrays, and lists. General
+mechanisms for defining your own data structures are also provided.
+They will be covered in more details later; for now, we concentrate on lists.
+Lists are either given in extension as a bracketed list of
+semicolon-separated elements, or built from the empty list <span class="font-tt">[]</span>
+(pronounce “nil”) by adding elements in front using the <span class="font-tt">::</span>
+(“cons”) operator.
+</p><pre><span>#</span><span class="syntax-token">let l = ["is"; "a"; "tale"; "told"; "etc."];;
+</span><span class="nonterminal">val l : string list = ["is"; "a"; "tale"; "told"; "etc."]
+&nbsp;
+<span>#</span><span class="syntax-token">"Life" :: l;;
+</span>- : string list = ["Life"; "is"; "a"; "tale"; "told"; "etc."]
+</span></pre><p>
+As with all other Caml data structures, lists do not need to be
+explicitly allocated and deallocated from memory: all memory
+management is entirely automatic in Caml. Similarly, there is no
+explicit handling of pointers: the Caml compiler silently introduces
+pointers where necessary.</p><p>As with most Caml data structures, inspecting and destructuring lists
+is performed by pattern-matching. List patterns have the exact same
+shape as list expressions, with identifier representing unspecified
+parts of the list. As an example, here is insertion sort on a list:
+</p><pre><span>#</span><span class="syntax-token">let rec sort lst =
+   match lst with
+     [] -&gt; []
+   | head :: tail -&gt; insert head (sort tail)
+ and insert elt lst =
+   match lst with
+     [] -&gt; [elt]
+   | head :: tail -&gt; if elt &lt;= head then elt :: lst else head :: insert elt tail
+ ;;
+</span><span class="nonterminal">val sort : 'a list -&gt; 'a list = &lt;fun&gt;
+val insert : 'a -&gt; 'a list -&gt; 'a list = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">sort l;;
+</span>- : string list = ["a"; "etc."; "is"; "tale"; "told"]
+</span></pre><p>The type inferred for <span class="font-tt">sort</span>, <span class="font-tt">'a list -&gt; 'a list</span>, means that <span class="font-tt">sort</span>
+can actually apply to lists of any type, and returns a list of the
+same type. The type <span class="font-tt">'a</span> is a <em>type variable</em>, and stands for any
+given type. The reason why <span class="font-tt">sort</span> can apply to lists of any type is
+that the comparisons (<span class="font-tt">=</span>, <span class="font-tt">&lt;=</span>, etc.) are <em>polymorphic</em> in Caml:
+they operate between any two values of the same type. This makes
+<span class="font-tt">sort</span> itself polymorphic over all list types.
+</p><pre><span>#</span><span class="syntax-token">sort [6;2;5;3];;
+</span><span class="nonterminal">- : int list = [2; 3; 5; 6]
+&nbsp;
+<span>#</span><span class="syntax-token">sort [3.14; 2.718];;
+</span>- : float list = [2.718; 3.14]
+</span></pre><p>The <span class="font-tt">sort</span> function above does not modify its input list: it builds
+and returns a new list containing the same elements as the input list,
+in ascending order. There is actually no way in Caml to modify
+in-place a list once it is built: we say that lists are <em>immutable</em>
+data structures. Most Caml data structures are immutable, but a few
+(most notably arrays) are <em>mutable</em>, meaning that they can be
+modified in-place at any time.</p><h2 class="section"><a name="htoc5">1.3</a>&nbsp;&nbsp;Functions as values</h2><p>Caml is a functional language: functions in the full mathematical
+sense are supported and can be passed around freely just as any other
+piece of data. For instance, here is a <span class="font-tt">deriv</span> function that takes any
+float function as argument and returns an approximation of its
+derivative function:
+</p><pre><span>#</span><span class="syntax-token">let deriv f dx = function x -&gt; (f(x +. dx) -. f(x)) /. dx;;
+</span><span class="nonterminal">val deriv : (float -&gt; float) -&gt; float -&gt; float -&gt; float = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let sin' = deriv sin 1e-6;;
+</span>val sin' : float -&gt; float = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">sin' pi;;
+</span>- : float = -1.00000000013961143
+</span></pre><p>
+Even function composition is definable:
+</p><pre><span>#</span><span class="syntax-token">let compose f g = function x -&gt; f(g(x));;
+</span><span class="nonterminal">val compose : ('a -&gt; 'b) -&gt; ('c -&gt; 'a) -&gt; 'c -&gt; 'b = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let cos2 = compose square cos;;
+</span>val cos2 : float -&gt; float = &lt;fun&gt;
+</span></pre><p>Functions that take other functions as arguments are called
+“functionals”, or “higher-order functions”. Functionals are
+especially useful to provide iterators or similar generic operations
+over a data structure. For instance, the standard Caml library
+provides a <span class="font-tt">List.map</span> functional that applies a given function to each
+element of a list, and returns the list of the results:
+</p><pre><span>#</span><span class="syntax-token">List.map (function n -&gt; n * 2 + 1) [0;1;2;3;4];;
+</span><span class="nonterminal">- : int list = [1; 3; 5; 7; 9]
+</span></pre><p>
+This functional, along with a number of other list and array
+functionals, is predefined because it is often useful, but there is
+nothing magic with it: it can easily be defined as follows.
+</p><pre><span>#</span><span class="syntax-token">let rec map f l =
+   match l with
+     [] -&gt; []
+   | hd :: tl -&gt; f hd :: map f tl;;
+</span><span class="nonterminal">val map : ('a -&gt; 'b) -&gt; 'a list -&gt; 'b list = &lt;fun&gt;
+</span></pre><h2 class="section"><a name="htoc6">1.4</a>&nbsp;&nbsp;Records and variants</h2><p>
+
+<a name="s:tut-recvariants"></a></p><p>User-defined data structures include records and variants. Both are
+defined with the <span class="font-tt">type</span> declaration. Here, we declare a record type to
+represent rational numbers.
+</p><pre><span>#</span><span class="syntax-token">type ratio = {num: int; denum: int};;
+</span><span class="nonterminal">type ratio = { num : int; denum : int; }
+&nbsp;
+<span>#</span><span class="syntax-token">let add_ratio r1 r2 =
+   {num = r1.num * r2.denum + r2.num * r1.denum;
+    denum = r1.denum * r2.denum};;
+</span>val add_ratio : ratio -&gt; ratio -&gt; ratio = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">add_ratio {num=1; denum=3} {num=2; denum=5};;
+</span>- : ratio = {num = 11; denum = 15}
+</span></pre><p>The declaration of a variant type lists all possible shapes for values
+of that type. Each case is identified by a name, called a constructor,
+which serves both for constructing values of the variant type and
+inspecting them by pattern-matching. Constructor names are capitalized
+to distinguish them from variable names (which must start with a
+lowercase letter). For instance, here is a variant
+type for doing mixed arithmetic (integers and floats):
+</p><pre><span>#</span><span class="syntax-token">type number = Int of int | Float of float | Error;;
+</span><span class="nonterminal">type number = Int of int | Float of float | Error
+</span></pre><p>
+This declaration expresses that a value of type <span class="font-tt">number</span> is either an
+integer, a floating-point number, or the constant <span class="font-tt">Error</span> representing
+the result of an invalid operation (e.g. a division by zero).</p><p>Enumerated types are a special case of variant types, where all
+alternatives are constants:
+</p><pre><span>#</span><span class="syntax-token">type sign = Positive | Negative;;
+</span><span class="nonterminal">type sign = Positive | Negative
+&nbsp;
+<span>#</span><span class="syntax-token">let sign_int n = if n &gt;= 0 then Positive else Negative;;
+</span>val sign_int : int -&gt; sign = &lt;fun&gt;
+</span></pre><p>To define arithmetic operations for the <span class="font-tt">number</span> type, we use
+pattern-matching on the two numbers involved:
+</p><pre><span>#</span><span class="syntax-token">let add_num n1 n2 =
+   match (n1, n2) with
+     (Int i1, Int i2) -&gt;
+       (* Check for overflow of integer addition *)
+       if sign_int i1 = sign_int i2 &amp;&amp; sign_int(i1 + i2) &lt;&gt; sign_int i1
+       then Float(float i1 +. float i2)
+       else Int(i1 + i2)
+   | (Int i1, Float f2) -&gt; Float(float i1 +. f2)
+   | (Float f1, Int i2) -&gt; Float(f1 +. float i2)
+   | (Float f1, Float f2) -&gt; Float(f1 +. f2)
+   | (Error, _) -&gt; Error
+   | (_, Error) -&gt; Error;;
+</span><span class="nonterminal">val add_num : number -&gt; number -&gt; number = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">add_num (Int 123) (Float 3.14159);;
+</span>- : number = Float 126.14159
+</span></pre><p>The most common usage of variant types is to describe recursive data
+structures. Consider for example the type of binary trees:
+</p><pre><span>#</span><span class="syntax-token">type 'a btree = Empty | Node of 'a * 'a btree * 'a btree;;
+</span><span class="nonterminal">type 'a btree = Empty | Node of 'a * 'a btree * 'a btree
+</span></pre><p>
+This definition reads as follow: a binary tree containing values of
+type <span class="font-tt">'a</span> (an arbitrary type) is either empty, or is a node containing
+one value of type <span class="font-tt">'a</span> and two subtrees containing also values of type
+<span class="font-tt">'a</span>, that is, two <span class="font-tt">'a btree</span>.</p><p>Operations on binary trees are naturally expressed as recursive functions
+following the same structure as the type definition itself. For
+instance, here are functions performing lookup and insertion in
+ordered binary trees (elements increase from left to right):
+</p><pre><span>#</span><span class="syntax-token">let rec member x btree =
+   match btree with
+     Empty -&gt; false
+   | Node(y, left, right) -&gt;
+       if x = y then true else
+       if x &lt; y then member x left else member x right;;
+</span><span class="nonterminal">val member : 'a -&gt; 'a btree -&gt; bool = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let rec insert x btree =
+   match btree with
+     Empty -&gt; Node(x, Empty, Empty)
+   | Node(y, left, right) -&gt;
+       if x &lt;= y then Node(y, insert x left, right)
+                 else Node(y, left, insert x right);;
+</span>val insert : 'a -&gt; 'a btree -&gt; 'a btree = &lt;fun&gt;
+</span></pre><h2 class="section"><a name="htoc7">1.5</a>&nbsp;&nbsp;Imperative features</h2><p>Though all examples so far were written in purely applicative style,
+Caml is also equipped with full imperative features. This includes the
+usual <span class="font-tt">while</span> and <span class="font-tt">for</span> loops, as well as mutable data structures such
+as arrays. Arrays are either given in extension between <span class="font-tt">[|</span> and <span class="font-tt">|]</span>
+brackets, or allocated and initialized with the <span class="font-tt">Array.create</span>
+function, then filled up later by assignments. For instance, the
+function below sums two vectors (represented as float arrays) componentwise.
+</p><pre><span>#</span><span class="syntax-token">let add_vect v1 v2 =
+   let len = min (Array.length v1) (Array.length v2) in
+   let res = Array.create len 0.0 in
+   for i = 0 to len - 1 do
+     res.(i) &lt;- v1.(i) +. v2.(i)
+   done;
+   res;;
+</span><span class="nonterminal">val add_vect : float array -&gt; float array -&gt; float array = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">add_vect [| 1.0; 2.0 |] [| 3.0; 4.0 |];;
+</span>- : float array = [|4.; 6.|]
+</span></pre><p>Record fields can also be modified by assignment, provided they are
+declared <span class="font-tt">mutable</span> in the definition of the record type:
+</p><pre><span>#</span><span class="syntax-token">type mutable_point = { mutable x: float; mutable y: float };;
+</span><span class="nonterminal">type mutable_point = { mutable x : float; mutable y : float; }
+&nbsp;
+<span>#</span><span class="syntax-token">let translate p dx dy =
+   p.x &lt;- p.x +. dx; p.y &lt;- p.y +. dy;;
+</span>val translate : mutable_point -&gt; float -&gt; float -&gt; unit = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let mypoint = { x = 0.0; y = 0.0 };;
+</span>val mypoint : mutable_point = {x = 0.; y = 0.}
+&nbsp;
+<span>#</span><span class="syntax-token">translate mypoint 1.0 2.0;;
+</span>- : unit = ()
+&nbsp;
+<span>#</span><span class="syntax-token">mypoint;;
+</span>- : mutable_point = {x = 1.; y = 2.}
+</span></pre><p>Caml has no built-in notion of variable – identifiers whose current
+value can be changed by assignment. (The <span class="font-tt">let</span> binding is not an
+assignment, it introduces a new identifier with a new scope.)
+However, the standard library provides references, which are mutable
+indirection cells (or one-element arrays), with operators <span class="font-tt">!</span> to fetch
+the current contents of the reference and <span class="font-tt">:=</span> to assign the contents.
+Variables can then be emulated by <span class="font-tt">let</span>-binding a reference. For
+instance, here is an in-place insertion sort over arrays:
+</p><pre><span>#</span><span class="syntax-token">let insertion_sort a =
+   for i = 1 to Array.length a - 1 do
+     let val_i = a.(i) in
+     let j = ref i in
+     while !j &gt; 0 &amp;&amp; val_i &lt; a.(!j - 1) do
+       a.(!j) &lt;- a.(!j - 1);
+       j := !j - 1
+     done;
+     a.(!j) &lt;- val_i
+   done;;
+</span><span class="nonterminal">val insertion_sort : 'a array -&gt; unit = &lt;fun&gt;
+</span></pre><p>References are also useful to write functions that maintain a current
+state between two calls to the function. For instance, the following
+pseudo-random number generator keeps the last returned number in a
+reference:
+</p><pre><span>#</span><span class="syntax-token">let current_rand = ref 0;;
+</span><span class="nonterminal">val current_rand : int ref = {contents = 0}
+&nbsp;
+<span>#</span><span class="syntax-token">let random () =
+   current_rand := !current_rand * 25713 + 1345;
+   !current_rand;;
+</span>val random : unit -&gt; int = &lt;fun&gt;
+</span></pre><p>Again, there is nothing magic with references: they are implemented as
+a one-field mutable record, as follows.
+</p><pre><span>#</span><span class="syntax-token">type 'a ref = { mutable contents: 'a };;
+</span><span class="nonterminal">type 'a ref = { mutable contents : 'a; }
+&nbsp;
+<span>#</span><span class="syntax-token">let (!) r = r.contents;;
+</span>val ( ! ) : 'a ref -&gt; 'a = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let (:=) r newval = r.contents &lt;- newval;;
+</span>val ( := ) : 'a ref -&gt; 'a -&gt; unit = &lt;fun&gt;
+</span></pre><p>In some special cases, you may need to store a polymorphic function in
+a data structure, keeping its polymorphism. Without user-provided
+type annotations, this is not allowed, as polymorphism is only
+introduced on a global level. However, you can give explicitly
+polymorphic types to record fields.
+</p><pre><span>#</span><span class="syntax-token">type idref = { mutable id: 'a. 'a -&gt; 'a };;
+</span><span class="nonterminal">type idref = { mutable id : 'a. 'a -&gt; 'a; }
+&nbsp;
+<span>#</span><span class="syntax-token">let r = {id = fun x -&gt; x};;
+</span>val r : idref = {id = &lt;fun&gt;}
+&nbsp;
+<span>#</span><span class="syntax-token">let g s = (s.id 1, s.id true);;
+</span>val g : idref -&gt; int * bool = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">r.id &lt;- (fun x -&gt; print_string "called id\n"; x);;
+</span>- : unit = ()
+&nbsp;
+<span>#</span><span class="syntax-token">g r;;
+</span>called id
+called id
+- : int * bool = (1, true)
+</span></pre><h2 class="section"><a name="htoc8">1.6</a>&nbsp;&nbsp;Exceptions</h2><p>Caml provides exceptions for signalling and handling exceptional
+conditions. Exceptions can also be used as a general-purpose non-local
+control structure. Exceptions are declared with the <span class="font-tt">exception</span>
+construct, and signalled with the <span class="font-tt">raise</span> operator. For instance, the
+function below for taking the head of a list uses an exception to
+signal the case where an empty list is given.
+</p><pre><span>#</span><span class="syntax-token">exception Empty_list;;
+</span><span class="nonterminal">exception Empty_list
+&nbsp;
+<span>#</span><span class="syntax-token">let head l =
+   match l with
+     [] -&gt; raise Empty_list
+   | hd :: tl -&gt; hd;;
+</span>val head : 'a list -&gt; 'a = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">head [1;2];;
+</span>- : int = 1
+&nbsp;
+<span>#</span><span class="syntax-token">head [];;
+</span>Exception: Empty_list.
+</span></pre><p>Exceptions are used throughout the standard library to signal cases
+where the library functions cannot complete normally. For instance,
+the <span class="font-tt">List.assoc</span> function, which returns the data associated with a
+given key in a list of (key, data) pairs, raises the predefined
+exception <span class="font-tt">Not_found</span> when the key does not appear in the list:
+</p><pre><span>#</span><span class="syntax-token">List.assoc 1 [(0, "zero"); (1, "one")];;
+</span><span class="nonterminal">- : string = "one"
+&nbsp;
+<span>#</span><span class="syntax-token">List.assoc 2 [(0, "zero"); (1, "one")];;
+</span>Exception: Not_found.
+</span></pre><p>Exceptions can be trapped with the <span class="font-tt">try</span>…<span class="font-tt">with</span> construct:
+</p><pre><span>#</span><span class="syntax-token">let name_of_binary_digit digit =
+   try
+     List.assoc digit [0, "zero"; 1, "one"]
+   with Not_found -&gt;
+     "not a binary digit";;
+</span><span class="nonterminal">val name_of_binary_digit : int -&gt; string = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">name_of_binary_digit 0;;
+</span>- : string = "zero"
+&nbsp;
+<span>#</span><span class="syntax-token">name_of_binary_digit (-1);;
+</span>- : string = "not a binary digit"
+</span></pre><p>The <span class="font-tt">with</span> part is actually a regular pattern-matching on the
+exception value. Thus, several exceptions can be caught by one
+<span class="font-tt">try</span>…<span class="font-tt">with</span> construct. Also, finalization can be performed by
+trapping all exceptions, performing the finalization, then raising
+again the exception:
+</p><pre><span>#</span><span class="syntax-token">let temporarily_set_reference ref newval funct =
+   let oldval = !ref in
+   try
+     ref := newval;
+     let res = funct () in
+     ref := oldval;
+     res
+   with x -&gt;
+     ref := oldval;
+     raise x;;
+</span><span class="nonterminal">val temporarily_set_reference : 'a ref -&gt; 'a -&gt; (unit -&gt; 'b) -&gt; 'b = &lt;fun&gt;
+</span></pre><h2 class="section"><a name="htoc9">1.7</a>&nbsp;&nbsp;Symbolic processing of expressions</h2><p>We finish this introduction with a more complete example
+representative of the use of Caml for symbolic processing: formal
+manipulations of arithmetic expressions containing variables. The
+following variant type describes the expressions we shall manipulate:
+</p><pre><span>#</span><span class="syntax-token">type expression =
+     Const of float
+   | Var of string
+   | Sum of expression * expression    (* e1 + e2 *)
+   | Diff of expression * expression   (* e1 - e2 *)
+   | Prod of expression * expression   (* e1 * e2 *)
+   | Quot of expression * expression   (* e1 / e2 *)
+ ;;
+</span><span class="nonterminal">type expression =
+    Const of float
+  | Var of string
+  | Sum of expression * expression
+  | Diff of expression * expression
+  | Prod of expression * expression
+  | Quot of expression * expression
+</span></pre><p>We first define a function to evaluate an expression given an
+environment that maps variable names to their values. For simplicity,
+the environment is represented as an association list.
+</p><pre><span>#</span><span class="syntax-token">exception Unbound_variable of string;;
+</span><span class="nonterminal">exception Unbound_variable of string
+&nbsp;
+<span>#</span><span class="syntax-token">let rec eval env exp =
+   match exp with
+     Const c -&gt; c
+   | Var v -&gt;
+       (try List.assoc v env with Not_found -&gt; raise(Unbound_variable v))
+   | Sum(f, g) -&gt; eval env f +. eval env g
+   | Diff(f, g) -&gt; eval env f -. eval env g
+   | Prod(f, g) -&gt; eval env f *. eval env g
+   | Quot(f, g) -&gt; eval env f /. eval env g;;
+</span>val eval : (string * float) list -&gt; expression -&gt; float = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">eval [("x", 1.0); ("y", 3.14)] (Prod(Sum(Var "x", Const 2.0), Var "y"));;
+</span>- : float = 9.42
+</span></pre><p>Now for a real symbolic processing, we define the derivative of an
+expression with respect to a variable <span class="font-tt">dv</span>:
+</p><pre><span>#</span><span class="syntax-token">let rec deriv exp dv =
+   match exp with
+     Const c -&gt; Const 0.0
+   | Var v -&gt; if v = dv then Const 1.0 else Const 0.0
+   | Sum(f, g) -&gt; Sum(deriv f dv, deriv g dv)
+   | Diff(f, g) -&gt; Diff(deriv f dv, deriv g dv)
+   | Prod(f, g) -&gt; Sum(Prod(f, deriv g dv), Prod(deriv f dv, g))
+   | Quot(f, g) -&gt; Quot(Diff(Prod(deriv f dv, g), Prod(f, deriv g dv)),
+                        Prod(g, g))
+ ;;
+</span><span class="nonterminal">val deriv : expression -&gt; string -&gt; expression = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">deriv (Quot(Const 1.0, Var "x")) "x";;
+</span>- : expression =
+Quot (Diff (Prod (Const 0., Var "x"), Prod (Const 1., Const 1.)),
+ Prod (Var "x", Var "x"))
+</span></pre><h2 class="section"><a name="htoc10">1.8</a>&nbsp;&nbsp;Pretty-printing and parsing</h2><p>As shown in the examples above, the internal representation (also
+called <em>abstract syntax</em>) of expressions quickly becomes hard to
+read and write as the expressions get larger. We need a printer and a
+parser to go back and forth between the abstract syntax and the <em>concrete syntax</em>, which in the case of expressions is the familiar
+algebraic notation (e.g. <span class="font-tt">2*x+1</span>).</p><p>For the printing function, we take into account the usual precedence
+rules (i.e. <span class="font-tt">*</span> binds tighter than <span class="font-tt">+</span>) to avoid printing unnecessary
+parentheses. To this end, we maintain the current operator precedence
+and print parentheses around an operator only if its precedence is
+less than the current precedence.
+</p><pre><span>#</span><span class="syntax-token">let print_expr exp =
+   (* Local function definitions *)
+   let open_paren prec op_prec =
+     if prec &gt; op_prec then print_string "(" in
+   let close_paren prec op_prec =
+     if prec &gt; op_prec then print_string ")" in
+   let rec print prec exp =     (* prec is the current precedence *)
+     match exp with
+       Const c -&gt; print_float c
+     | Var v -&gt; print_string v
+     | Sum(f, g) -&gt;
+         open_paren prec 0;
+         print 0 f; print_string " + "; print 0 g;
+         close_paren prec 0
+     | Diff(f, g) -&gt;
+         open_paren prec 0;
+         print 0 f; print_string " - "; print 1 g;
+         close_paren prec 0
+     | Prod(f, g) -&gt;
+         open_paren prec 2;
+         print 2 f; print_string " * "; print 2 g;
+         close_paren prec 2
+     | Quot(f, g) -&gt;
+         open_paren prec 2;
+         print 2 f; print_string " / "; print 3 g;
+         close_paren prec 2
+   in print 0 exp;;
+</span><span class="nonterminal">val print_expr : expression -&gt; unit = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let e = Sum(Prod(Const 2.0, Var "x"), Const 1.0);;
+</span>val e : expression = Sum (Prod (Const 2., Var "x"), Const 1.)
+&nbsp;
+<span>#</span><span class="syntax-token">print_expr e; print_newline();;
+</span>2. * x + 1.
+- : unit = ()
+&nbsp;
+<span>#</span><span class="syntax-token">print_expr (deriv e "x"); print_newline();;
+</span>2. * 1. + 0. * x + 0.
+- : unit = ()
+</span></pre><p>Parsing (transforming concrete syntax into abstract syntax) is usually
+more delicate. Caml offers several tools to help write parsers:
+on the one hand, Caml versions of the lexer generator Lex and the
+parser generator Yacc (see chapter&nbsp;<a href="manual026.html#c:ocamlyacc">12</a>), which handle
+LALR(1) languages using push-down automata; on the other hand, a
+predefined type of streams (of characters or tokens) and
+pattern-matching over streams, which facilitate the writing of
+recursive-descent parsers for LL(1) languages. An example using
+<span class="font-tt">ocamllex</span> and <span class="font-tt">ocamlyacc</span> is given in
+chapter&nbsp;<a href="manual026.html#c:ocamlyacc">12</a>. Here, we will use stream parsers.
+The syntactic support for stream parsers is provided by the Camlp4
+preprocessor, which can be loaded into the interactive toplevel via
+the <span class="font-tt">#load</span> directive below.</p><pre><span>#</span><span class="syntax-token">#load "camlp4o.cma";;
+</span><span class="nonterminal">	Camlp4 Parsing version 3.10+dev26 (2007-04-25)
+
+&nbsp;
+<span>#</span><span class="syntax-token">open Genlex;;
+&nbsp;
+ let lexer = make_lexer ["("; ")"; "+"; "-"; "*"; "/"];;
+</span>val lexer : char Stream.t -&gt; Genlex.token Stream.t = &lt;fun&gt;
+</span></pre><p>
+For the lexical analysis phase (transformation of the input text into
+a stream of tokens), we use a “generic” lexer provided in the
+standard library module <span class="font-tt">Genlex</span>. The <span class="font-tt">make_lexer</span> function takes a
+list of keywords and returns a lexing function that “tokenizes” an
+input stream of characters. Tokens are either identifiers, keywords,
+or literals (integer, floats, characters, strings). Whitespace and
+comments are skipped.
+</p><pre><span>#</span><span class="syntax-token">let token_stream = lexer(Stream.of_string "1.0 +x");;
+</span><span class="nonterminal">val token_stream : Genlex.token Stream.t = &lt;abstr&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">Stream.next token_stream;;
+</span>- : Genlex.token = Float 1.
+&nbsp;
+<span>#</span><span class="syntax-token">Stream.next token_stream;;
+</span>- : Genlex.token = Kwd "+"
+&nbsp;
+<span>#</span><span class="syntax-token">Stream.next token_stream;;
+</span>- : Genlex.token = Ident "x"
+</span></pre><p>The parser itself operates by pattern-matching on the stream of
+tokens. As usual with recursive descent parsers, we use several
+intermediate parsing functions to reflect the precedence and
+associativity of operators. Pattern-matching over streams is more
+powerful than on regular data structures, as it allows recursive calls
+to parsing functions inside the patterns, for matching sub-components of
+the input stream. See the Camlp4 documentation for more details.</p><pre><span>#</span><span class="syntax-token">let rec parse_expr = parser
+     [&lt; e1 = parse_mult; e = parse_more_adds e1 &gt;] -&gt; e
+ and parse_more_adds e1 = parser
+     [&lt; 'Kwd "+"; e2 = parse_mult; e = parse_more_adds (Sum(e1, e2)) &gt;] -&gt; e
+   | [&lt; 'Kwd "-"; e2 = parse_mult; e = parse_more_adds (Diff(e1, e2)) &gt;] -&gt; e
+   | [&lt; &gt;] -&gt; e1
+ and parse_mult = parser
+     [&lt; e1 = parse_simple; e = parse_more_mults e1 &gt;] -&gt; e
+ and parse_more_mults e1 = parser
+     [&lt; 'Kwd "*"; e2 = parse_simple; e = parse_more_mults (Prod(e1, e2)) &gt;] -&gt; e
+   | [&lt; 'Kwd "/"; e2 = parse_simple; e = parse_more_mults (Quot(e1, e2)) &gt;] -&gt; e
+   | [&lt; &gt;] -&gt; e1
+ and parse_simple = parser
+     [&lt; 'Ident s &gt;] -&gt; Var s
+   | [&lt; 'Int i &gt;] -&gt; Const(float i)
+   | [&lt; 'Float f &gt;] -&gt; Const f
+   | [&lt; 'Kwd "("; e = parse_expr; 'Kwd ")" &gt;] -&gt; e;;
+</span><span class="nonterminal">val parse_expr : Genlex.token Stream.t -&gt; expression = &lt;fun&gt;
+val parse_more_adds : expression -&gt; Genlex.token Stream.t -&gt; expression =
+  &lt;fun&gt;
+val parse_mult : Genlex.token Stream.t -&gt; expression = &lt;fun&gt;
+val parse_more_mults : expression -&gt; Genlex.token Stream.t -&gt; expression =
+  &lt;fun&gt;
+val parse_simple : Genlex.token Stream.t -&gt; expression = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let parse_expression = parser [&lt; e = parse_expr; _ = Stream.empty &gt;] -&gt; e;;
+</span>val parse_expression : Genlex.token Stream.t -&gt; expression = &lt;fun&gt;
+</span></pre><p>Composing the lexer and parser, we finally obtain a function to read
+an expression from a character string:
+</p><pre><span>#</span><span class="syntax-token">let read_expression s = parse_expression(lexer(Stream.of_string s));;
+</span><span class="nonterminal">val read_expression : string -&gt; expression = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">read_expression "2*(x+y)";;
+</span>- : expression = Prod (Const 2., Sum (Var "x", Var "y"))
+</span></pre><p>
+A small puzzle: why do we get different results in the following two
+examples?
+</p><pre><span>#</span><span class="syntax-token">read_expression "x - 1";;
+</span><span class="nonterminal">- : expression = Diff (Var "x", Const 1.)
+&nbsp;
+<span>#</span><span class="syntax-token">read_expression "x-1";;
+</span>Exception: Stream.Error "".
+</span></pre><p>
+Answer: the generic lexer provided by <span class="font-tt">Genlex</span> recognizes negative
+integer literals as one integer token. Hence, <span class="font-tt">x-1</span> is read as
+the token <span class="font-tt">Ident "x"</span> followed by the token <span class="font-tt">Int(-1)</span>; this sequence
+does not match any of the parser rules. On the other hand, 
+the second space in <span class="font-tt">x - 1</span> causes the lexer to return the three
+expected tokens: <span class="font-tt">Ident "x"</span>, then <span class="font-tt">Kwd "-"</span>, then <span class="font-tt">Int(1)</span>.</p><h2 class="section"><a name="htoc11">1.9</a>&nbsp;&nbsp;Standalone Caml programs</h2><p>All examples given so far were executed under the interactive system.
+Caml code can also be compiled separately and executed
+non-interactively using the batch compilers <span class="font-tt">ocamlc</span> or <span class="font-tt">ocamlopt</span>.
+The source code must be put in a file with extension <span class="font-tt">.ml</span>. It
+consists of a sequence of phrases, which will be evaluated at runtime
+in their order of appearance in the source file. Unlike in interactive
+mode, types and values are not printed automatically; the program must
+call printing functions explicitly to produce some output. Here is a
+sample standalone program to print Fibonacci numbers:
+</p><pre class="verbatim">(* File fib.ml *)
+let rec fib n =
+  if n &lt; 2 then 1 else fib(n-1) + fib(n-2);;
+let main () =
+  let arg = int_of_string Sys.argv.(1) in
+  print_int(fib arg);
+  print_newline();
+  exit 0;;
+main ();;
+</pre><p><span class="font-tt">Sys.argv</span> is an array of strings containing the command-line
+parameters. <span class="font-tt">Sys.argv.(1)</span> is thus the first command-line parameter. 
+The program above is compiled and executed with the following shell
+commands:
+</p><pre class="verbatim">$ ocamlc -o fib fib.ml
+$ ./fib 10
+89
+$ ./fib 20
+10946
+</pre>
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual002.html">« manual002.html</a><a class="next" href="manual004.html">system »</a></div></section></div></body></html>

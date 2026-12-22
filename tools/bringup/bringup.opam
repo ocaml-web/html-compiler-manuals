@@ -1,0 +1,18 @@
+opam-version: "2.0"
+name: "bringup"
+version: "0.1"
+synopsis: "Upgrade legacy OCaml manuals to the modern HTML layout"
+maintainer: "Cuihtlauac ALVARADO <cuihtlauac@tarides.com>"
+authors: "Cuihtlauac ALVARADO <cuihtlauac@tarides.com>"
+homepage: "https://github.com/ocaml-web/html-compiler-manuals"
+bug-reports: "https://github.com/ocaml-web/html-compiler-manuals/issues"
+depends: [
+  "ocaml" {>= "5.3"}
+  "dune" {>= "3.0"}
+  "cmdliner" {>= "2.1.1"}
+  "lambdasoup" {>= "1.1.1"}
+  "markup" {>= "1.0.3"}
+]
+build: [
+  ["dune" "build" "-p" name "-j" jobs]
+]

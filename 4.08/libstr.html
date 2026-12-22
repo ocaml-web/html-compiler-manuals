@@ -1,40 +1,39 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.32">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>Chapter 30  The str library: regular expressions and string processing</title>
-</head>
-<body>
-<a href="libnum.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="libthreads.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
-<h1 class="chapter" id="sec567">Chapter 30  The str library: regular expressions and string processing</h1>
-<p>The <span class="c003">str</span> library provides high-level string processing functions,
+<title>OCaml - Chapter&nbsp;30&nbsp;&nbsp;The str library: regular expressions and string processing</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.08</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Chapter&nbsp;30&nbsp;&nbsp;The str library: regular expressions and string processing</a></li><li class="li-links">
+<a href="api/Str.html">Module <span class="font-tt">Str</span>: regular expressions and string processing</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter" id="sec567">Chapter&nbsp;30&nbsp;&nbsp;The str library: regular expressions and string processing</h1>
+<p>The <span class="font-tt">str</span> library provides high-level string processing functions,
 some based on regular expressions. It is intended to support the kind
 of file processing that is usually performed with scripting languages
-such as <span class="c003">awk</span>, <span class="c003">perl</span> or <span class="c003">sed</span>.</p><p>Programs that use the <span class="c003">str</span> library must be linked as follows:
-</p><pre>
-        ocamlc <span class="c009">other options</span> str.cma <span class="c009">other files</span>
-        ocamlopt <span class="c009">other options</span> str.cmxa <span class="c009">other files</span>
+such as <span class="font-tt">awk</span>, <span class="font-tt">perl</span> or <span class="font-tt">sed</span>.</p><p>Programs that use the <span class="font-tt">str</span> library must be linked as follows:
+</p><pre>        ocamlc <span class="font-it">other options</span> str.cma <span class="font-it">other files</span>
+        ocamlopt <span class="font-it">other options</span> str.cmxa <span class="font-it">other files</span>
 </pre><p>
-For interactive use of the <span class="c003">str</span> library, do:
-</p><pre>
-        ocamlmktop -o mytop str.cma
+For interactive use of the <span class="font-tt">str</span> library, do:
+</p><pre>        ocamlmktop -o mytop str.cma
         ./mytop
 </pre><p>
 or (if dynamic linking of C libraries is supported on your platform),
-start <span class="c003">ocaml</span> and type <span class="c003">#load "str.cma";;</span>.</p><ul class="ftoc2"><li class="li-links">
-<a href="libref/Str.html">Module <span class="c003">Str</span>: regular expressions and string processing</a>
+start <span class="font-tt">ocaml</span> and type <span class="font-tt">#load "str.cma";;</span>.</p><ul class="ftoc2"><li class="li-links">
+<a href="api/Str.html">Module <span class="font-tt">Str</span>: regular expressions and string processing</a>
 </li></ul>
-<hr>
-<a href="libnum.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="libthreads.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="libnum.html">« library: arbitrary-precision rational arithmetic</a><a class="next" href="libthreads.html">library »</a></div></section></div></body></html>

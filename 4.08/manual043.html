@@ -1,45 +1,44 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.32">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>8.21  Empty variant types </title>
-</head>
-<body>
-<a href="manual042.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="manual044.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
-<h2 class="section" id="s:empty-variants">8.21  Empty variant types </h2>
+<title>OCaml - 8.21&nbsp;&nbsp;Empty variant types</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>language</nav><ul id="part-menu"><li><a href="language.html">language</a></li><li><a href="extn.html">extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.08</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">8.21&nbsp;&nbsp;Empty variant types</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h2 class="section" id="s:empty-variants">8.21&nbsp;&nbsp;Empty variant types </h2>
 <p>
-(Introduced in 4.07.0)</p><div class="syntax"><table class="display dcenter"><tr class="c019"><td class="dcell"><table class="c001 cellpading0"><tr><td class="c018">
-<a class="syntax" href="typedecl.html#type-representation"><span class="c010">type-representation</span></a></td><td class="c015">::=</td><td class="c017">
+(Introduced in 4.07.0)</p><div class="syntax"><table class="display dcenter"><tbody><tr class="hevea-c019"><td class="dcell"><table class="cellpading0 hevea-c001"><tbody><tr><td class="hevea-c018">
+<a class="syntax" href="typedecl.html#type-representation"><span class="nonterminal">type-representation</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
 ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">=</span> <span class="c004">|</span>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">=</span>&nbsp;<span class="syntax-token">|</span>
 </td></tr>
-</table></td></tr>
-</table></div><p>
+</tbody></table></td></tr>
+</tbody></table></div><p>
 This extension allows user to define empty variants.
 Empty variant type can be eliminated by refutation case of pattern matching.
 
 
 </p><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type t = |
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type t = |
  let f (x: t) = match x with _ -&gt; .
 </div>
 </pre>
 
 
 </div>
-<hr>
-<a href="manual042.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="manual044.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual042.html">« indexing operators</a><a class="next" href="manual044.html">8.22&nbsp;&nbsp;Alerts »</a></div></section></div></body></html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.06">
+<title>OCaml - Dependency generator (ocamldep)</title>
+<link href="manual.css" type="text/css" rel="stylesheet"><script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content" text="black" bgcolor="white"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.08</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Dependency generator (ocamldep)</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#2de52d"><div align="center"><table>
+<tbody><tr><td><span size="6"><span class="font-bold"><a name="htoc145">Chapter&nbsp;13</a></span></span></td>
+<td width="100%" align="center"><span size="6"><span class="font-bold">Dependency generator (ocamldep)</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="c:camldep"></a>
+<br>
+The <span class="font-tt">ocamldep</span> command scans a set of Objective Caml source files
+(<span class="font-tt">.ml</span> and <span class="font-tt">.mli</span> files) for references to external compilation units,
+and outputs dependency lines in a format suitable for the <span class="font-tt">make</span>
+utility. This ensures that <span class="font-tt">make</span> will compile the source files in the
+correct order, and recompile those files that need to when a source
+file is modified.<br>
+<br>
+The typical usage is:
+<pre>        ocamldep <span class="font-it">options</span> *.mli *.ml &gt; .depend
+</pre>
+where <span class="font-tt">*.mli *.ml</span> expands to all source files in the current
+directory and <span class="font-tt">.depend</span> is the file that should contain the
+dependencies. (See below for a typical <span class="font-tt">Makefile</span>.)<br>
+<br>
+Dependencies are generated both for compiling with the bytecode
+compiler <span class="font-tt">ocamlc</span> and with the native-code compiler <span class="font-tt">ocamlopt</span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc146">13.1</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Options</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The following command-line option is recognized by <span class="font-tt">ocamldep</span>.
+<dl compact="compact"><dt><span class="font-bold"><span class="font-tt">-I</span> <span class="font-it">directory</span></span></dt><dd>
+Add the given directory to the list of directories searched for
+source files. If a source file <span class="font-tt">foo.ml</span> mentions an external
+compilation unit <span class="font-tt">Bar</span>, a dependency on that unit's interface
+<span class="font-tt">bar.cmi</span> is generated only if the source for <span class="font-tt">bar</span> is found in the
+current directory or in one of the directories specified with <span class="font-tt">-I</span>.
+Otherwise, <span class="font-tt">Bar</span> is assumed to be a module from the standard library,
+and no dependencies are generated. For programs that span multiple
+directories, it is recommended to pass <span class="font-tt">ocamldep</span> the same <span class="font-tt">-I</span> options
+that are passed to the compiler.<br>
+<br>
+</dd><dt><span class="font-tt"><span class="font-bold">-native</span></span></dt><dd>
+Generate dependencies for a pure native-code program (no bytecode
+version). When an implementation file (<span class="font-tt">.ml</span> file) has no explicit
+interface file (<span class="font-tt">.mli</span> file), <span class="font-tt">ocamldep</span> generates dependencies on the
+bytecode compiled file (<span class="font-tt">.cmo</span> file) to reflect interface changes.
+This can cause unnecessary bytecode recompilations for programs that
+are compiled to native-code only. The flag <span class="font-tt">-native</span> causes
+dependencies on native compiled files (<span class="font-tt">.cmx</span>) to be generated instead
+of on <span class="font-tt">.cmo</span> files. (This flag makes no difference if all source files
+have explicit <span class="font-tt">.mli</span> interface files.)</dd></dl>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc147">13.2</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">A typical Makefile</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+Here is a template <span class="font-tt">Makefile</span> for a Objective Caml program.
+<pre>OCAMLC=ocamlc
+OCAMLOPT=ocamlopt
+OCAMLDEP=ocamldep
+INCLUDES=                 # all relevant -I options here
+OCAMLFLAGS=$(INCLUDES)    # add other options for ocamlc here
+OCAMLOPTFLAGS=$(INCLUDES) # add other options for ocamlopt here
+
+# prog1 should be compiled to bytecode, and is composed of three
+# units: mod1, mod2 and mod3.
+
+# The list of object files for prog1
+PROG1_OBJS=mod1.cmo mod2.cmo mod3.cmo
+
+prog1: $(PROG1_OBJS)
+        $(OCAMLC) -o prog1 $(OCAMLFLAGS) $(PROG1_OBJS)
+
+# prog2 should be compiled to native-code, and is composed of two
+# units: mod4 and mod5.
+
+# The list of object files for prog2
+PROG2_OBJS=mod4.cmx mod5.cmx
+
+prog2: $(PROG2_OBJS)
+        $(OCAMLOPT) -o prog2 $(OCAMLFLAGS) $(PROG2_OBJS)
+
+# Common rules
+.SUFFIXES: .ml .mli .cmo .cmi .cmx
+
+.ml.cmo:
+        $(OCAMLC) $(OCAMLFLAGS) -c $&lt;
+
+.mli.cmi:
+        $(OCAMLC) $(OCAMLFLAGS) -c $&lt;
+
+.ml.cmx:
+        $(OCAMLOPT) $(OCAMLOPTFLAGS) -c $&lt;
+
+# Clean up
+clean:
+        rm -f prog1 prog2
+        rm -f *.cm[iox]
+
+# Dependencies
+depend:
+        $(OCAMLDEP) $(INCLUDES) *.mli *.ml &gt; .depend
+
+include .depend
+</pre>
+
+
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual026.html">« manual026.html</a><a class="next" href="manual028.html">manual028.html »</a></div></section></div></body></html>

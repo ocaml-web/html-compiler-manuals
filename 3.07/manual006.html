@@ -1,0 +1,594 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.06">
+<title>OCaml - Labels and variants</title>
+<link href="manual.css" type="text/css" rel="stylesheet"><script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content" text="black" bgcolor="white"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.07</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Labels and variants</a></li><li>
+makes programs more readable,
+</li><li>is easy to remember,
+</li><li>when possible, allows useful partial applications.
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#2de52d"><div align="center"><table>
+<tbody><tr><td><span size="6"><span class="font-bold"><a name="htoc35">Chapter&nbsp;4</a></span></span></td>
+<td width="100%" align="center"><span size="6"><span class="font-bold">Labels and variants</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table> <a name="c:labl-examples"></a>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+This chapter gives an overview of the new features in
+Objective Caml 3: labels, and polymorphic variants.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc36">4.1</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Labels</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<br>
+If you have a look at modules ending in <span class="font-tt">Labels</span> in the standard
+library, you will see that function types have annotations you did not
+have in the functions you defined yourself.
+<pre><span>#</span><span class="syntax-token">ListLabels.map;;
+</span><span class="nonterminal">- : f:('a -&gt; 'b) -&gt; 'a list -&gt; 'b list = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">StringLabels.sub;;
+</span>- : string -&gt; pos:int -&gt; len:int -&gt; string = &lt;fun&gt;
+</span></pre>
+Such annotations of the form <span class="font-tt">name:</span> are called <em>labels</em>. They are
+meant to document the code, allow more checking, and give more
+flexibility to function application.
+You can give such names to arguments in your programs, by prefixing them
+with a tilde <span class="font-tt">~</span>.
+<pre><span>#</span><span class="syntax-token">let f ~x ~y = x - y;;
+</span><span class="nonterminal">val f : x:int -&gt; y:int -&gt; int = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let x = 3 and y = 2 in f ~x ~y;;
+</span>- : int = 1
+</span></pre>
+When you want to use distinct names for the variable and the label
+appearing in the type, you can use a naming label of the form
+<span class="font-tt">~name:</span>. This also applies when the argument is not a variable.
+<pre><span>#</span><span class="syntax-token">let f ~x:x1 ~y:y1 = x1 - y1;;
+</span><span class="nonterminal">val f : x:int -&gt; y:int -&gt; int = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">f ~x:3 ~y:2;;
+</span>- : int = 1
+</span></pre>
+Labels obey the same rules as other identifiers in Caml, that is you
+cannot use a reserved keyword (like <span class="font-tt">in</span> or <span class="font-tt">to</span>) as label.<br>
+<br>
+Formal parameters and arguments are matched according to their
+respective labels<span size="2"><sup><a name="text1" href="#note1">1</a></sup></span>, the absence of label
+being interpreted as the empty label.
+This allows commuting arguments in applications. One can also
+partially apply a function on any argument, creating a new function of
+the remaining parameters.
+<pre><span>#</span><span class="syntax-token">let f ~x ~y = x - y;;
+</span><span class="nonterminal">val f : x:int -&gt; y:int -&gt; int = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">f ~y:2 ~x:3;;
+</span>- : int = 1
+&nbsp;
+<span>#</span><span class="syntax-token">ListLabels.fold_left;;
+</span>- : f:('a -&gt; 'b -&gt; 'a) -&gt; init:'a -&gt; 'b list -&gt; 'a = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">ListLabels.fold_left [1;2;3] ~init:0 ~f:(+);;
+</span>- : int = 6
+&nbsp;
+<span>#</span><span class="syntax-token">ListLabels.fold_left ~init:0;;
+</span>- : f:(int -&gt; 'a -&gt; int) -&gt; 'a list -&gt; int = &lt;fun&gt;
+</span></pre>
+If in a function several arguments bear the same label (or no label),
+they will not commute among themselves, and order matters. But they
+can still commute with other arguments.
+<pre><span>#</span><span class="syntax-token">let hline ~x:x1 ~x:x2 ~y = (x1, x2, y);;
+</span><span class="nonterminal">val hline : x:'a -&gt; x:'b -&gt; y:'c -&gt; 'a * 'b * 'c = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">hline ~x:3 ~y:2 ~x:5;;
+</span>- : int * int * int = (3, 5, 2)
+</span></pre>
+As an exception to the above parameter matching rules, if an
+application is total, labels may be omitted. In practice, most
+applications are total, so that labels can be omitted in applications.
+<pre><span>#</span><span class="syntax-token">f 3 2;;
+</span><span class="nonterminal">- : int = 1
+&nbsp;
+<span>#</span><span class="syntax-token">ListLabels.map succ [1;2;3];;
+</span>- : int list = [2; 3; 4]
+</span></pre>
+But beware that functions like <span class="font-tt">ListLabels.fold_left</span> whose result
+type is a type variable will never be considered as totally applied.
+<pre><span>#</span><span class="syntax-token">ListLabels.fold_left <u>(+)</u> 0 [1;2;3];;
+</span><span class="nonterminal">This expression has type int -&gt; int -&gt; int but is here used with type 'a list
+</span></pre>
+When a function is passed as an argument to an higher-order function,
+labels must match in both types. Neither adding nor removing labels
+are allowed.
+<pre><span>#</span><span class="syntax-token">let h g = g ~x:3 ~y:2;;
+</span><span class="nonterminal">val h : (x:int -&gt; y:int -&gt; 'a) -&gt; 'a = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">h f;;
+</span>- : int = 1
+&nbsp;
+<span>#</span><span class="syntax-token">h <u>(+)</u>;;
+</span>This expression has type int -&gt; int -&gt; int but is here used with type
+  x:int -&gt; y:int -&gt; 'a
+</span></pre>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc37">4.1.1</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Optional arguments</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+An interesting feature of labeled arguments is that they can be made
+optional. For optional parameters, the question mark <span class="font-tt">?</span> replaces the
+tilde <span class="font-tt">~</span> of non-optional ones, and the label is also prefixed by <span class="font-tt">?</span>
+in the function type.
+Default values may be given for such optional parameters.
+<pre><span>#</span><span class="syntax-token">let bump ?(step = 1) x = x + step;;
+</span><span class="nonterminal">val bump : ?step:int -&gt; int -&gt; int = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">bump 2;;
+</span>- : int = 3
+&nbsp;
+<span>#</span><span class="syntax-token">bump ~step:3 2;;
+</span>- : int = 5
+</span></pre>
+A function taking some optional arguments must also take at least one
+non-labeled argument. This is because the criterion for deciding
+whether an optional has been omitted is the application on a
+non-labeled argument appearing after this optional argument in the
+function type.
+<pre><span>#</span><span class="syntax-token">let test ?(x = 0) ?(y = 0) () ?(z = 0) () = (x, y, z);;
+</span><span class="nonterminal">val test : ?x:int -&gt; ?y:int -&gt; unit -&gt; ?z:int -&gt; unit -&gt; int * int * int =
+  &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">test ();;
+</span>- : ?z:int -&gt; unit -&gt; int * int * int = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">test ~x:2 () ~z:3 ();;
+</span>- : int * int * int = (2, 0, 3)
+</span></pre>
+Optional parameters may also commute with non-optional or unlabelled
+ones, as long as they are applied simultaneously. By nature, optional
+arguments do not commute with unlabeled arguments applied
+independently.
+<pre><span>#</span><span class="syntax-token">test ~y:2 ~x:3 () ();;
+</span><span class="nonterminal">- : int * int * int = (3, 2, 0)
+&nbsp;
+<span>#</span><span class="syntax-token">test () () ~z:1 ~y:2 ~x:3;;
+</span>- : int * int * int = (3, 2, 1)
+&nbsp;
+<span>#</span><span class="syntax-token"><u>(test () ())</u> ~z:1;;
+</span>This expression is not a function, it cannot be applied
+</span></pre>
+Here <span class="font-tt">(test () ())</span> is already <span class="font-tt">(0,0,0)</span> and cannot be further
+applied.<br>
+<br>
+Optional arguments are actually implemented as option types. If
+you do not give a default value, you have access to their internal
+representation, <span class="font-tt">type 'a option = None | Some of 'a</span>. You can then
+provide different behaviors when an argument is present or not.
+<pre><span>#</span><span class="syntax-token">let bump ?step x =
+   match step with
+   | None -&gt; x * 2
+   | Some y -&gt; x + y
+ ;;
+</span><span class="nonterminal">val bump : ?step:int -&gt; int -&gt; int = &lt;fun&gt;
+</span></pre>
+It may also be useful to relay an optional argument from a function
+call to another. This can be done by prefixing the applied argument
+with <span class="font-tt">?</span>. This question mark disables the wrapping of optional
+argument in an option type.
+<pre><span>#</span><span class="syntax-token">let test2 ?x ?y () = test ?x ?y () ();;
+</span><span class="nonterminal">val test2 : ?x:int -&gt; ?y:int -&gt; unit -&gt; int * int * int = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">test2 ?x:None;;
+</span>- : ?y:int -&gt; unit -&gt; int * int * int = &lt;fun&gt;
+</span></pre>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc38">4.1.2</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Labels and type inference</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<a name="ss:label-inference"></a><br>
+While they provide an increased comfort for writing function
+applications, labels and optional arguments have the pitfall that they
+cannot be inferred as completely as the rest of the language.<br>
+<br>
+You can see it in the following two examples.
+<pre><span>#</span><span class="syntax-token">let h' g = g ~y:2 ~x:3;;
+</span><span class="nonterminal">val h' : (y:int -&gt; x:int -&gt; 'a) -&gt; 'a = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">h' <u>f</u>;;
+</span>This expression has type x:int -&gt; y:int -&gt; int but is here used with type
+  y:int -&gt; x:int -&gt; 'a
+&nbsp;
+<span>#</span><span class="syntax-token">let bump_it bump x =
+   bump ~step:2 x;;
+</span>val bump_it : (step:int -&gt; 'a -&gt; 'b) -&gt; 'a -&gt; 'b = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">bump_it <u>bump</u> 1;;
+</span>This expression has type ?step:int -&gt; int -&gt; int but is here used with type
+  step:int -&gt; 'a -&gt; 'b
+</span></pre>
+The first case is simple: <span class="font-tt">g</span> is passed <span class="font-tt">~y</span> and then <span class="font-tt">~x</span>, but <span class="font-tt">f</span>
+expects <span class="font-tt">~x</span> and then <span class="font-tt">~y</span>. This is correctly handled if we know the
+type of <span class="font-tt">g</span> to be <span class="font-tt">x:int -&gt; y:int -&gt; int</span> in advance, but otherwise
+this causes the above type clash. The simplest workaround is to apply
+formal parameters in a standard order.<br>
+<br>
+The second example is more subtle: while we intended the argument
+<span class="font-tt">bump</span> to be of type <span class="font-tt">?step:int -&gt; int -&gt; int</span>, it is inferred as
+<span class="font-tt">step:int -&gt; int -&gt; 'a</span>.
+These two types being incompatible (internally normal and optional
+arguments are different), a type error occurs when applying <span class="font-tt">bump_it</span>
+to the real <span class="font-tt">bump</span>.<br>
+<br>
+We will not try here to explain in detail how type inference works.
+One must just understand that there is not enough information in the
+above program to deduce the correct type of <span class="font-tt">g</span> or <span class="font-tt">bump</span>. That is,
+there is no way to know whether an argument is optional or not, or
+which is the correct order, by looking only at how a function is
+applied. The strategy used by the compiler is to assume that there are
+no optional arguments, and that applications are done in the right
+order.<br>
+<br>
+The right way to solve this problem for optional parameters is to add
+a type annotation to the argument <span class="font-tt">bump</span>.
+<pre><span>#</span><span class="syntax-token">let bump_it (bump : ?step:int -&gt; int -&gt; int) x =
+   bump ~step:2 x;;
+</span><span class="nonterminal">val bump_it : (?step:int -&gt; int -&gt; int) -&gt; int -&gt; int = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">bump_it bump 1;;
+</span>- : int = 3
+</span></pre>
+In practive, such problems appear mostly when using objects whose
+methods have optional arguments, so that writing the type of object
+arguments is often a good idea.<br>
+<br>
+Normally the compiler generates a type error if you attempt to pass to
+a function a parameter whose type is different from the expected one.
+However, in the specific case where the expected type is a non-labeled
+function type, and the argument is a function expecting optional
+parameters, the compiler will attempt to transform the argument to
+have it match the expected type, by passing <span class="font-tt">None</span> for all optional
+parameters.
+<pre><span>#</span><span class="syntax-token">let twice f (x : int) = f(f x);;
+</span><span class="nonterminal">val twice : (int -&gt; int) -&gt; int -&gt; int = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">twice bump 2;;
+</span>- : int = 8
+</span></pre>
+This transformation is coherent with the intended semantics,
+including side-effects. That is, if the application of optional
+parameters shall produce side-effects, these are delayed until the
+received function is really applied to an argument.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc39">4.1.3</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Suggestions for labeling</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+Like for names, choosing labels for functions is not an easy task. A
+good labeling is a labeling which
+<ul><li>
+makes programs more readable,
+</li><li>is easy to remember,
+</li><li>when possible, allows useful partial applications.
+</li></ul>
+We explain here the rules we applied when labeling Objective Caml
+libraries.<br>
+<br>
+To speak in an ``object-oriented'' way, one can consider that each
+function has a main argument, its <em>object</em>, and other arguments
+related with its action, the <em>parameters</em>. To permit the
+combination of functions through functionals in commuting label mode, the
+object will not be labeled. Its role is clear by the function
+itself. The parameters are labeled with names reminding either of
+their nature or role. Best labels combine in their meaning nature and
+role. When this is not possible the role is to prefer, since the nature will
+often be given by the type itself. Obscure abbreviations should be
+avoided.
+<pre><span class="nonterminal">ListLabels.map : f:('a -&gt; 'b) -&gt; 'a list -&gt; 'b list
+UnixLabels.write : file_descr -&gt; buf:string -&gt; pos:int -&gt; len:int -&gt; unit
+</span></pre>
+When there are several objects of same nature and role, they are all
+left unlabeled.
+<pre><span class="nonterminal">ListLabels.iter2 : f:('a -&gt; 'b -&gt; 'c) -&gt; 'a list -&gt; 'b list -&gt; unit
+</span></pre>
+When there is no preferable object, all arguments are labeled.
+<pre><span class="nonterminal">StringLabels.blit :
+  src:string -&gt; src_pos:int -&gt; dst:string -&gt; dst_pos:int -&gt; len:int -&gt; unit
+</span></pre>
+However, when there is only one argument, it is often left unlabeled.
+<pre><span class="nonterminal">StringLabels.create : int -&gt; string
+</span></pre>
+This principle also applies to functions of several arguments whose
+return type is a type variable, as long as the role of each argument
+is not ambiguous. Labeling such functions may lead to awkward error
+messages when one attempts to omit labels in an application, as we
+have seen with <span class="font-tt">ListLabels.fold_left</span>.<br>
+<br>
+Here are some of the label names you will find throughout the
+libraries.<br>
+<div align="center"><table border="1" cellspacing="0" cellpadding="1" width="80%">
+<tbody><tr><td align="center" nowrap=""><span class="font-bold">Label</span></td>
+<td align="center" nowrap=""><span class="font-bold">Meaning</span></td>
+</tr>
+<tr><td align="left" nowrap="">
+<span class="font-tt">f:</span></td>
+<td align="left" nowrap="">a function to be applied</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">pos:</span></td>
+<td align="left" nowrap="">a position in a string or array</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">len:</span></td>
+<td align="left" nowrap="">a length</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">buf:</span></td>
+<td align="left" nowrap="">a string used as buffer</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">src:</span></td>
+<td align="left" nowrap="">the source of an operation</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">dst:</span></td>
+<td align="left" nowrap="">the destination of an operation</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">init:</span></td>
+<td align="left" nowrap="">the initial value for an iterator</td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">cmp:</span></td>
+<td align="left" nowrap="">a comparison function, <span class="font-it">e.g.</span> <span class="font-tt">Pervasives.compare</span></td>
+</tr>
+<tr><td align="left" nowrap=""><span class="font-tt">mode:</span></td>
+<td align="left" nowrap="">an operation mode or a flag list</td>
+</tr></tbody></table></div><br>
+All these are only suggestions, but one shall keep in mind that the
+choice of labels is essential for readability. Bizarre choices will
+make the program harder to maintain.<br>
+<br>
+In the ideal, the right function name with right labels shall be
+enough to understand the function's meaning. Since one can get this
+information with OCamlBrowser or the <span class="font-tt">ocaml</span> toplevel, the documentation
+is only used when a more detailed specification is needed.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc40">4.2</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Polymorphic variants</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<br>
+Variants as presented in section&nbsp;<a href="manual003.html#s:tut-recvariants">1.4</a> are a
+powerful tool to build data structures and algorithms. However they
+sometimes lack flexibility when used in modular programming. This is
+due to the fact every constructor reserves a name to be used with a
+unique type. On cannot use the same name in another type, or consider
+a value of some type to belong to some other type with more
+constructors.<br>
+<br>
+With polymorphic variants, this original assumption is removed. That
+is, a variant tag does not belong to any type in particular, the type
+system will just check that it is an admissible value according to its
+use. You need not define a type before using a variant tag. A variant
+type will be inferred independently for each of its uses.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold">Basic use</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+In programs, polymorphic variants work like usual ones. You just have
+to prefix their names with a backquote character <span class="font-tt">`</span>.
+<pre><span>#</span><span class="syntax-token">[`On; `Off];;
+</span><span class="nonterminal">- : [&gt; `Off | `On ] list = [`On; `Off]
+&nbsp;
+<span>#</span><span class="syntax-token">`Number 1;;
+</span>- : [&gt; `Number of int ] = `Number 1
+&nbsp;
+<span>#</span><span class="syntax-token">let f = function `On -&gt; 1 | `Off -&gt; 0 | `Number n -&gt; n;;
+</span>val f : [&lt; `Number of int | `Off | `On ] -&gt; int = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">List.map f [`On; `Off];;
+</span>- : int list = [1; 0]
+</span></pre>
+<span class="font-tt">[&gt;`Off|`On] list</span> means that to match this list, you should at
+least be able to match <span class="font-tt">`Off</span> and <span class="font-tt">`On</span>, without argument.
+<span class="font-tt">[&lt;`On|`Off|`Number of int]</span> means that <span class="font-tt">f</span> may be applied to <span class="font-tt">`Off</span>,
+<span class="font-tt">`On</span> (both without argument), or <span class="font-tt">`Number</span> <span class="font-it">n</span> where 
+<span class="font-it">n</span> is an integer.
+The <span class="font-tt">&gt;</span> and <span class="font-tt">&lt;</span> inside the variant type shows that they may still be
+refined, either by defining more tags or allowing less. As such they
+contain an implicit type variable. Both variant types appearing only
+once in the type, the implicit type variables they constrain are not
+shown.<br>
+<br>
+The above variant types were polymorphic, allowing further refinement.
+When writing type annotations, one will most often describe fixed
+variant types, that is types that can be no longer refined. This is
+also the case for type abbreviations. Such types do not contain <span class="font-tt">&lt;</span> or
+<span class="font-tt">&gt;</span>, but just an enumeration of the tags and their associated types,
+just like in a normal datatype definition. 
+<pre><span>#</span><span class="syntax-token">type 'a vlist = [`Nil | `Cons of 'a * 'a vlist];;
+</span><span class="nonterminal">type 'a vlist = [ `Cons of 'a * 'a vlist | `Nil ]
+&nbsp;
+<span>#</span><span class="syntax-token">let rec map f : 'a vlist -&gt; 'b vlist = function
+   | `Nil -&gt; `Nil
+   | `Cons(a, l) -&gt; `Cons(f a, map f l)
+ ;;
+</span>val map : ('a -&gt; 'b) -&gt; 'a vlist -&gt; 'b vlist = &lt;fun&gt;
+</span></pre>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold">Advanced use</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+Type-checking polymorphic variants is a subtle thing, and some
+expressions may result in more complex type information.
+<pre><span>#</span><span class="syntax-token">let f = function `A -&gt; `C | `B -&gt; `D | x -&gt; x;;
+</span><span class="nonterminal">val f : ([&gt; `A | `B | `C | `D ] as 'a) -&gt; 'a = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">f `E;;
+</span>- : [&gt; `A | `B | `C | `D | `E ] = `E
+</span></pre>
+Here we are seeing two phenomena. First, since this matching is open
+(the last case catches any tag), we obtain the type <span class="font-tt">[&gt; `A | `B]</span>
+rather than <span class="font-tt">[&lt; `A | `B]</span> in a closed matching. Then, since <span class="font-tt">x</span> is
+returned as is, input and return types are identical. The notation <span class="font-tt">as 'a</span> denotes such type sharing. If we apply <span class="font-tt">f</span> to yet another tag
+<span class="font-tt">`E</span>, it gets added to the list.
+<pre><span>#</span><span class="syntax-token">let f1 = function `A x -&gt; x = 1 | `B -&gt; true | `C -&gt; false
+ let f2 = function `A x -&gt; x = "a" | `B -&gt; true ;;
+</span><span class="nonterminal">val f1 : [&lt; `A of int | `B | `C ] -&gt; bool = &lt;fun&gt;
+val f2 : [&lt; `A of string | `B ] -&gt; bool = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let f x = f1 x &amp;&amp; f2 x;;
+</span>val f : [&lt; `A of string &amp; int | `B ] -&gt; bool = &lt;fun&gt;
+</span></pre>
+Here <span class="font-tt">f1</span> and <span class="font-tt">f2</span> both accept the variant tags <span class="font-tt">`A</span> and <span class="font-tt">`B</span>, but the
+argument of <span class="font-tt">`A</span> is <span class="font-tt">int</span> for <span class="font-tt">f1</span> and <span class="font-tt">string</span> for <span class="font-tt">f2</span>. In <span class="font-tt">f</span>'s
+type <span class="font-tt">`C</span>, only accepted by <span class="font-tt">f1</span>, disappears, but both argument types
+appear for <span class="font-tt">`A</span> as <span class="font-tt">int &amp; string</span>. This means that if we
+pass the variant tag <span class="font-tt">`A</span> to <span class="font-tt">f</span>, its argument should be <em>both</em>
+<span class="font-tt">int</span> and <span class="font-tt">string</span>. Since there is no such value, <span class="font-tt">f</span> cannot be
+applied to <span class="font-tt">`A</span>, and <span class="font-tt">`B</span> is the only accepted input.<br>
+<br>
+Even if a value has a fixed variant type, one can still give it a
+larger type through coercions. Coercions are normally written with
+both the source type and the destination type, but in simple cases the
+source type may be omitted.
+<pre><span>#</span><span class="syntax-token">type 'a wlist = [`Nil | `Cons of 'a * 'a wlist | `Snoc of 'a wlist * 'a];;
+</span><span class="nonterminal">type 'a wlist = [ `Cons of 'a * 'a wlist | `Nil | `Snoc of 'a wlist * 'a ]
+&nbsp;
+<span>#</span><span class="syntax-token">let wlist_of_vlist  l = (l : 'a vlist :&gt; 'a wlist);;
+</span>val wlist_of_vlist : 'a vlist -&gt; 'a wlist = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let open_vlist l = (l : 'a vlist :&gt; [&gt; 'a vlist]);;
+</span>val open_vlist : 'a vlist -&gt; [&gt; 'a vlist ] = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">fun x -&gt; (x :&gt; [`A|`B|`C]);;
+</span>- : [&lt; `A | `B | `C ] -&gt; [ `A | `B | `C ] = &lt;fun&gt;
+</span></pre>
+You may also selectively coerce values through pattern matching.
+<pre><span>#</span><span class="syntax-token">let split_cases = function
+   | `Nil | `Cons _ as x -&gt; `A x
+   | `Snoc _ as x -&gt; `B x
+ ;;
+</span><span class="nonterminal">val split_cases :
+  [&lt; `Cons of 'a | `Nil | `Snoc of 'b ] -&gt;
+  [&gt; `A of [&gt; `Cons of 'a | `Nil ] | `B of [&gt; `Snoc of 'b ] ] = &lt;fun&gt;
+</span></pre>
+When an or-pattern composed of variant tags is wrapped inside an
+alias-pattern, the alias is given a type containing only the tags
+enumerated in the or-pattern. This allows for many useful idioms, like
+incremental definition of functions.
+<pre><span>#</span><span class="syntax-token">let num x = `Num x
+ let eval1 eval (`Num x) = x
+ let rec eval x = eval1 eval x ;;
+</span><span class="nonterminal">val num : 'a -&gt; [&gt; `Num of 'a ] = &lt;fun&gt;
+val eval1 : 'a -&gt; [ `Num of 'b ] -&gt; 'b = &lt;fun&gt;
+val eval : [ `Num of 'a ] -&gt; 'a = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let plus x y = `Plus(x,y)
+ let eval2 eval = function
+   | `Plus(x,y) -&gt; eval x + eval y
+   | `Num _ as x -&gt; eval1 eval x
+ let rec eval x = eval2 eval x ;;
+</span>val plus : 'a -&gt; 'b -&gt; [&gt; `Plus of 'a * 'b ] = &lt;fun&gt;
+val eval2 : ('a -&gt; int) -&gt; [&lt; `Num of int | `Plus of 'a * 'a ] -&gt; int = &lt;fun&gt;
+val eval : ([&lt; `Num of int | `Plus of 'a * 'a ] as 'a) -&gt; int = &lt;fun&gt;
+</span></pre>
+To make this even more confortable, you may use type definitions as
+abbreviations for or-patterns. That is, if you have defined <span class="font-tt">type myvariant = [`Tag1 int | `Tag2 bool]</span>, then the pattern <span class="font-tt">#myvariant</span> is
+equivalent to writing <span class="font-tt">(`Tag1(_ : int) | `Tag2(_ : bool))</span>.<br>
+<br>
+Such abbreviations may be used alone,
+<pre><span>#</span><span class="syntax-token">let f = function
+   | #myvariant -&gt; "myvariant"
+   | `Tag3 -&gt; "Tag3";;
+</span><span class="nonterminal">val f : [&lt; `Tag1 of int | `Tag2 of bool | `Tag3 ] -&gt; string = &lt;fun&gt;
+</span></pre>
+or combined with with aliases.
+<pre><span>#</span><span class="syntax-token">let g1 = function `Tag1 _ -&gt; "Tag1" | `Tag2 _ -&gt; "Tag2";;
+</span><span class="nonterminal">val g1 : [&lt; `Tag1 of 'a | `Tag2 of 'b ] -&gt; string = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let g = function
+   | #myvariant as x -&gt; g1 x
+   | `Tag3 -&gt; "Tag3";;
+</span>val g : [&lt; `Tag1 of int | `Tag2 of bool | `Tag3 ] -&gt; string = &lt;fun&gt;
+</span></pre>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc41">4.2.1</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Weaknesses of polymorphic variants</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+After seeing the power of polymorphic variants, one may wonder why
+they were added to core language variants, rather than replacing them.<br>
+<br>
+The answer is two fold. One first aspect is that while being pretty
+efficient, the lack of static type information allows for less
+optimizations, and makes polymorphic variants slightly heavier than
+core language ones. However noticeable differences would only
+appear on huge data structures.<br>
+<br>
+More important is the fact that polymorphic variants, while being
+type-safe, result in a weaker type discipline. That is, core language
+variants do actually much more than ensuring type-safety, they also
+check that you use only declared constructors, that all constructors
+present in a data-structure are compatible, and they enforce typing
+constraints to their parameters.<br>
+<br>
+For this reason, you must be more careful about making types explicit
+when you use polymorphic variants. When you write a library, this is
+easy since you can describe exact types in interfaces, but for simple
+programs you are probably better off with core language variants.<br>
+<br>
+Beware also that certain idioms make trivial errors very hard to find.
+For instance, the following code is probably wrong but the compiler
+has no way to see it.
+<pre><span>#</span><span class="syntax-token">type abc = [`A | `B | `C] ;;
+</span><span class="nonterminal">type abc = [ `A | `B | `C ]
+&nbsp;
+<span>#</span><span class="syntax-token">let f = function
+   | `As -&gt; "A"
+   | #abc -&gt; "other" ;;
+</span>val f : [&lt; `A | `As | `B | `C ] -&gt; string = &lt;fun&gt;
+&nbsp;
+<span>#</span><span class="syntax-token">let f : abc -&gt; string = f ;;
+</span>val f : abc -&gt; string = &lt;fun&gt;
+</span></pre>
+You can avoid such risks by annotating the definition itself.
+<pre><span>#</span><span class="syntax-token">let f : abc -&gt; string = function
+   | <u>`As</u> -&gt; "A"
+   | #abc -&gt; "other" ;;
+</span><span class="nonterminal">Warning: this match case is unused.
+val f : abc -&gt; string = &lt;fun&gt;
+</span></pre>
+
+
+<dl><dt><span size="5"><a name="note1" href="#text1">1</a></span></dt><dd>This correspond to the commuting label mode
+of Objective Caml 3.00 through 3.02, with some additional flexibility
+on total applications. The so-called classic mode (<span class="font-tt">-nolabels</span>
+options) is now deprecated for normal use.
+</dd></dl>
+
+
+
+
+
+
+<span class="authors font-it">(Chapter written by Jacques Garrigue)</span><div class="bottom-navigation"><a class="previous" href="manual005.html">« manual005.html</a><a class="next" href="manual007.html">manual007.html »</a></div></section></div></body></html>

@@ -1,58 +1,58 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.32">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>Chapter 24  Compiler plugins</title>
-</head>
-<body>
-<a href="afl-fuzz.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="core.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
-<h1 class="chapter" id="c:plugins">Chapter 24  Compiler plugins</h1>
+<title>OCaml - Chapter&nbsp;24&nbsp;&nbsp;Compiler plugins</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.08</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Chapter&nbsp;24&nbsp;&nbsp;Compiler plugins</a></li><li><a href="plugins.html#sec553">24.1&nbsp;&nbsp;Overview</a>
+</li><li><a href="plugins.html#sec554">24.2&nbsp;&nbsp;Basic example</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter" id="c:plugins">Chapter&nbsp;24&nbsp;&nbsp;Compiler plugins</h1>
 <ul>
-<li><a href="plugins.html#sec553">24.1  Overview</a>
-</li><li><a href="plugins.html#sec554">24.2  Basic example</a>
+<li><a href="plugins.html#sec553">24.1&nbsp;&nbsp;Overview</a>
+</li><li><a href="plugins.html#sec554">24.2&nbsp;&nbsp;Basic example</a>
 </li></ul>
 
-<h2 class="section" id="sec553">24.1  Overview</h2>
+<h2 class="section" id="sec553">24.1&nbsp;&nbsp;Overview</h2>
 <p>Starting from OCaml 4.03, it is possible to extend the native and bytecode compilers
-with plugins using the <span class="c003">-plugin</span> command line option of both tools.
-This possibility is also available for <span class="c003">ocamldep</span> for OCaml version ulterior to 4.05.
+with plugins using the <span class="font-tt">-plugin</span> command line option of both tools.
+This possibility is also available for <span class="font-tt">ocamldep</span> for OCaml version ulterior to 4.05.
 Beware however that plugins are an advanced feature of which the design
 is still in flux and breaking changes may happen in the future. Plugins features
 are based on the compiler library API. In complement, new hooks have been added to
 the compiler to increase its flexibility.</p><p>In particular, hooks are available in the
-<a href="compilerlibref/Pparse.html"><span class="c003">Pparse</span> module</a>
+<a href="api/compilerlibref/Pparse.html"><span class="font-tt">Pparse</span> module</a>
 to transform the parsed abstract syntax tree, providing similar functionality
 to extension point based preprocessors.
 Other hooks are available to analyze the typed tree in the
-<a href="compilerlibref/Typemod.html"><span class="c003">Typemod</span> module</a>
+<a href="api/compilerlibref/Typemod.html"><span class="font-tt">Typemod</span> module</a>
 after the type-checking phase of the compiler. Since the typed tree relies
 on numerous invariants that play a vital part in ulterior phases of the
 compiler, it is not possible however to transform the typed tree.
 Similarly, the intermediary lambda representation can be modified by using the
 hooks provided in the
-<a href="compilerlibref/Simplif.html"><span class="c003">Simplif</span> module</a>
+<a href="api/compilerlibref/Simplif.html"><span class="font-tt">Simplif</span> module</a>
 .
 A plugin can also add new options to a tool through the
-<span class="c003">Clflags.add_arguments</span> function (see
-<a href="compilerlibref/Clflags.html"><span class="c003">Clflags</span> module</a>
+<span class="font-tt">Clflags.add_arguments</span> function (see
+<a href="api/compilerlibref/Clflags.html"><span class="font-tt">Clflags</span> module</a>
 ).</p><p>Plugins are dynamically loaded and need to be compiled in the same mode (i.e.
 native or bytecode) that the tool they extend.</p>
-<h2 class="section" id="sec554">24.2  Basic example</h2>
-<p>As an illustration, we shall build a simple <span class="c003">Hello world</span> plugin that adds
-a simple statement <span class="c003">print_endline "Hello from:$sourcefile"</span> to a compiled file.</p><p>The simplest way to implement this feature is to modify the abstract syntax
-tree. We will therefore add an hooks to the <span class="c003">Pparse.ImplementationHooks</span>.
+<h2 class="section" id="sec554">24.2&nbsp;&nbsp;Basic example</h2>
+<p>As an illustration, we shall build a simple <span class="font-tt">Hello world</span> plugin that adds
+a simple statement <span class="font-tt">print_endline "Hello from:$sourcefile"</span> to a compiled file.</p><p>The simplest way to implement this feature is to modify the abstract syntax
+tree. We will therefore add an hooks to the <span class="font-tt">Pparse.ImplementationHooks</span>.
 Since the proposed modification is very basic, we could implement the hook
-directly. However, for the sake of this illustration, we use the <span class="c003">Ast_mapper</span>
+directly. However, for the sake of this illustration, we use the <span class="font-tt">Ast_mapper</span>
 structure that provides a better path to build more interesting plugins.</p><p>The first step is to build the AST fragment corresponding to the
-evaluation of <span class="c003">print_endline</span>:
+evaluation of <span class="font-tt">print_endline</span>:
 </p><pre>  let print_endline name =
     let open Ast_helper in
     let print_endline = Exp.ident
@@ -68,7 +68,7 @@ ast tree.
 let ast_mapper name =
   { Ast_mapper.default_mapper with structure = add_hello name }
 </pre><p>Once this AST mapper is constructed, we need to convert it to a hook and adds this
-hook to the <span class="c003">Pparse.ImplementationsHooks</span>.
+hook to the <span class="font-tt">Pparse.ImplementationsHooks</span>.
 </p><pre>let transform hook_info structure =
         let astm = ast_mapper hook_info.Misc.sourcefile in
         astm.structure astm structure
@@ -79,9 +79,10 @@ let () = Pparse.ImplementationHooks.add_hook "Hello world hook" transform
 </pre><p>Compiling other files with this plugin enabled is then as simple as
 </p><pre>$ ocamlopt -plugin plugin.cmxs test.ml -o test
 </pre>
-<hr>
-<a href="afl-fuzz.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="core.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="afl-fuzz.html">« afl-fuzz</a><a class="next" href="core.html">library »</a></div></section></div></body></html>

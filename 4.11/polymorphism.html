@@ -1,19 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.35">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>Chapter ‍5 Polymorphism and its limitations</title>
-</head>
-<body>
-<a href="lablexamples.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="advexamples.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
+<title>OCaml - Chapter ‍5 Polymorphism and its limitations</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.11</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Chapter ‍5 Polymorphism and its limitations</a></li><li><a href="polymorphism.html#s%3Aweak-polymorphism">5.1 Weak polymorphism and mutation</a>
+</li><li><a href="polymorphism.html#s%3Apolymorphic-recursion">5.2 Polymorphic recursion</a>
+</li><li><a href="polymorphism.html#s%3Ahigher-rank-poly">5.3 Higher-rank polymorphic functions</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
 <h1 class="chapter" id="sec53">Chapter ‍5 Polymorphism and its limitations</h1>
 <ul>
 <li><a href="polymorphism.html#s%3Aweak-polymorphism">5.1 Weak polymorphism and mutation</a>
@@ -30,8 +31,8 @@ than expected. Such non-genericity can stem either from interactions
 between side-effect and typing or the difficulties of implicit polymorphic
 recursion and higher-rank polymorphism.</p><p>This chapter details each of these situations and, if it is possible,
 how to recover genericity.</p>
-<h2 class="section" id="s:weak-polymorphism"><a class="section-anchor" href="#s:weak-polymorphism" aria-hidden="true">﻿</a>5.1 Weak polymorphism and mutation</h2>
-<h3 class="subsection" id="ss:weak-types"><a class="section-anchor" href="#ss:weak-types" aria-hidden="true">﻿</a>5.1.1 Weakly polymorphic types</h3>
+<h2 class="section" id="s:weak-polymorphism"><a class="section-anchor" href="#s:weak-polymorphism" aria-hidden="true"></a>5.1 Weak polymorphism and mutation</h2>
+<h3 class="subsection" id="ss:weak-types"><a class="section-anchor" href="#ss:weak-types" aria-hidden="true"></a>5.1.1 Weakly polymorphic types</h3>
 <p>
 Maybe the most frequent examples of non-genericity derive from the
 interactions between polymorphic types and mutation. A simple example
@@ -44,7 +45,7 @@ appears when typing the following expression
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> store = <span class="ocamlkeyword">ref</span> None ;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> store = <span class="ocamlkeyword">ref</span> None ;;</div>
 
 
 
@@ -53,16 +54,16 @@ appears when typing the following expression
 </div><p>
 
 
-Since the type of <span class="c003">None</span> is <span class="c003">'a option</span> and the function <span class="c003">ref</span> has type
-<span class="c003">'b -&gt; 'b ref</span>, a natural deduction for the type of <span class="c003">store</span> would be
-<span class="c003">'a option ref</span>. However, the inferred type, <span class="c003">'_weak1 option ref</span>, is
-different. Type variables whose name starts with a <span class="c003">_weak</span> prefix like
-<span class="c003">'_weak1</span> are weakly polymorphic type variables, sometimes shortened as
+Since the type of <span class="font-tt">None</span> is <span class="font-tt">'a option</span> and the function <span class="font-tt">ref</span> has type
+<span class="font-tt">'b -&gt; 'b ref</span>, a natural deduction for the type of <span class="font-tt">store</span> would be
+<span class="font-tt">'a option ref</span>. However, the inferred type, <span class="font-tt">'_weak1 option ref</span>, is
+different. Type variables whose name starts with a <span class="font-tt">_weak</span> prefix like
+<span class="font-tt">'_weak1</span> are weakly polymorphic type variables, sometimes shortened as
 weak type variables.
 A weak type variable is a placeholder for a single type that is currently
-unknown. Once the specific type <span class="c003">t</span> behind the placeholder type <span class="c003">'_weak1</span>
-is known, all occurrences of <span class="c003">'_weak1</span> will be replaced by <span class="c003">t</span>. For instance,
-we can define another option reference and store an <span class="c003">int</span> inside:
+unknown. Once the specific type <span class="font-tt">t</span> behind the placeholder type <span class="font-tt">'_weak1</span>
+is known, all occurrences of <span class="font-tt">'_weak1</span> will be replaced by <span class="font-tt">t</span>. For instance,
+we can define another option reference and store an <span class="font-tt">int</span> inside:
 
 
 </p><div class="caml-example toplevel">
@@ -71,7 +72,7 @@ we can define another option reference and store an <span class="c003">int</span
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> another_store = <span class="ocamlkeyword">ref</span> None ;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> another_store = <span class="ocamlkeyword">ref</span> None ;;</div>
 
 
 
@@ -80,7 +81,7 @@ we can define another option reference and store an <span class="c003">int</span
 
 
 
-<div class="pre caml-input"> another_store := Some 0;
+<div class="pre caml-input"><span class="ocamlprompt">#</span> another_store := Some 0;
  another_store ;;</div>
 
 
@@ -90,12 +91,12 @@ we can define another option reference and store an <span class="c003">int</span
 </div><p>
 
 
-After storing an <span class="c003">int</span> inside <span class="c003">another_store</span>, the type of <span class="c003">another_store</span> has
-been updated from <span class="c003">'_weak2 option ref</span> to <span class="c003">int option ref</span>.
+After storing an <span class="font-tt">int</span> inside <span class="font-tt">another_store</span>, the type of <span class="font-tt">another_store</span> has
+been updated from <span class="font-tt">'_weak2 option ref</span> to <span class="font-tt">int option ref</span>.
 This distinction between weakly and generic polymorphic type variable protects
 OCaml programs from unsoundness and runtime errors. To understand from where
-unsoundness might come, consider this simple function which swaps a value <span class="c003">x</span>
-with the value stored inside a <span class="c003">store</span> reference, if there is such value:
+unsoundness might come, consider this simple function which swaps a value <span class="font-tt">x</span>
+with the value stored inside a <span class="font-tt">store</span> reference, if there is such value:
 
 
 </p><div class="caml-example toplevel">
@@ -104,7 +105,7 @@ with the value stored inside a <span class="c003">store</span> reference, if the
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> swap store x = <span class="ocamlkeyword">match</span> !store <span class="ocamlkeyword">with</span>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> swap store x = <span class="ocamlkeyword">match</span> !store <span class="ocamlkeyword">with</span>
    | None -&gt; store := Some x; x
    | Some y -&gt; store := Some x; y;;</div>
 
@@ -124,7 +125,7 @@ We can apply this function to our store
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> one = swap store 1
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> one = swap store 1
  <span class="ocamlkeyword">let</span> one_again = swap store 2
  <span class="ocamlkeyword">let</span> two = swap store 3;;</div>
 
@@ -137,8 +138,8 @@ We can apply this function to our store
 </div><p>
 
 
-After these three swaps the stored value is <span class="c003">3</span>. Everything is fine up to
-now. We can then try to swap <span class="c003">3</span> with a more interesting value, for
+After these three swaps the stored value is <span class="font-tt">3</span>. Everything is fine up to
+now. We can then try to swap <span class="font-tt">3</span> with a more interesting value, for
 instance a function:
 
 
@@ -148,7 +149,7 @@ instance a function:
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> error = swap store <span class="ocamlhighlight">(fun x -&gt; x)</span>;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> error = swap store <span class="ocamlhighlight">(fun x -&gt; x)</span>;;</div>
 
 
 
@@ -158,9 +159,9 @@ instance a function:
 
 
 At this point, the type checker rightfully complains that it is not
-possible to swap an integer and a function, and that an <span class="c003">int</span> should always
-be traded for another <span class="c003">int</span>. Furthermore, the type checker prevents us to
-change manually the type of the value stored by <span class="c003">store</span>:
+possible to swap an integer and a function, and that an <span class="font-tt">int</span> should always
+be traded for another <span class="font-tt">int</span>. Furthermore, the type checker prevents us to
+change manually the type of the value stored by <span class="font-tt">store</span>:
 
 
 </p><div class="caml-example toplevel">
@@ -169,7 +170,7 @@ change manually the type of the value stored by <span class="c003">store</span>:
 
 
 
-<div class="pre caml-input"> store := Some <span class="ocamlhighlight">(fun x -&gt; x)</span>;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> store := Some <span class="ocamlhighlight">(fun x -&gt; x)</span>;;</div>
 
 
 
@@ -178,8 +179,8 @@ change manually the type of the value stored by <span class="c003">store</span>:
 </div><p>
 
 
-Indeed, looking at the type of store, we see that the weak type <span class="c003">'_weak1</span> has
-been replaced by the type <span class="c003">int</span>
+Indeed, looking at the type of store, we see that the weak type <span class="font-tt">'_weak1</span> has
+been replaced by the type <span class="font-tt">int</span>
 
 
 </p><div class="caml-example toplevel">
@@ -188,7 +189,7 @@ been replaced by the type <span class="c003">int</span>
 
 
 
-<div class="pre caml-input"> store;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> store;;</div>
 
 
 
@@ -197,8 +198,8 @@ been replaced by the type <span class="c003">int</span>
 </div><p>
 
 
-Therefore, after placing an <span class="c003">int</span> in <span class="c003">store</span>, we cannot use it to store any
-value other than an <span class="c003">int</span>. More generally, weak types protect the program from
+Therefore, after placing an <span class="font-tt">int</span> in <span class="font-tt">store</span>, we cannot use it to store any
+value other than an <span class="font-tt">int</span>. More generally, weak types protect the program from
 undue mutation of values with a polymorphic type.</p><p>Moreover, weak types cannot appear in the signature of toplevel modules:
 types must be known at compilation time. Otherwise, different compilation
 units could replace the weak type with different and incompatible types.
@@ -228,7 +229,7 @@ to implement a delayed identity function
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> make_fake_id () =
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> make_fake_id () =
    <span class="ocamlkeyword">let</span> store = <span class="ocamlkeyword">ref</span> None <span class="ocamlkeyword">in</span>
    <span class="ocamlkeyword">fun</span> x -&gt; swap store x ;;</div>
 
@@ -239,7 +240,7 @@ to implement a delayed identity function
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> fake_id = make_fake_id();;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> fake_id = make_fake_id();;</div>
 
 
 
@@ -248,9 +249,9 @@ to implement a delayed identity function
 </div><p>
 
 
-It would be unsound to apply this <span class="c003">fake_id</span> function to values with different
-types. The function <span class="c003">fake_id</span> is therefore rightfully assigned the type
-<span class="c003">'_weak3 -&gt; '_weak3</span> rather than <span class="c003">'a -&gt; 'a</span>. At the same time, it ought to
+It would be unsound to apply this <span class="font-tt">fake_id</span> function to values with different
+types. The function <span class="font-tt">fake_id</span> is therefore rightfully assigned the type
+<span class="font-tt">'_weak3 -&gt; '_weak3</span> rather than <span class="font-tt">'a -&gt; 'a</span>. At the same time, it ought to
 be possible to use a local mutable state without impacting the type of a
 function.
 </p><p>To circumvent these dual difficulties, the type checker considers that any value
@@ -268,7 +269,7 @@ safely generalized to a polymorphic type:
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> not_id = (<span class="ocamlkeyword">fun</span> x -&gt; x) (<span class="ocamlkeyword">fun</span> x -&gt; x);;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> not_id = (<span class="ocamlkeyword">fun</span> x -&gt; x) (<span class="ocamlkeyword">fun</span> x -&gt; x);;</div>
 
 
 
@@ -288,7 +289,7 @@ function:
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> id_again = <span class="ocamlkeyword">fun</span> x -&gt; (<span class="ocamlkeyword">fun</span> x -&gt; x) (<span class="ocamlkeyword">fun</span> x -&gt; x) x;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> id_again = <span class="ocamlkeyword">fun</span> x -&gt; (<span class="ocamlkeyword">fun</span> x -&gt; x) (<span class="ocamlkeyword">fun</span> x -&gt; x) x;;</div>
 
 
 
@@ -297,7 +298,7 @@ function:
 </div><p>
 
 
-With this argument, <span class="c003">id_again</span> is seen as a function definition by the type
+With this argument, <span class="font-tt">id_again</span> is seen as a function definition by the type
 checker and can therefore be generalized. This kind of manipulation is called
 eta-expansion in lambda calculus and is sometimes referred under this name.</p>
 <h3 class="subsection" id="ss:relaxed-value-restriction"><a class="section-anchor" href="#ss:relaxed-value-restriction" aria-hidden="true">﻿</a>5.1.3 The relaxed value restriction</h3>
@@ -305,7 +306,7 @@ eta-expansion in lambda calculus and is sometimes referred under this name.</p>
 which is implemented directly within the type checker. Briefly, it is possible
 to prove that weak types that only appear as type parameters in covariant
 positions –also called positive positions– can be safely generalized to
-polymorphic types. For instance, the type <span class="c003">'a list</span> is covariant in <span class="c003">'a</span>:
+polymorphic types. For instance, the type <span class="font-tt">'a list</span> is covariant in <span class="font-tt">'a</span>:
 
 
 </p><div class="caml-example toplevel">
@@ -314,7 +315,7 @@ polymorphic types. For instance, the type <span class="c003">'a list</span> is c
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> f () = [];;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> f () = [];;</div>
 
 
 
@@ -323,7 +324,7 @@ polymorphic types. For instance, the type <span class="c003">'a list</span> is c
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> empty = f ();;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> empty = f ();;</div>
 
 
 
@@ -332,15 +333,15 @@ polymorphic types. For instance, the type <span class="c003">'a list</span> is c
 </div><p>
 
 
-Remark that the type inferred for <span class="c003">empty</span> is <span class="c003">'a list</span> and not <span class="c003">'_weak5 list</span>
-that should have occurred with the value restriction since <span class="c003">f ()</span> is a
+Remark that the type inferred for <span class="font-tt">empty</span> is <span class="font-tt">'a list</span> and not <span class="font-tt">'_weak5 list</span>
+that should have occurred with the value restriction since <span class="font-tt">f ()</span> is a
 function application.</p><p>The value restriction combined with this generalization for covariant type
 parameters is called the relaxed value restriction.</p>
 <h3 class="subsection" id="ss:variance-and-value-restriction"><a class="section-anchor" href="#ss:variance-and-value-restriction" aria-hidden="true">﻿</a>5.1.4 Variance and value restriction</h3>
 <p>
 Variance describes how type constructors behave with respect to subtyping.
-Consider for instance a pair of type <span class="c003">x</span> and <span class="c003">xy</span> with <span class="c003">x</span> a subtype of <span class="c003">xy</span>,
-denoted <span class="c003">x :&gt; xy</span>:
+Consider for instance a pair of type <span class="font-tt">x</span> and <span class="font-tt">xy</span> with <span class="font-tt">x</span> a subtype of <span class="font-tt">xy</span>,
+denoted <span class="font-tt">x :&gt; xy</span>:
 
 
 </p><div class="caml-example toplevel">
@@ -349,7 +350,7 @@ denoted <span class="c003">x :&gt; xy</span>:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">type</span> x = [ `X ];;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">type</span> x = [ `X ];;</div>
 
 
 
@@ -358,7 +359,7 @@ denoted <span class="c003">x :&gt; xy</span>:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">type</span> xy = [ `X | `Y ];;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">type</span> xy = [ `X | `Y ];;</div>
 
 
 
@@ -367,8 +368,8 @@ denoted <span class="c003">x :&gt; xy</span>:
 </div><p>
 
 
-As <span class="c003">x</span> is a subtype of <span class="c003">xy</span>, we can convert a value of type <span class="c003">x</span>
-to a value of type <span class="c003">xy</span>:
+As <span class="font-tt">x</span> is a subtype of <span class="font-tt">xy</span>, we can convert a value of type <span class="font-tt">x</span>
+to a value of type <span class="font-tt">xy</span>:
 
 
 </p><div class="caml-example toplevel">
@@ -377,7 +378,7 @@ to a value of type <span class="c003">xy</span>:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> x:x = `X;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> x:x = `X;;</div>
 
 
 
@@ -386,7 +387,7 @@ to a value of type <span class="c003">xy</span>:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> x' = ( x :&gt; xy);;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> x' = ( x :&gt; xy);;</div>
 
 
 
@@ -395,8 +396,8 @@ to a value of type <span class="c003">xy</span>:
 </div><p>
 
 
-Similarly, if we have a value of type <span class="c003">x list</span>, we can convert it to a value
-of type <span class="c003">xy list</span>, since we could convert each element one by one:
+Similarly, if we have a value of type <span class="font-tt">x list</span>, we can convert it to a value
+of type <span class="font-tt">xy list</span>, since we could convert each element one by one:
 
 
 </p><div class="caml-example toplevel">
@@ -405,7 +406,7 @@ of type <span class="c003">xy list</span>, since we could convert each element o
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> l:x list = [`X; `X];;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> l:x list = [`X; `X];;</div>
 
 
 
@@ -414,7 +415,7 @@ of type <span class="c003">xy list</span>, since we could convert each element o
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> l' = ( l :&gt; xy list);;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> l' = ( l :&gt; xy list);;</div>
 
 
 
@@ -423,9 +424,9 @@ of type <span class="c003">xy list</span>, since we could convert each element o
 </div><p>
 
 
-In other words, <span class="c003">x :&gt; xy</span> implies that <span class="c003">x list :&gt; xy list</span>, therefore
-the type constructor <span class="c003">'a list</span> is covariant (it preserves subtyping)
-in its parameter <span class="c003">'a</span>.</p><p>Contrarily, if we have a function that can handle values of type <span class="c003">xy</span>
+In other words, <span class="font-tt">x :&gt; xy</span> implies that <span class="font-tt">x list :&gt; xy list</span>, therefore
+the type constructor <span class="font-tt">'a list</span> is covariant (it preserves subtyping)
+in its parameter <span class="font-tt">'a</span>.</p><p>Contrarily, if we have a function that can handle values of type <span class="font-tt">xy</span>
 
 
 </p><div class="caml-example toplevel">
@@ -434,7 +435,7 @@ in its parameter <span class="c003">'a</span>.</p><p>Contrarily, if we have a fu
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> f: xy -&gt; unit = <span class="ocamlkeyword">function</span>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> f: xy -&gt; unit = <span class="ocamlkeyword">function</span>
    | `X -&gt; ()
    | `Y -&gt; ();;</div>
 
@@ -445,7 +446,7 @@ in its parameter <span class="c003">'a</span>.</p><p>Contrarily, if we have a fu
 </div><p>
 
 
-it can also handle values of type <span class="c003">x</span>:
+it can also handle values of type <span class="font-tt">x</span>:
 
 
 </p><div class="caml-example toplevel">
@@ -454,7 +455,7 @@ it can also handle values of type <span class="c003">x</span>:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> f' = (f :&gt; x -&gt; unit);;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> f' = (f :&gt; x -&gt; unit);;</div>
 
 
 
@@ -463,7 +464,7 @@ it can also handle values of type <span class="c003">x</span>:
 </div><p>
 
 
-Note that we can rewrite the type of <span class="c003">f</span> and <span class="c003">f'</span> as
+Note that we can rewrite the type of <span class="font-tt">f</span> and <span class="font-tt">f'</span> as
 
 
 </p><div class="caml-example toplevel">
@@ -472,7 +473,7 @@ Note that we can rewrite the type of <span class="c003">f</span> and <span class
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">type</span> 'a proc = 'a -&gt; unit
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">type</span> 'a proc = 'a -&gt; unit
    <span class="ocamlkeyword">let</span> f' = (f: xy proc :&gt; x proc);;</div>
 
 
@@ -483,11 +484,11 @@ Note that we can rewrite the type of <span class="c003">f</span> and <span class
 </div><p>
 
 
-In this case, we have <span class="c003">x :&gt; xy</span> implies <span class="c003">xy proc :&gt; x proc</span>. Notice
-that the second subtyping relation reverse the order of <span class="c003">x</span> and <span class="c003">xy</span>:
-the type constructor <span class="c003">'a proc</span> is contravariant in its parameter <span class="c003">'a</span>.
-More generally, the function type constructor <span class="c003">'a -&gt; 'b</span> is covariant in
-its return type <span class="c003">'b</span> and contravariant in its argument type <span class="c003">'a</span>.</p><p>A type constructor can also be invariant in some of its type parameters,
+In this case, we have <span class="font-tt">x :&gt; xy</span> implies <span class="font-tt">xy proc :&gt; x proc</span>. Notice
+that the second subtyping relation reverse the order of <span class="font-tt">x</span> and <span class="font-tt">xy</span>:
+the type constructor <span class="font-tt">'a proc</span> is contravariant in its parameter <span class="font-tt">'a</span>.
+More generally, the function type constructor <span class="font-tt">'a -&gt; 'b</span> is covariant in
+its return type <span class="font-tt">'b</span> and contravariant in its argument type <span class="font-tt">'a</span>.</p><p>A type constructor can also be invariant in some of its type parameters,
 neither covariant nor contravariant. A typical example is a reference:
 
 
@@ -497,7 +498,7 @@ neither covariant nor contravariant. A typical example is a reference:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> x: x <span class="ocamlkeyword">ref</span> = <span class="ocamlkeyword">ref</span> `X;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> x: x <span class="ocamlkeyword">ref</span> = <span class="ocamlkeyword">ref</span> `X;;</div>
 
 
 
@@ -506,15 +507,15 @@ neither covariant nor contravariant. A typical example is a reference:
 </div><p>
 
 
-If we were able to coerce <span class="c003">x</span> to the type <span class="c003">xy ref</span> as a variable <span class="c003">xy</span>,
-we could use <span class="c003">xy</span> to store the value <span class="c003">`Y</span> inside the reference and then use
-the <span class="c003">x</span> value to read this content as a value of type <span class="c003">x</span>,
+If we were able to coerce <span class="font-tt">x</span> to the type <span class="font-tt">xy ref</span> as a variable <span class="font-tt">xy</span>,
+we could use <span class="font-tt">xy</span> to store the value <span class="font-tt">`Y</span> inside the reference and then use
+the <span class="font-tt">x</span> value to read this content as a value of type <span class="font-tt">x</span>,
 which would break the type system.</p><p>More generally, as soon as a type variable appears in a position describing
 mutable state it becomes invariant. As a corollary, covariant variables will
 never denote mutable locations and can be safely generalized.
 For a better description, interested readers can consult the original
 article by Jacques Garrigue on
-<a href="http://www.math.nagoya-u.ac.jp/~garrigue/papers/morepoly-long.pdf"><span class="c003">http://www.math.nagoya-u.ac.jp/~garrigue/papers/morepoly-long.pdf</span></a></p><p>Together, the relaxed value restriction and type parameter covariance
+<a href="http://www.math.nagoya-u.ac.jp/~garrigue/papers/morepoly-long.pdf"><span class="font-tt">http://www.math.nagoya-u.ac.jp/~garrigue/papers/morepoly-long.pdf</span></a></p><p>Together, the relaxed value restriction and type parameter covariance
 help to avoid eta-expansion in many situations.</p>
 <h3 class="subsection" id="ss:variance:abstract-data-types"><a class="section-anchor" href="#ss:variance:abstract-data-types" aria-hidden="true">﻿</a>5.1.5 Abstract data types</h3>
 <p>
@@ -531,7 +532,7 @@ module type collection as:
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">module</span> <span class="ocamlkeyword">type</span> COLLECTION = <span class="ocamlkeyword">sig</span>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">module</span> <span class="ocamlkeyword">type</span> COLLECTION = <span class="ocamlkeyword">sig</span>
    <span class="ocamlkeyword">type</span> 'a t
    <span class="ocamlkeyword">val</span> empty: unit -&gt; 'a t
  <span class="ocamlkeyword">end</span>
@@ -550,28 +551,28 @@ module type collection as:
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">module</span> List2: COLLECTION = Implementation;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">module</span> List2: COLLECTION = Implementation;;</div>
 
 
 
 <div class="pre caml-output ok"><span class="ocamlkeyword">module</span> List2 : COLLECTION</div></div>
 
-</div><p>In this situation, when coercing the module <span class="c003">List2</span> to the module type
-<span class="c003">COLLECTION</span>, the type checker forgets that <span class="c003">'a List2.t</span> was covariant
-in <span class="c003">'a</span>. Consequently, the relaxed value restriction does not apply anymore:</p><div class="caml-example toplevel">
+</div><p>In this situation, when coercing the module <span class="font-tt">List2</span> to the module type
+<span class="font-tt">COLLECTION</span>, the type checker forgets that <span class="font-tt">'a List2.t</span> was covariant
+in <span class="font-tt">'a</span>. Consequently, the relaxed value restriction does not apply anymore:</p><div class="caml-example toplevel">
 
 <div class="ocaml">
 
 
 
-<div class="pre caml-input">   List2.empty ();;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   List2.empty ();;</div>
 
 
 
 <div class="pre caml-output ok">- : '_weak5 List2.t = &lt;abstr&gt;</div></div>
 
 </div><p>To keep the relaxed value restriction, we need to declare the abstract type
-<span class="c003">'a COLLECTION.t</span> as covariant in <span class="c003">'a</span>:
+<span class="font-tt">'a COLLECTION.t</span> as covariant in <span class="font-tt">'a</span>:
 
 
 </p><div class="caml-example toplevel">
@@ -580,7 +581,7 @@ in <span class="c003">'a</span>. Consequently, the relaxed value restriction doe
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">module</span> <span class="ocamlkeyword">type</span> COLLECTION = <span class="ocamlkeyword">sig</span>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">module</span> <span class="ocamlkeyword">type</span> COLLECTION = <span class="ocamlkeyword">sig</span>
    <span class="ocamlkeyword">type</span> +'a t
    <span class="ocamlkeyword">val</span> empty: unit -&gt; 'a t
  <span class="ocamlkeyword">end</span>
@@ -598,7 +599,7 @@ in <span class="c003">'a</span>. Consequently, the relaxed value restriction doe
 
 
 
-<div class="pre caml-input">   List2.empty ();;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   List2.empty ();;</div>
 
 
 
@@ -621,7 +622,7 @@ instance, we can look at arbitrarily nested list defined as:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">type</span> 'a regular_nested = List <span class="ocamlkeyword">of</span> 'a list | Nested <span class="ocamlkeyword">of</span> 'a regular_nested list
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">type</span> 'a regular_nested = List <span class="ocamlkeyword">of</span> 'a list | Nested <span class="ocamlkeyword">of</span> 'a regular_nested list
    <span class="ocamlkeyword">let</span> l = Nested[ List [1]; Nested [List[2;3]]; Nested[Nested[]] ];;</div>
 
 
@@ -633,9 +634,9 @@ instance, we can look at arbitrarily nested list defined as:
 </div><p>
 
 
-Note that the type constructor <span class="c003">regular_nested</span> always appears as
-<span class="c003">'a regular_nested</span> in the definition above, with the same parameter
-<span class="c003">'a</span>. Equipped with this type, one can compute a maximal depth with
+Note that the type constructor <span class="font-tt">regular_nested</span> always appears as
+<span class="font-tt">'a regular_nested</span> in the definition above, with the same parameter
+<span class="font-tt">'a</span>. Equipped with this type, one can compute a maximal depth with
 a classic recursive function
 
 
@@ -645,7 +646,7 @@ a classic recursive function
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> <span class="ocamlkeyword">rec</span> maximal_depth = <span class="ocamlkeyword">function</span>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> <span class="ocamlkeyword">rec</span> maximal_depth = <span class="ocamlkeyword">function</span>
    | List _ -&gt; 1
    | Nested [] -&gt; 0
    | Nested (a::q) -&gt; 1 + max (maximal_depth a) (maximal_depth (Nested q));;</div>
@@ -666,7 +667,7 @@ that ensures that all lists are nested at the same depth:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">type</span> 'a nested = List <span class="ocamlkeyword">of</span> 'a list | Nested <span class="ocamlkeyword">of</span> 'a list nested;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">type</span> 'a nested = List <span class="ocamlkeyword">of</span> 'a list | Nested <span class="ocamlkeyword">of</span> 'a list nested;;</div>
 
 
 
@@ -675,10 +676,10 @@ that ensures that all lists are nested at the same depth:
 </div><p>
 
 
-Intuitively, a value of type <span class="c003">'a nested</span> is a list of list …of list of
-elements <span class="c003">a</span> with <span class="c003">k</span> nested list. We can then adapt the <span class="c003">maximal_depth</span>
-function defined on <span class="c003">regular_depth</span> into a <span class="c003">depth</span> function that computes this
-<span class="c003">k</span>. As a first try, we may define
+Intuitively, a value of type <span class="font-tt">'a nested</span> is a list of list …of list of
+elements <span class="font-tt">a</span> with <span class="font-tt">k</span> nested list. We can then adapt the <span class="font-tt">maximal_depth</span>
+function defined on <span class="font-tt">regular_depth</span> into a <span class="font-tt">depth</span> function that computes this
+<span class="font-tt">k</span>. As a first try, we may define
 
 
 </p><div class="caml-example toplevel">
@@ -687,7 +688,7 @@ function defined on <span class="c003">regular_depth</span> into a <span class="
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> <span class="ocamlkeyword">rec</span> depth = <span class="ocamlkeyword">function</span>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> <span class="ocamlkeyword">rec</span> depth = <span class="ocamlkeyword">function</span>
    | List _ -&gt; 1
    | Nested n -&gt; 1 + depth <span class="ocamlhighlight">n</span>;;</div>
 
@@ -700,25 +701,25 @@ function defined on <span class="c003">regular_depth</span> into a <span class="
 </div><p>
 
 
-The type error here comes from the fact that during the definition of <span class="c003">depth</span>,
-the type checker first assigns to <span class="c003">depth</span> the type <span class="c003">'a -&gt; 'b </span>.
-When typing the pattern matching, <span class="c003">'a -&gt; 'b</span> becomes <span class="c003">'a nested -&gt; 'b</span>, then
-<span class="c003">'a nested -&gt; int</span> once the <span class="c003">List</span> branch is typed.
-However, when typing the application <span class="c003">depth n</span> in the <span class="c003">Nested</span> branch,
-the type checker encounters a problem: <span class="c003">depth n</span> is applied to
-<span class="c003">'a list nested</span>, it must therefore have the type
-<span class="c003">'a list nested -&gt; 'b</span>. Unifying this constraint with the previous one
-leads to the impossible constraint <span class="c003">'a list nested = 'a nested</span>.
-In other words, within its definition, the recursive function <span class="c003">depth</span> is
-applied to values of type <span class="c003">'a t</span> with different types <span class="c003">'a</span> due to the
-non-regularity of the type constructor <span class="c003">nested</span>. This creates a problem because
-the type checker had introduced a new type variable <span class="c003">'a</span> only at the
-<em>definition</em> of the function <span class="c003">depth</span> whereas, here, we need a
-different type variable for every <em>application</em> of the function <span class="c003">depth</span>.</p>
+The type error here comes from the fact that during the definition of <span class="font-tt">depth</span>,
+the type checker first assigns to <span class="font-tt">depth</span> the type <span class="font-tt">'a -&gt; 'b </span>.
+When typing the pattern matching, <span class="font-tt">'a -&gt; 'b</span> becomes <span class="font-tt">'a nested -&gt; 'b</span>, then
+<span class="font-tt">'a nested -&gt; int</span> once the <span class="font-tt">List</span> branch is typed.
+However, when typing the application <span class="font-tt">depth n</span> in the <span class="font-tt">Nested</span> branch,
+the type checker encounters a problem: <span class="font-tt">depth n</span> is applied to
+<span class="font-tt">'a list nested</span>, it must therefore have the type
+<span class="font-tt">'a list nested -&gt; 'b</span>. Unifying this constraint with the previous one
+leads to the impossible constraint <span class="font-tt">'a list nested = 'a nested</span>.
+In other words, within its definition, the recursive function <span class="font-tt">depth</span> is
+applied to values of type <span class="font-tt">'a t</span> with different types <span class="font-tt">'a</span> due to the
+non-regularity of the type constructor <span class="font-tt">nested</span>. This creates a problem because
+the type checker had introduced a new type variable <span class="font-tt">'a</span> only at the
+<em>definition</em> of the function <span class="font-tt">depth</span> whereas, here, we need a
+different type variable for every <em>application</em> of the function <span class="font-tt">depth</span>.</p>
 <h3 class="subsection" id="ss:explicit-polymorphism"><a class="section-anchor" href="#ss:explicit-polymorphism" aria-hidden="true">﻿</a>5.2.1 Explicitly polymorphic annotations</h3>
 <p>
 The solution of this conundrum is to use an explicitly polymorphic type
-annotation for the type <span class="c003">'a</span>:
+annotation for the type <span class="font-tt">'a</span>:
 
 
 </p><div class="caml-example toplevel">
@@ -727,7 +728,7 @@ annotation for the type <span class="c003">'a</span>:
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> <span class="ocamlkeyword">rec</span> depth: 'a. 'a nested -&gt; int = <span class="ocamlkeyword">function</span>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> <span class="ocamlkeyword">rec</span> depth: 'a. 'a nested -&gt; int = <span class="ocamlkeyword">function</span>
    | List _ -&gt; 1
    | Nested n -&gt; 1 + depth n;;</div>
 
@@ -738,7 +739,7 @@ annotation for the type <span class="c003">'a</span>:
 
 
 
-<div class="pre caml-input"> depth ( Nested(List [ [7]; [8] ]) );;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> depth ( Nested(List [ [7]; [8] ]) );;</div>
 
 
 
@@ -747,16 +748,16 @@ annotation for the type <span class="c003">'a</span>:
 </div><p>
 
 
-In the type of <span class="c003">depth</span>, <span class="c003">'a.'a nested -&gt; int</span>, the type variable <span class="c003">'a</span>
-is universally quantified. In other words, <span class="c003">'a.'a nested -&gt; int</span> reads as
-“for all type <span class="c003">'a</span>, <span class="c003">depth</span> maps <span class="c003">'a nested</span> values to integers”.
-Whereas the standard type <span class="c003">'a nested -&gt; int</span> can be interpreted
-as “let be a type variable <span class="c003">'a</span>, then <span class="c003">depth</span> maps <span class="c003">'a nested</span> values
+In the type of <span class="font-tt">depth</span>, <span class="font-tt">'a.'a nested -&gt; int</span>, the type variable <span class="font-tt">'a</span>
+is universally quantified. In other words, <span class="font-tt">'a.'a nested -&gt; int</span> reads as
+“for all type <span class="font-tt">'a</span>, <span class="font-tt">depth</span> maps <span class="font-tt">'a nested</span> values to integers”.
+Whereas the standard type <span class="font-tt">'a nested -&gt; int</span> can be interpreted
+as “let be a type variable <span class="font-tt">'a</span>, then <span class="font-tt">depth</span> maps <span class="font-tt">'a nested</span> values
 to integers”. There are two major differences with these two type
 expressions. First, the explicit polymorphic annotation indicates to the
 type checker that it needs to introduce a new type variable every times
-the function <span class="c003">depth</span> is applied. This solves our problem with the definition
-of the function <span class="c003">depth</span>.</p><p>Second, it also notifies the type checker that the type of the function should
+the function <span class="font-tt">depth</span> is applied. This solves our problem with the definition
+of the function <span class="font-tt">depth</span>.</p><p>Second, it also notifies the type checker that the type of the function should
 be polymorphic. Indeed, without explicit polymorphic type annotation, the
 following type annotation is perfectly valid
 
@@ -767,7 +768,7 @@ following type annotation is perfectly valid
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> sum: 'a -&gt; 'b -&gt; 'c = <span class="ocamlkeyword">fun</span> x y -&gt; x + y;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> sum: 'a -&gt; 'b -&gt; 'c = <span class="ocamlkeyword">fun</span> x y -&gt; x + y;;</div>
 
 
 
@@ -776,7 +777,7 @@ following type annotation is perfectly valid
 </div><p>
 
 
-since <span class="c003">'a</span>,<span class="c003">'b</span> and <span class="c003">'c</span> denote type variables that may or may not be
+since <span class="font-tt">'a</span>,<span class="font-tt">'b</span> and <span class="font-tt">'c</span> denote type variables that may or may not be
 polymorphic. Whereas, it is an error to unify an explicitly polymorphic type
 with a non-polymorphic type:
 
@@ -787,7 +788,7 @@ with a non-polymorphic type:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> sum: 'a 'b 'c. 'a -&gt; 'b -&gt; 'c = <span class="ocamlhighlight">fun x y -&gt; x + y</span>;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> sum: 'a 'b 'c. 'a -&gt; 'b -&gt; 'c = <span class="ocamlhighlight">fun x y -&gt; x + y</span>;;</div>
 
 
 
@@ -795,7 +796,7 @@ with a non-polymorphic type:
          'a 'b 'c. 'a -&gt; 'b -&gt; 'c</div></div>
 
 </div><p>An important remark here is that it is not needed to explicit fully
-the type of <span class="c003">depth</span>: it is sufficient to add annotations only for the
+the type of <span class="font-tt">depth</span>: it is sufficient to add annotations only for the
 universally quantified type variables:
 
 
@@ -805,7 +806,7 @@ universally quantified type variables:
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> <span class="ocamlkeyword">rec</span> depth: 'a. 'a nested -&gt; _ = <span class="ocamlkeyword">function</span>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> <span class="ocamlkeyword">rec</span> depth: 'a. 'a nested -&gt; _ = <span class="ocamlkeyword">function</span>
    | List _ -&gt; 1
    | Nested n -&gt; 1 + depth n;;</div>
 
@@ -816,7 +817,7 @@ universally quantified type variables:
 
 
 
-<div class="pre caml-input"> depth ( Nested(List [ [7]; [8] ]) );;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> depth ( Nested(List [ [7]; [8] ]) );;</div>
 
 
 
@@ -838,7 +839,7 @@ lists:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> len nested =
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> len nested =
      <span class="ocamlkeyword">let</span> map_and_sum f = List.fold_left (<span class="ocamlkeyword">fun</span> acc x -&gt; acc + f x) 0 <span class="ocamlkeyword">in</span>
      <span class="ocamlkeyword">let</span> <span class="ocamlkeyword">rec</span> len: 'a. ('a list -&gt; int ) -&gt; 'a nested -&gt; int =
      <span class="ocamlkeyword">fun</span> nested_len n -&gt;
@@ -855,7 +856,7 @@ lists:
 
 
 
-<div class="pre caml-input"> len (Nested(Nested(List [ [ [1;2]; [3] ]; [ []; [4]; [5;6;7]]; [[]] ])));;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> len (Nested(Nested(List [ [ [1;2]; [3] ]; [ []; [4]; [5;6;7]]; [[]] ])));;</div>
 
 
 
@@ -872,7 +873,7 @@ list lengths of the nested list:
 
 
 
-<div class="pre caml-input"> <span class="ocamlkeyword">let</span> shape n =
+<div class="pre caml-input"><span class="ocamlprompt">#</span> <span class="ocamlkeyword">let</span> shape n =
    <span class="ocamlkeyword">let</span> <span class="ocamlkeyword">rec</span> shape: 'a 'b. ('a nested -&gt; int nested) -&gt;
      ('b list list -&gt; 'a list) -&gt; 'b nested -&gt; int nested
      = <span class="ocamlkeyword">fun</span> nest nested_shape -&gt;
@@ -893,7 +894,7 @@ list lengths of the nested list:
 
 
 
-<div class="pre caml-input"> shape (Nested(Nested(List [ [ [1;2]; [3] ]; [ []; [4]; [5;6;7]]; [[]] ])));;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span> shape (Nested(Nested(List [ [ [1;2]; [3] ]; [ []; [4]; [5;6;7]]; [[]] ])));;</div>
 
 
 
@@ -914,7 +915,7 @@ depth or length of two nested lists:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> average_depth x y = (depth x + depth y) / 2;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> average_depth x y = (depth x + depth y) / 2;;</div>
 
 
 
@@ -923,7 +924,7 @@ depth or length of two nested lists:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> average_len x y = (len x + len y) / 2;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> average_len x y = (len x + len y) / 2;;</div>
 
 
 
@@ -932,7 +933,7 @@ depth or length of two nested lists:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> one = average_len (List [2]) (List [[]]);;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> one = average_len (List [2]) (List [[]]);;</div>
 
 
 
@@ -950,7 +951,7 @@ It would be natural to factorize these two definitions as:
 
 
 
-<div class="pre caml-input">     <span class="ocamlkeyword">let</span> average f x y = (f x + f y) / 2;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>     <span class="ocamlkeyword">let</span> average f x y = (f x + f y) / 2;;</div>
 
 
 
@@ -959,8 +960,8 @@ It would be natural to factorize these two definitions as:
 </div><p>
 
 
-However, the type of <span class="c003">average len</span> is less generic than the type of
-<span class="c003">average_len</span>, since it requires the type of the first and second argument to
+However, the type of <span class="font-tt">average len</span> is less generic than the type of
+<span class="font-tt">average_len</span>, since it requires the type of the first and second argument to
 be the same:
 
 
@@ -970,7 +971,7 @@ be the same:
 
 
 
-<div class="pre caml-input">   average_len (List [2]) (List [[]]);;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   average_len (List [2]) (List [[]]);;</div>
 
 
 
@@ -979,7 +980,7 @@ be the same:
 
 
 
-<div class="pre caml-input">   average len (List [2]) (List [<span class="ocamlhighlight">[]</span>]);;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   average len (List [2]) (List [<span class="ocamlhighlight">[]</span>]);;</div>
 
 
 
@@ -987,17 +988,17 @@ be the same:
        but an expression was expected of type int</div></div>
 
 </div><p>As previously with polymorphic recursion, the problem stems from the fact that
-type variables are introduced only at the start of the <span class="c003">let</span> definitions. When
-we compute both <span class="c003">f x</span> and <span class="c003">f y</span>, the type of <span class="c003">x</span> and <span class="c003">y</span> are unified together.
+type variables are introduced only at the start of the <span class="font-tt">let</span> definitions. When
+we compute both <span class="font-tt">f x</span> and <span class="font-tt">f y</span>, the type of <span class="font-tt">x</span> and <span class="font-tt">y</span> are unified together.
 To avoid this unification, we need to indicate to the type checker
 that f is polymorphic in its first argument. In some sense, we would want
-<span class="c003">average</span> to have type
+<span class="font-tt">average</span> to have type
 </p><pre>val average: ('a. 'a nested -&gt; int) -&gt; 'a nested -&gt; 'b nested -&gt; int
-</pre><p>Note that this syntax is not valid within OCaml: <span class="c003">average</span> has an universally
-quantified type <span class="c003">'a</span> inside the type of one of its argument whereas for
+</pre><p>Note that this syntax is not valid within OCaml: <span class="font-tt">average</span> has an universally
+quantified type <span class="font-tt">'a</span> inside the type of one of its argument whereas for
 polymorphic recursion the universally quantified type was introduced before
 the rest of the type. This position of the universally quantified type means
-that <span class="c003">average</span> is a second-rank polymorphic function. This kind of higher-rank
+that <span class="font-tt">average</span> is a second-rank polymorphic function. This kind of higher-rank
 functions is not directly supported by OCaml: type inference for second-rank
 polymorphic function and beyond is undecidable; therefore using this kind of
 higher-rank functions requires to handle manually these universally quantified
@@ -1011,7 +1012,7 @@ quantified types: universally quantified record fields,
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">type</span> 'a nested_reduction = { f:'elt. 'elt nested -&gt; 'a };;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">type</span> 'a nested_reduction = { f:'elt. 'elt nested -&gt; 'a };;</div>
 
 
 
@@ -1020,7 +1021,7 @@ quantified types: universally quantified record fields,
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> boxed_len = { f = len };;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> boxed_len = { f = len };;</div>
 
 
 
@@ -1038,7 +1039,7 @@ and universally quantified object methods:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> obj_len = <span class="ocamlkeyword">object</span> <span class="ocamlkeyword">method</span> f:'a. 'a nested -&gt; 'b = len <span class="ocamlkeyword">end</span>;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> obj_len = <span class="ocamlkeyword">object</span> <span class="ocamlkeyword">method</span> f:'a. 'a nested -&gt; 'b = len <span class="ocamlkeyword">end</span>;;</div>
 
 
 
@@ -1056,7 +1057,7 @@ To solve our problem, we can therefore use either the record solution:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> average nsm x y = (nsm.f x + nsm.f y) / 2 ;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> average nsm x y = (nsm.f x + nsm.f y) / 2 ;;</div>
 
 
 
@@ -1074,7 +1075,7 @@ or the object one:
 
 
 
-<div class="pre caml-input">   <span class="ocamlkeyword">let</span> average (obj:&lt;f:'a. 'a nested -&gt; _ &gt; ) x y = (obj#f x + obj#f y) / 2 ;;</div>
+<div class="pre caml-input"><span class="ocamlprompt">#</span>   <span class="ocamlkeyword">let</span> average (obj:&lt;f:'a. 'a nested -&gt; _ &gt; ) x y = (obj#f x + obj#f y) / 2 ;;</div>
 
 
 
@@ -1082,9 +1083,10 @@ or the object one:
   &lt;<span class="ocamlkeyword">fun</span>&gt;</div></div>
 
 </div>
-<hr>
-<a href="lablexamples.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="advexamples.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="lablexamples.html">« Labels and variants</a><a class="next" href="advexamples.html">Advanced examples with classes and modules »</a></div></section></div></body></html>

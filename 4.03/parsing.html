@@ -1,47 +1,53 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+
 <meta name="generator" content="hevea 2.18">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>The compiler front-end</title>
-</head>
-<body>
-<a href="stdlib.html"><img src="previous_motif.gif" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.gif" alt="Up"></a>
-<a href="libunix.html"><img src="next_motif.gif" alt="Next"></a>
-<hr>
-<h1 class="chapter" id="sec518">Chapter&#XA0;23&#XA0;&#XA0;The compiler front-end</h1>
+<title>OCaml - The compiler front-end</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.03</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">The compiler front-end</a></li><li class="li-links">
+<a href="api/Ast_helper.html">Module <span class="font-tt">Ast_helper</span>: helper functions for AST construction</a>
+</li><li class="li-links"><a href="api/Ast_mapper.html">Module <span class="font-tt">Ast_mapper</span>: -ppx rewriter interface</a>
+</li><li class="li-links"><a href="api/Asttypes.html">Module <span class="font-tt">Asttypes</span>: auxiliary types used by Parsetree</a>
+</li><li class="li-links"><a href="api/Location.html">Module <span class="font-tt">Location</span>: source code locations</a>
+</li><li class="li-links"><a href="api/Longident.html">Module <span class="font-tt">Longident</span>: long identifiers</a>
+</li><li class="li-links"><a href="api/Parse.html">Module <span class="font-tt">Parse</span>: OCaml syntax parsing</a>
+</li><li class="li-links"><a href="api/Parsetree.html">Module <span class="font-tt">Parsetree</span>: OCaml syntax tree</a>
+</li><li class="li-links"><a href="api/Pprintast.html">Module <span class="font-tt">Pprintast</span>: OCaml syntax printing</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter" id="sec518">Chapter&nbsp;23&nbsp;&nbsp;The compiler front-end</h1>
 <p> <a id="c:parsinglib"></a></p><p>This chapter describes the OCaml front-end, which declares the abstract
 syntax tree used by the compiler, provides a way to parse, print
 and pretty-print OCaml code, and ultimately allows to write abstract
-syntax tree preprocessors invoked via the <span class="c006">-ppx</span> flag (see chapters&#XA0;<a href="comp.html#c%3Acamlc">8</a>
-and&#XA0;<a href="native.html#c%3Anativecomp">11</a>).</p><p>It is important to note that the exported front-end interface follows the evolution of the OCaml language and implementation, and thus does not provide <span class="c016">any</span> backwards compatibility guarantees.</p><p>The front-end is a part of <span class="c006">compiler-libs</span> library.
-Programs that use the <span class="c006">compiler-libs</span> library should be built as follows:
-</p><pre>
-        ocamlfind ocamlc <span class="c012">other options</span> -package compiler-libs.common <span class="c012">other files</span>
-        ocamlfind ocamlopt <span class="c012">other options</span> -package compiler-libs.common <span class="c012">other files</span>
+syntax tree preprocessors invoked via the <span class="font-tt">-ppx</span> flag (see chapters&nbsp;<a href="comp.html#c%3Acamlc">8</a>
+and&nbsp;<a href="native.html#c%3Anativecomp">11</a>).</p><p>It is important to note that the exported front-end interface follows the evolution of the OCaml language and implementation, and thus does not provide <span class="font-bold">any</span> backwards compatibility guarantees.</p><p>The front-end is a part of <span class="font-tt">compiler-libs</span> library.
+Programs that use the <span class="font-tt">compiler-libs</span> library should be built as follows:
+</p><pre>        ocamlfind ocamlc <span class="font-it">other options</span> -package compiler-libs.common <span class="font-it">other files</span>
+        ocamlfind ocamlopt <span class="font-it">other options</span> -package compiler-libs.common <span class="font-it">other files</span>
 </pre><p>
-Use of the <span class="c006">ocamlfind</span> utility is recommended. However, if this is not possible, an alternative method may be used:
-</p><pre>
-        ocamlc <span class="c012">other options</span> -I +compiler-libs ocamlcommon.cma <span class="c012">other files</span>
-        ocamlopt <span class="c012">other options</span> -I +compiler-libs ocamlcommon.cmxa <span class="c012">other files</span>
+Use of the <span class="font-tt">ocamlfind</span> utility is recommended. However, if this is not possible, an alternative method may be used:
+</p><pre>        ocamlc <span class="font-it">other options</span> -I +compiler-libs ocamlcommon.cma <span class="font-it">other files</span>
+        ocamlopt <span class="font-it">other options</span> -I +compiler-libs ocamlcommon.cmxa <span class="font-it">other files</span>
 </pre><p>
-For interactive use of the <span class="c006">compiler-libs</span> library, start <span class="c006">ocaml</span> and
+For interactive use of the <span class="font-tt">compiler-libs</span> library, start <span class="font-tt">ocaml</span> and
 type<br>
-<span class="c006">#load "compiler-libs/ocamlcommon.cma";;</span>.</p><ul class="ftoc2"><li class="li-links">
-<a href="libref/Ast_helper.html">Module <span class="c006">Ast_helper</span>: helper functions for AST construction</a>
-</li><li class="li-links"><a href="libref/Ast_mapper.html">Module <span class="c006">Ast_mapper</span>: -ppx rewriter interface</a>
-</li><li class="li-links"><a href="libref/Asttypes.html">Module <span class="c006">Asttypes</span>: auxiliary types used by Parsetree</a>
-</li><li class="li-links"><a href="libref/Location.html">Module <span class="c006">Location</span>: source code locations</a>
-</li><li class="li-links"><a href="libref/Longident.html">Module <span class="c006">Longident</span>: long identifiers</a>
-</li><li class="li-links"><a href="libref/Parse.html">Module <span class="c006">Parse</span>: OCaml syntax parsing</a>
-</li><li class="li-links"><a href="libref/Parsetree.html">Module <span class="c006">Parsetree</span>: OCaml syntax tree</a>
-</li><li class="li-links"><a href="libref/Pprintast.html">Module <span class="c006">Pprintast</span>: OCaml syntax printing</a>
+<span class="font-tt">#load "compiler-libs/ocamlcommon.cma";;</span>.</p><ul class="ftoc2"><li class="li-links">
+<a href="api/Ast_helper.html">Module <span class="font-tt">Ast_helper</span>: helper functions for AST construction</a>
+</li><li class="li-links"><a href="api/Ast_mapper.html">Module <span class="font-tt">Ast_mapper</span>: -ppx rewriter interface</a>
+</li><li class="li-links"><a href="api/Asttypes.html">Module <span class="font-tt">Asttypes</span>: auxiliary types used by Parsetree</a>
+</li><li class="li-links"><a href="api/Location.html">Module <span class="font-tt">Location</span>: source code locations</a>
+</li><li class="li-links"><a href="api/Longident.html">Module <span class="font-tt">Longident</span>: long identifiers</a>
+</li><li class="li-links"><a href="api/Parse.html">Module <span class="font-tt">Parse</span>: OCaml syntax parsing</a>
+</li><li class="li-links"><a href="api/Parsetree.html">Module <span class="font-tt">Parsetree</span>: OCaml syntax tree</a>
+</li><li class="li-links"><a href="api/Pprintast.html">Module <span class="font-tt">Pprintast</span>: OCaml syntax printing</a>
 </li></ul>
-<hr>
-<a href="stdlib.html"><img src="previous_motif.gif" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.gif" alt="Up"></a>
-<a href="libunix.html"><img src="next_motif.gif" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="stdlib.html">« library</a><a class="next" href="libunix.html">library: Unix system calls »</a></div></section></div></body></html>

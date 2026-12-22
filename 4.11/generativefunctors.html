@@ -1,66 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.35">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>8.15 Generative functors</title>
-</head>
-<body>
-<a href="extensiblevariants.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="extensionsyntax.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
-<h2 class="section" id="s:generative-functors"><a class="section-anchor" href="#s:generative-functors" aria-hidden="true">﻿</a>8.15 Generative functors</h2>
-<p>(Introduced in OCaml 4.02)</p><div class="syntax"><table class="display dcenter"><tr class="c019"><td class="dcell"><table class="c001 cellpading0"><tr><td class="c018">
-<a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a></td><td class="c015">::=</td><td class="c017">
+<title>OCaml - 8.15 Generative functors</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>The OCaml language</nav><ul id="part-menu"><li><a href="language.html">The OCaml language</a></li><li><a href="extn.html">Language extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.11</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">8.15 Generative functors</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h2 class="section" id="s:generative-functors"><a class="section-anchor" href="#s:generative-functors" aria-hidden="true"></a>8.15 Generative functors</h2>
+<p>(Introduced in OCaml 4.02)</p><div class="syntax"><table class="display dcenter"><tbody><tr class="hevea-c019"><td class="dcell"><table class="cellpading0 hevea-c001"><tbody><tr><td class="hevea-c018">
+<a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
 ...
  </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">functor</span> <span class="c004">()</span> <span class="c004">-&gt;</span> <a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017"> <span class="syntax-token">functor</span> <span class="syntax-token">()</span> <span class="syntax-token">-&gt;</span> <a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a>
  </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a> <span class="c004">()</span>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017"> <a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a> <span class="syntax-token">()</span>
  </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="modules.html#definition"><span class="c010">definition</span></a></td><td class="c015">::=</td><td class="c017">
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="modules.html#definition"><span class="nonterminal">definition</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
 ...
  </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">module</span> <a class="syntax" href="names.html#module-name"><span class="c010">module-name</span></a>  { <span class="c004">(</span> <a class="syntax" href="names.html#module-name"><span class="c010">module-name</span></a> <span class="c004">:</span>  <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a> <span class="c004">)</span> ∣  <span class="c004">()</span> }
-[ <span class="c004">:</span> <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a> ]  <span class="c004">=</span>  <a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017"> <span class="syntax-token">module</span> <a class="syntax" href="names.html#module-name"><span class="nonterminal">module-name</span></a>  { <span class="syntax-token">(</span> <a class="syntax" href="names.html#module-name"><span class="nonterminal">module-name</span></a> <span class="syntax-token">:</span>  <a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a> <span class="syntax-token">)</span> ∣  <span class="syntax-token">()</span> }
+[ <span class="syntax-token">:</span> <a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a> ]  <span class="syntax-token">=</span>  <a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a>
  </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a></td><td class="c015">::=</td><td class="c017">
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
 ...
  </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">functor</span> <span class="c004">()</span> <span class="c004">-&gt;</span> <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017"> <span class="syntax-token">functor</span> <span class="syntax-token">()</span> <span class="syntax-token">-&gt;</span> <a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>
  </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="modtypes.html#specification"><span class="c010">specification</span></a></td><td class="c015">::=</td><td class="c017">
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="modtypes.html#specification"><span class="nonterminal">specification</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
 ...
  </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">module</span> <a class="syntax" href="names.html#module-name"><span class="c010">module-name</span></a>  { <span class="c004">(</span> <a class="syntax" href="names.html#module-name"><span class="c010">module-name</span></a> <span class="c004">:</span>  <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a> <span class="c004">)</span> ∣  <span class="c004">()</span> }
-<span class="c004">:</span> <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017"> <span class="syntax-token">module</span> <a class="syntax" href="names.html#module-name"><span class="nonterminal">module-name</span></a>  { <span class="syntax-token">(</span> <a class="syntax" href="names.html#module-name"><span class="nonterminal">module-name</span></a> <span class="syntax-token">:</span>  <a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a> <span class="syntax-token">)</span> ∣  <span class="syntax-token">()</span> }
+<span class="syntax-token">:</span> <a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>
  </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-</table></td></tr>
-</table></div><p>A generative functor takes a unit <span class="c003">()</span> argument.
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table></div><p>A generative functor takes a unit <span class="font-tt">()</span> argument.
 In order to use it, one must necessarily apply it to this unit argument,
 ensuring that all type components in the result of the functor behave
 in a generative way, <em>i.e.</em> they are different from types obtained
 by other applications of the same functor.
-This is equivalent to taking an argument of signature <span class="c003">sig end</span>, and always
-applying to <span class="c003">struct end</span>, but not to some defined module (in the
+This is equivalent to taking an argument of signature <span class="font-tt">sig end</span>, and always
+applying to <span class="font-tt">struct end</span>, but not to some defined module (in the
 latter case, applying twice to the same module would return identical
 types).</p><p>As a side-effect of this generativity, one is allowed to unpack
 first-class modules in the body of generative functors.</p>
-<hr>
-<a href="extensiblevariants.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="extensionsyntax.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="extensiblevariants.html">« Extensible variant types</a><a class="next" href="extensionsyntax.html">Extension-only syntax »</a></div></section></div></body></html>

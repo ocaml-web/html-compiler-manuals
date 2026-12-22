@@ -1,0 +1,200 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.09">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - Lexical conventions</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>Caml language</nav><ul id="part-menu"><li><a href="manual008.html">Caml language</a></li><li><a href="manual021.html">extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.10</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Lexical conventions</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+<h2 class="section"><a name="htoc52">6.1</a>&nbsp;&nbsp;Lexical conventions</h2><h4 class="subsubsection">Blanks</h4><p>The following characters are considered as blanks: space, newline,
+horizontal tabulation, carriage return, line feed and form feed. Blanks are
+ignored, but they separate adjacent identifiers, literals and
+keywords that would otherwise be confused as one single identifier,
+literal or keyword.</p><h4 class="subsubsection">Comments</h4><p>Comments are introduced by the two characters <span class="font-tt">(*</span>, with no
+intervening blanks, and terminated by the characters <span class="font-tt">*)</span>, with
+no intervening blanks. Comments are treated as blank characters.
+Comments do not occur inside string or character literals. Nested
+comments are handled correctly.</p><h4 class="subsubsection">Identifiers</h4><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="ident"><span class="nonterminal">ident</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">&nbsp;(<span class="font-it"><a href="#letter"><span class="nonterminal">letter</span></a></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>)&nbsp;{&nbsp;<span class="font-it"><a href="#letter"><span class="nonterminal">letter</span></a></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">'</span></span>&nbsp;}&nbsp;&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="letter"><span class="nonterminal">letter</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">&nbsp;<span class="syntax-token"><span class="font-tt">A</span></span>&nbsp;…&nbsp;<span class="syntax-token"><span class="font-tt">Z</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">a</span></span>&nbsp;…&nbsp;<span class="syntax-token"><span class="font-tt">z</span></span></td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>Identifiers are sequences of letters, digits, <span class="font-tt">_</span> (the underscore
+character), and <span class="font-tt">'</span> (the single quote), starting with a
+letter or an underscore.
+Letters contain at least the 52 lowercase and uppercase
+letters from the ASCII set. The current implementation
+also recognizes as letters all accented characters from the ISO
+8859-1 (“ISO Latin 1”) set. All characters in an identifier are
+meaningful. The current implementation accepts identifiers up to
+16000000 characters in length.</p><h4 class="subsubsection">Integer literals</h4><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="integer-literal"><span class="nonterminal">integer-literal</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+[<span class="syntax-token"><span class="font-tt">-</span></span>]&nbsp;(<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>)&nbsp;{&nbsp;<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>&nbsp;}
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;[<span class="syntax-token"><span class="font-tt">-</span></span>]&nbsp;(<span class="syntax-token"><span class="font-tt">0x</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">0X</span></span>)&nbsp;(<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">A</span></span>…<span class="syntax-token"><span class="font-tt">F</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">a</span></span>…<span class="syntax-token"><span class="font-tt">f</span></span>)
+{&nbsp;<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">A</span></span>…<span class="syntax-token"><span class="font-tt">F</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">a</span></span>…<span class="syntax-token"><span class="font-tt">f</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>&nbsp;}
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;[<span class="syntax-token"><span class="font-tt">-</span></span>]&nbsp;(<span class="syntax-token"><span class="font-tt">0o</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">0O</span></span>)&nbsp;(<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">7</span></span>)&nbsp;{&nbsp;<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">7</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>&nbsp;}
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;[<span class="syntax-token"><span class="font-tt">-</span></span>]&nbsp;(<span class="syntax-token"><span class="font-tt">0b</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">0B</span></span>)&nbsp;(<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">1</span></span>)&nbsp;{&nbsp;<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">1</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>&nbsp;}</td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>An integer literal is a sequence of one or more digits, optionally
+preceded by a minus sign. By default, integer literals are in decimal
+(radix 10). The following prefixes select a different radix:
+</p><div class="center"><table border="1" cellspacing="0" cellpadding="1" width="80%"><tbody><tr><td align="center" nowrap=""><span class="font-bold">Prefix</span></td><td align="center" nowrap=""><span class="font-bold">Radix</span></td></tr>
+<tr><td align="left" nowrap="">
+<span class="font-tt">0x</span>, <span class="font-tt">0X</span></td><td align="left" nowrap="">hexadecimal (radix 16)</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">0o</span>, <span class="font-tt">0O</span></td><td align="left" nowrap="">octal (radix 8)</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">0b</span>, <span class="font-tt">0B</span></td><td align="left" nowrap="">binary (radix 2)</td></tr>
+</tbody></table></div><p>
+(The initial <span class="font-tt">0</span> is the digit zero; the <span class="font-tt">O</span> for octal is the letter O.)
+The interpretation of integer literals that fall outside the range of
+representable integer values is undefined.</p><p>For convenience and readability, underscore characters (<span class="font-tt">_</span>) are accepted
+(and ignored) within integer literals.</p><h4 class="subsubsection">Floating-point literals</h4><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="float-literal"><span class="nonterminal">float-literal</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+[<span class="syntax-token"><span class="font-tt">-</span></span>]&nbsp;(<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>)&nbsp;{&nbsp;<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>&nbsp;}&nbsp;[<span class="syntax-token"><span class="font-tt">.</span></span>&nbsp;{&nbsp;<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>&nbsp;}]
+[(<span class="syntax-token"><span class="font-tt">e</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">E</span></span>)&nbsp;[<span class="syntax-token"><span class="font-tt">+</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">-</span></span>]&nbsp;(<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>)&nbsp;{&nbsp;<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>&nbsp;}]</td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>Floating-point decimals consist in an integer part, a decimal part and
+an exponent part. The integer part is a sequence of one or more
+digits, optionally preceded by a minus sign. The decimal part is a
+decimal point followed by zero, one or more digits.
+The exponent part is the character <span class="font-tt">e</span> or <span class="font-tt">E</span> followed by an
+optional <span class="font-tt">+</span> or <span class="font-tt">-</span> sign, followed by one or more digits.
+The decimal part or the exponent part can be omitted, but not both to
+avoid ambiguity with integer literals.
+The interpretation of floating-point literals that fall outside the
+range of representable floating-point values is undefined.</p><p>For convenience and readability, underscore characters (<span class="font-tt">_</span>) are accepted
+(and ignored) within floating-point literals.</p><h4 class="subsubsection">Character literals</h4><p>
+<a name="s:characterliteral"></a></p><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="char-literal"><span class="nonterminal">char-literal</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">'</span></span>&nbsp;<span class="nonterminal"><span class="font-it">regular-char</span></span>&nbsp;<span class="syntax-token"><span class="font-tt">'</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="syntax-token"><span class="font-tt">'</span></span>&nbsp;<span class="font-it"><a href="#escape-sequence"><span class="nonterminal">escape-sequence</span></a></span>&nbsp;<span class="syntax-token"><span class="font-tt">'</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="escape-sequence"><span class="nonterminal">escape-sequence</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">\</span></span>&nbsp;(<span class="syntax-token"><span class="font-tt">\</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">"</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">'</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">n</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">t</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">b</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">r</span></span>)
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="syntax-token"><span class="font-tt">\</span></span>&nbsp;(<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>)&nbsp;(<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>)&nbsp;(<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>)
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="syntax-token"><span class="font-tt">\x</span></span>&nbsp;(<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">A</span></span>…<span class="syntax-token"><span class="font-tt">F</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">a</span></span>…<span class="syntax-token"><span class="font-tt">f</span></span>)
+(<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">A</span></span>…<span class="syntax-token"><span class="font-tt">F</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">a</span></span>…<span class="syntax-token"><span class="font-tt">f</span></span>)</td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>Character literals are delimited by <span class="font-tt">'</span> (single quote) characters.
+The two single quotes enclose either one character different from
+<span class="font-tt">'</span> and <span class="font-tt">\</span>, or one of the escape sequences below:
+</p><div class="center"><table border="1" cellspacing="0" cellpadding="1" width="80%"><tbody><tr><td align="center" nowrap=""><span class="font-bold">Sequence</span></td><td align="center" nowrap=""><span class="font-bold">Character denoted</span></td></tr>
+<tr><td align="left" nowrap="">
+<span class="font-tt">\\</span></td><td align="left" nowrap="">backslash (<span class="font-tt">\</span>)</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">\"</span></td><td align="left" nowrap="">double quote (<span class="font-tt">"</span>)</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">\'</span></td><td align="left" nowrap="">single quote (<span class="font-tt">'</span>)</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">\n</span></td><td align="left" nowrap="">linefeed (LF)</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">\r</span></td><td align="left" nowrap="">carriage return (CR)</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">\t</span></td><td align="left" nowrap="">horizontal tabulation (TAB)</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">\b</span></td><td align="left" nowrap="">backspace (BS)</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">\</span><span class="font-it">space</span></td><td align="left" nowrap="">space (SPC)</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">\</span><span class="font-it">ddd</span></td><td align="left" nowrap="">the character with ASCII code <span class="font-it">ddd</span> in decimal</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">\x</span><span class="font-it">hh</span></td><td align="left" nowrap="">the character with ASCII code <span class="font-it">hh</span> in hexadecimal</td></tr>
+</tbody></table></div><h4 class="subsubsection">String literals</h4><p>
+<a name="s:stringliteral"></a></p><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="string-literal"><span class="nonterminal">string-literal</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">"</span></span>&nbsp;{&nbsp;<span class="font-it"><a href="#string-character"><span class="nonterminal">string-character</span></a></span>&nbsp;}&nbsp;<span class="syntax-token"><span class="font-tt">"</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="string-character"><span class="nonterminal">string-character</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="nonterminal"><span class="font-it">regular-char-str</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="font-it"><a href="#escape-sequence"><span class="nonterminal">escape-sequence</span></a></span></td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>String literals are delimited by <span class="font-tt">"</span> (double quote) characters.
+The two double quotes enclose a sequence of either characters
+different from <span class="font-tt">"</span> and <span class="font-tt">\</span>, or escape sequences from the
+table given above for character literals.</p><p>To allow splitting long string literals across lines, the sequence
+<span class="font-tt">\</span><span class="font-it">newline</span>&nbsp;<span class="font-it">blanks</span> (a <span class="font-tt">\</span> at end-of-line followed by any
+number of blanks at the beginning of the next line) is ignored inside
+string literals.</p><p>The current implementation places practically no restrictions on the
+length of string literals.</p><h4 class="subsubsection">Naming labels</h4><p>To avoid ambiguities, naming labels cannot just be defined
+syntactically as the sequence of the three tokens <span class="font-tt">~</span>, <span class="font-it"><a href="#ident"><span class="nonterminal">ident</span></a></span> and
+<span class="font-tt">:</span>, and have to be defined at the lexical level.</p><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="label"><span class="nonterminal">label</span></a></span>&nbsp;</td><td align="center" nowrap="">::=</td><td align="left" nowrap="">&nbsp;<span class="syntax-token"><span class="font-tt">~</span></span>&nbsp;(<span class="syntax-token"><span class="font-tt">a</span></span>&nbsp;…&nbsp;<span class="syntax-token"><span class="font-tt">z</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>)&nbsp;{&nbsp;<span class="font-it"><a href="#letter"><span class="nonterminal">letter</span></a></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">'</span></span>&nbsp;}&nbsp;<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="optlabel"><span class="nonterminal">optlabel</span></a></span>&nbsp;</td><td align="center" nowrap="">::=</td><td align="left" nowrap="">&nbsp;<span class="syntax-token"><span class="font-tt">?</span></span>&nbsp;(<span class="syntax-token"><span class="font-tt">a</span></span>&nbsp;…&nbsp;<span class="syntax-token"><span class="font-tt">z</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>)&nbsp;{&nbsp;<span class="font-it"><a href="#letter"><span class="nonterminal">letter</span></a></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">0</span></span>…<span class="syntax-token"><span class="font-tt">9</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">_</span></span>∣&nbsp;<span class="syntax-token"><span class="font-tt">'</span></span>&nbsp;}&nbsp;<span class="syntax-token"><span class="font-tt">:</span></span></td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>Naming labels come in two flavours: <span class="font-it"><a href="#label"><span class="nonterminal">label</span></a></span> for normal arguments and
+<span class="font-it"><a href="#optlabel"><span class="nonterminal">optlabel</span></a></span> for optional ones. They are simply distinguished by their
+first character, either <span class="font-tt">~</span> or <span class="font-tt">?</span>.</p><h4 class="subsubsection">Prefix and infix symbols</h4><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="infix-symbol"><span class="nonterminal">infix-symbol</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+(<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">&lt;</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">&gt;</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">@</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">^</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">|</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">&amp;</span></span>&nbsp;∣&nbsp;
+<span class="syntax-token"><span class="font-tt">+</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">-</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">*</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">/</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">$</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">%</span></span>)&nbsp;{&nbsp;<span class="font-it"><a href="#operator-char"><span class="nonterminal">operator-char</span></a></span>&nbsp;}
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="prefix-symbol"><span class="nonterminal">prefix-symbol</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+(<span class="syntax-token"><span class="font-tt">!</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">?</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">~</span></span>)&nbsp;{&nbsp;<span class="font-it"><a href="#operator-char"><span class="nonterminal">operator-char</span></a></span>&nbsp;}
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+<tr><td align="right" nowrap="">
+<span class="font-it"><a name="operator-char"><span class="nonterminal">operator-char</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">!</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">$</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">%</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">&amp;</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">*</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">+</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">-</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">.</span></span>&nbsp;∣&nbsp;
+<span class="syntax-token"><span class="font-tt">/</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">:</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">&lt;</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">=</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">&gt;</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">?</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">@</span></span>&nbsp;∣&nbsp;
+<span class="syntax-token"><span class="font-tt">^</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">|</span></span>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token"><span class="font-tt">~</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>Sequences of “operator characters”, such as <span class="font-tt">&lt;=&gt;</span> or <span class="font-tt">!!</span>,
+are read as a single token from the <span class="font-it"><a href="#infix-symbol"><span class="nonterminal">infix-symbol</span></a></span> or <span class="font-it"><a href="#prefix-symbol"><span class="nonterminal">prefix-symbol</span></a></span>
+class. These symbols are parsed as prefix and infix operators inside
+expressions, but otherwise behave much as identifiers.
+</p><h4 class="subsubsection">Keywords</h4><p>The identifiers below are reserved as keywords, and cannot be employed
+otherwise:
+</p><pre class="verbatim">      and         as          assert      asr         begin       class
+      constraint  do          done        downto      else        end
+      exception   external    false       for         fun         function
+      functor     if          in          include     inherit     initializer
+      land        lazy        let         lor         lsl         lsr
+      lxor        match       method      mod         module      mutable
+      new         object      of          open        or          private
+      rec         sig         struct      then        to          true
+      try         type        val         virtual     when        while
+      with        
+</pre><p>The following character sequences are also keywords:
+</p><pre class="verbatim">    !=    #     &amp;     &amp;&amp;    '     (     )     *     +     ,     -
+    -.    -&gt;    .     ..    :     ::    :=    :&gt;    ;     ;;    &lt;
+    &lt;-    =     &gt;     &gt;]    &gt;}    ?     ??    [     [&lt;    [&gt;    [|
+    ]     _     `     {     {&lt;    |     |]    }     ~
+</pre><p>Note that the following identifiers are keywords of the Camlp4
+extensions and should be avoided for compatibility reasons.
+</p><pre class="verbatim">    parser    &lt;&lt;    &lt;:    &gt;&gt;    $     $$    $:
+</pre><h4 class="subsubsection">Ambiguities</h4><p>Lexical ambiguities are resolved according to the “longest match”
+rule: when a character sequence can be decomposed into two tokens in
+several different ways, the decomposition retained is the one with the
+longest first token.</p><h4 class="subsubsection">Line number directives</h4><table class="display dcenter"><tbody><tr valign="middle"><td class="dcell"><table cellspacing="6" cellpadding="0"><tbody><tr><td align="right" nowrap="">
+<span class="font-it"><a name="linenum-directive"><span class="nonterminal">linenum-directive</span></a></span></td><td align="center" nowrap="">::=</td><td align="left" nowrap="">
+<span class="syntax-token"><span class="font-tt">#</span></span>&nbsp;{<span class="syntax-token"><span class="font-tt">0</span></span>&nbsp;…&nbsp;<span class="syntax-token"><span class="font-tt">9</span></span>}<sup>+</sup>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td><td align="center" nowrap="">∣</td><td align="left" nowrap="">&nbsp;<span class="syntax-token"><span class="font-tt">#</span></span>&nbsp;{<span class="syntax-token"><span class="font-tt">0</span></span>&nbsp;…&nbsp;<span class="syntax-token"><span class="font-tt">9</span></span>}<sup>+</sup>&nbsp;<span class="syntax-token"><span class="font-tt">"</span></span>&nbsp;{&nbsp;<span class="font-it"><a href="#string-character"><span class="nonterminal">string-character</span></a></span>&nbsp;}&nbsp;<span class="syntax-token"><span class="font-tt">"</span></span>
+&nbsp;</td></tr>
+<tr><td align="right" nowrap="">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table><p>Preprocessors that generate Caml source code can insert line number
+directives in their output so that error messages produced by the
+compiler contain line numbers and file names referring to the source
+file before preprocessing, instead of after preprocessing.
+A line number directive is composed of a <span class="font-tt">#</span> (sharp sign), followed by
+a positive integer (the source line number), optionally followed by a
+character string (the source file name).
+Line number directives are treated as blank characters during lexical
+analysis.</p>
+
+
+
+
+<div class="bottom-navigation"><a class="next" href="manual010.html">6.2&nbsp;&nbsp;Values »</a></div></section></div></body></html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.06">
+<title>OCaml - Module types (module specifications)</title>
+<link href="manual.css" type="text/css" rel="stylesheet"><script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content" text="black" bgcolor="white"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.07</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Module types (module specifications)</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#66ff66"><div align="center"><table>
+<tbody><tr><td><span size="5"><span class="font-bold"><a name="htoc80">6.10</a></span></span></td>
+<td width="100%" align="center"><span size="5"><span class="font-bold">Module types (module specifications)</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table>
+<br>
+Module types are the module-level equivalent of type expressions: they
+specify the general shape and type properties of modules.<br>
+<br>
+<a name="@manual.kwd113"></a>
+<a name="@manual.kwd114"></a>
+<a name="@manual.kwd115"></a>
+<a name="@manual.kwd116"></a>
+<a name="@manual.kwd117"></a>
+<a name="@manual.kwd118"></a>
+<a name="@manual.kwd119"></a>
+<a name="@manual.kwd120"></a>
+<a name="@manual.kwd121"></a>
+<a name="@manual.kwd122"></a>
+<a name="@manual.kwd123"></a>
+<a name="@manual.kwd124"></a><br>
+<div align="center"><table cellspacing="2" cellpadding="0">
+<tbody><tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="nonterminal"><span class="font-it"><span class="font-tt">modtype-path</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">sig</span></span> { <span class="nonterminal"><span class="font-it"><span class="font-tt">specification</span></span></span> &nbsp;[<span class="syntax-token"><span class="font-tt">;;</span></span>] } <span class="syntax-token"><span class="font-tt">end</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">functor</span></span> <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span> <span class="syntax-token"><span class="font-tt">)</span> <span class="font-tt">-&gt;</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-type</span></span> <span class="syntax-token"><span class="font-tt">with</span></span> &nbsp;<span class="font-tt"><span class="font-it">mod-constraint</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">mod-constraint</span></span></span> }</td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-type</span></span></span> <span class="font-tt">)</span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">specification</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="syntax-token"><span class="font-tt">val</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">value-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">external</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">value-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">external-declaration</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">type-definition</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">exception</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">class-specification</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="nonterminal"><span class="font-it"><span class="font-tt">classtype-definition</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">module-name</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span></span> <span class="font-tt">:</span> &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">module-type</span></span></span> <span class="font-tt">)</span></span> }
+ <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">module</span> <span class="font-tt">type</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">modtype-name</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">module</span></span> <span class="syntax-token"><span class="font-tt">type</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">modtype-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">open</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">module-path</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">include</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">
+<span class="nonterminal"><span class="font-it"><span class="font-tt">mod-constraint</span></span></span></td>
+<td align="right" nowrap="">::=</td>
+<td align="left" nowrap="">
+ <span class="syntax-token"><span class="font-tt">type</span></span> [<span class="nonterminal"><span class="font-it"><span class="font-tt">type-parameters</span></span></span>] &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">typeconstr</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span></span></td>
+</tr>
+<tr><td align="right" nowrap="">&nbsp;</td>
+<td align="right" nowrap="">|</td>
+<td align="left" nowrap=""> <span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-path</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">extended-module-path</span></span></span></td>
+</tr></tbody></table></div><br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc81">6.10.1</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Simple module types</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+The expression <span class="nonterminal"><span class="font-it"><span class="font-tt">modtype-path</span></span></span> is equivalent to the module type bound
+to the name <span class="nonterminal"><span class="font-it"><span class="font-tt">modtype-path</span></span></span>.
+The expression <span class="syntax-token"><span class="font-tt">(</span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-type</span></span></span> <span class="font-tt">)</span></span> denotes the same type as
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc82">6.10.2</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Signatures</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd125"></a>
+<a name="@manual.kwd126"></a><br>
+Signatures are type specifications for structures. Signatures
+<span class="syntax-token"><span class="font-tt">sig</span></span> ... <span class="syntax-token"><span class="font-tt">end</span></span> are collections of type specifications for value
+names, type names, exceptions, module names and module type names. A
+structure will match a signature if the structure provides definitions
+(implementations) for all the names specified in the signature (and
+possibly more), and these definitions meet the type requirements given
+in the signature.<br>
+<br>
+For compatibility with Caml Light, an optional <span class="font-tt">;;</span> is allowed after each
+specification in a signature. The <span class="font-tt">;;</span> has no semantic meaning.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Value specifications</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd127"></a><br>
+A specification of a value component in a signature is written
+<span class="syntax-token"><span class="font-tt">val</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">value-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span></span>, where <span class="nonterminal"><span class="font-it"><span class="font-tt">value-name</span></span></span> is the name of the
+value and <span class="nonterminal"><span class="font-it"><span class="font-tt">typexpr</span></span></span> its expected type.<br>
+<br>
+<a name="@manual.kwd128"></a><br>
+<br>
+The form <span class="syntax-token"><span class="font-tt">external</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">value-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexpr</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">external-declaration</span></span></span>
+is similar, except that it requires in addition the name to be
+implemented as the external function specified in <span class="nonterminal"><span class="font-it"><span class="font-tt">external-declaration</span></span></span>
+(see chapter&nbsp;<a href="manual032.html#c:intf-c">18</a>).<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Type specifications</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd129"></a><br>
+A specification of one or several type components in a signature is
+written <span class="syntax-token"><span class="font-tt">type</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typedef</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typedef</span></span></span> } and consists of a sequence
+of mutually recursive definitions of type names.<br>
+<br>
+Each type definition in the signature specifies an optional type
+equation <span class="syntax-token"><span class="font-tt">=</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexp</span></span></span> and an optional type representation 
+<span class="syntax-token"><span class="font-tt">=</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span> ... or <span class="syntax-token"><span class="font-tt">=</span> <span class="font-tt">{</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">label-decl</span></span></span> ... <span class="syntax-token"><span class="font-tt">}</span></span>.
+The implementation of the type name in a matching structure must
+be compatible with the type expression specified in the equation (if
+given), and have the specified representation (if given). Conversely,
+users of that signature will be able to rely on the type equation
+or type representation, if given. More precisely, we have the
+following four situations:
+<dl compact="compact"><dt>
+<span class="font-bold">Abstract type: no equation, no representation.</span></dt><dd> &nbsp;<br>
+Names that are defined as abstract types in a signature can be
+implemented in a matching structure by any kind of type definition
+(provided it has the same number of type parameters). The exact
+implementation of the type will be hidden to the users of the
+structure. In particular, if the type is implemented as a variant type
+or record type, the associated constructors and fields will not be
+accessible to the users; if the type is implemented as an
+abbreviation, the type equality between the type name and the
+right-hand side of the abbreviation will be hidden from the users of the
+structure. Users of the structure consider that type as incompatible
+with any other type: a fresh type has been generated.<br>
+<br>
+</dd><dt><span class="font-bold">Type abbreviation: an equation <span class="syntax-token"><span class="font-tt">=</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">typexp</span></span></span>, no representation.</span></dt><dd> &nbsp;<br>
+The type name must be implemented by a type compatible with <span class="nonterminal"><span class="font-it"><span class="font-tt">typexp</span></span></span>.
+All users of the structure know that the type name is
+compatible with <span class="nonterminal"><span class="font-it"><span class="font-tt">typexp</span></span></span>.<br>
+<br>
+</dd><dt><span class="font-bold">New variant type or record type: no equation, a representation.</span></dt><dd> &nbsp;<br>
+The type name must be implemented by a variant type or record type
+with exactly the constructors or fields specified. All users of the
+structure have access to the constructors or fields, and can use them
+to create or inspect values of that type. However, users of the
+structure consider that type as incompatible with any other type: a
+fresh type has been generated.<br>
+<br>
+</dd><dt><span class="font-bold">Re-exported variant type or record type: an equation,
+a representation.</span></dt><dd> &nbsp;<br>
+This case combines the previous two: the representation of the type is
+made visible to all users, and no fresh type is generated.
+</dd></dl>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Exception specification</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd130"></a><br>
+The specification <span class="syntax-token"><span class="font-tt">exception</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">constr-decl</span></span></span> in a signature requires the
+matching structure to provide an exception with the name and arguments
+specified in the definition, and makes the exception available to all
+users of the structure.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Class specifications</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd131"></a><br>
+A specification of one or several classes in a signature is written
+<span class="syntax-token"><span class="font-tt">class</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">class-spec</span></span></span> &nbsp;{ <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">class-spec</span></span></span> } and consists of a sequence
+of mutually recursive definitions of class names.<br>
+<br>
+Class specifications are described more precisely in
+section&nbsp;<a href="manual017.html#s:class-spec">6.9.4</a>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Class type specifications</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd132"></a>
+<a name="@manual.kwd133"></a><br>
+A specification of one or several classe types in a signature is
+written <span class="syntax-token"><span class="font-tt">class</span> <span class="font-tt">type</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">classtype-def</span></span></span> { <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">classtype-def</span></span></span> } and
+consists of a sequence of mutually recursive definitions of class type
+names. Class type specifications are described more precisely in
+section&nbsp;<a href="manual017.html#s:classtype">6.9.5</a>.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Module specifications</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd134"></a><br>
+A specification of a module component in a signature is written
+<span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span></span>, where <span class="nonterminal"><span class="font-it"><span class="font-tt">module-name</span></span></span> is the
+name of the module component and <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span> its expected type.
+Modules can be nested arbitrarily; in particular, functors can appear
+as components of structures and functor types as components of
+signatures.<br>
+<br>
+For specifying a module component that is a functor, one may write
+<div align="center">
+<span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">(</span></span> &nbsp;<span class="font-tt"><span class="font-it">name</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">)</span></span>
+ ... <span class="syntax-token"><span class="font-tt">(</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">name</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-it"><span class="nonterminal"><span class="font-tt">module-type</span></span><span size="2"><sub>n</sub></span></span> <span class="syntax-token"><span class="font-tt">)</span>
+ <span class="font-tt">:</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span>
+</div>
+instead of
+<div align="center">
+<span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">:</span>
+ <span class="font-tt">functor</span> <span class="font-tt">(</span></span> &nbsp;<span class="font-tt"><span class="font-it">name</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">)</span> <span class="font-tt">-&gt;</span></span> ...
+ <span class="syntax-token"><span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span>
+</div><br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Module type specifications</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd135"></a>
+<a name="@manual.kwd136"></a><br>
+A module type component of a signature can be specified either as a
+manifest module type or as an abstract module type.<br>
+<br>
+An abstract module type specification
+<span class="syntax-token"><span class="font-tt">module</span> <span class="font-tt">type</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">modtype-name</span></span></span> allows the name <span class="nonterminal"><span class="font-it"><span class="font-tt">modtype-name</span></span></span> to be
+implemented by any module type in a matching signature, but hides the
+implementation of the module type to all users of the signature.<br>
+<br>
+A manifest module type specification
+<span class="syntax-token"><span class="font-tt">module</span></span> <span class="syntax-token"><span class="font-tt">type</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">modtype-name</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span></span>
+requires the name <span class="nonterminal"><span class="font-it"><span class="font-tt">modtype-name</span></span></span> to be implemented by the module type
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span> in a matching signature, but makes the equality between
+<span class="nonterminal"><span class="font-it"><span class="font-tt">modtype-name</span></span></span> and <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span> apparent to all users of the signature.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Opening a module path</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd137"></a><br>
+The expression <span class="syntax-token"><span class="font-tt">open</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">module-path</span></span></span> in a signature does not specify
+any components. It simply affects the parsing of the following items
+of the signature, allowing components of the module denoted by
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-path</span></span></span> to be referred to by their simple names <span class="nonterminal"><span class="font-it"><span class="font-tt">name</span></span></span> instead of
+path accesses <span class="nonterminal"><span class="font-tt"><span class="font-it">module-path</span></span> <span class="syntax-token"><span class="font-tt">.</span></span> &nbsp;<span class="font-tt"><span class="font-it">name</span></span></span>. The scope of the <span class="font-tt">open</span>
+stops at the end of the signature expression.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#98ff98"><div align="center"><table>
+<tbody><tr><td><span class="font-bold">Including a signature</span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd138"></a><br>
+The expression <span class="syntax-token"><span class="font-tt">include</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span> in a signature performs textual
+inclusion of the components of the signature denoted by <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span>.
+It behaves as if the components of the included signature were copied
+at the location of the <span class="syntax-token"><span class="font-tt">include</span></span>. The <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span> argument must
+refer to a module type that is a signature, not a functor type.<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc83">6.10.3</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">Functor types</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd139"></a><br>
+The module type expression 
+<span class="syntax-token"><span class="font-tt">functor</span></span> <span class="syntax-token"><span class="font-tt">(</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-name</span></span> <span class="syntax-token"><span class="font-tt">:</span></span> &nbsp;<span class="font-tt"><span class="font-it">module-type</span></span></span><span size="2"><sub>1</sub></span> <span class="syntax-token"><span class="font-tt">)</span> <span class="font-tt">-&gt;</span></span> &nbsp;<span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span><span size="2"><sub>2</sub></span> 
+is the type of functors (functions from modules to modules) that take
+as argument a module of type <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span><span size="2"><sub>1</sub></span> and return as result a
+module of type <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span><span size="2"><sub>2</sub></span>. The module type <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span><span size="2"><sub>2</sub></span> can
+use the name <span class="nonterminal"><span class="font-it"><span class="font-tt">module-name</span></span></span> to refer to type components of the actual
+argument of the functor. No restrictions are placed on the type of the
+functor argument; in particular, a functor may take another functor as
+argument (``higher-order'' functor).<br>
+<br>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td bgcolor="#7fff7f"><div align="center"><table>
+<tbody><tr><td><span size="4"><span class="font-bold"><a name="htoc84">6.10.4</a></span></span></td>
+<td width="100%" align="center"><span size="4"><span class="font-bold">The <span class="font-tt">with</span> operator</span></span></td>
+</tr></tbody></table></div></td>
+</tr></tbody></table><br>
+<a name="@manual.kwd140"></a><br>
+Assuming <span class="nonterminal"><span class="font-it"><span class="font-tt">module-type</span></span></span> denotes a signature, the expression
+<span class="nonterminal"><span class="font-tt"><span class="font-it">module-type</span></span> <span class="syntax-token"><span class="font-tt">with</span></span> &nbsp;<span class="font-tt"><span class="font-it">mod-constraint</span></span></span> { <span class="syntax-token"><span class="font-tt">and</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">mod-constraint</span></span></span> } denotes
+the same signature where type equations have been added to some of the
+type specifications, as described by the constraints following the
+<span class="font-tt">with</span> keyword. The constraint <span class="syntax-token"><span class="font-tt">type</span></span> [<span class="nonterminal"><span class="font-it"><span class="font-tt">type-parameters</span></span></span>] &nbsp;<span class="nonterminal"><span class="font-tt"><span class="font-it">typeconstr</span></span>
+<span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">typexp</span></span></span> adds the type equation <span class="syntax-token"><span class="font-tt">=</span></span> <span class="nonterminal"><span class="font-it"><span class="font-tt">typexp</span></span></span> to the specification
+of the type component named <span class="nonterminal"><span class="font-it"><span class="font-tt">typeconstr</span></span></span> of the constrained signature.
+The constraint <span class="syntax-token"><span class="font-tt">module</span></span> <span class="nonterminal"><span class="font-tt"><span class="font-it">module-path</span></span> <span class="syntax-token"><span class="font-tt">=</span></span> &nbsp;<span class="font-tt"><span class="font-it">extended-module-path</span></span></span> adds
+type equations to all type components of the sub-structure denoted by
+<span class="nonterminal"><span class="font-it"><span class="font-tt">module-path</span></span></span>, making them equivalent to the corresponding type
+components of the structure denoted by <span class="nonterminal"><span class="font-it"><span class="font-tt">extended-module-path</span></span></span>.<br>
+<br>
+For instance, if the module type name <span class="font-tt">S</span> is bound to the signature
+<pre>        sig type t module M: (sig type u end) end
+</pre>then <span class="font-tt">S with type t=int</span> denotes the signature
+<pre>        sig type t=int module M: (sig type u end) end
+</pre>and <span class="font-tt">S with module M = N</span> denotes the signature
+<pre>        sig type t module M: (sig type u=N.u end) end
+</pre>A functor taking two arguments of type <span class="font-tt">S</span> that share their <span class="font-tt">t</span> component
+is written
+<pre>        functor (A: S) (B: S with type t = A.t) ...
+</pre>
+Constraints are added left to right. After each constraint has been
+applied, the resulting signature must be a subtype of the signature
+before the constraint was applied. Thus, the <span class="syntax-token"><span class="font-tt">with</span></span> operator can
+only add information on the type components of a signature, but never
+remove information.
+
+<br>
+<br>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual017.html">« manual017.html</a><a class="next" href="manual019.html">manual019.html »</a></div></section></div></body></html>

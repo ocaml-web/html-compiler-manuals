@@ -1,0 +1,268 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+
+
+<meta name="GENERATOR" content="hevea 1.08">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - The core library</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.09</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">The core library</a></li><li class="li-itemize">
+It is automatically linked with the user's object code files by
+the <span class="font-tt">ocamlc</span> command (chapter&nbsp;<a href="manual022.html#c:camlc">8</a>).<br>
+<br>
+</li><li class="li-itemize">It is automatically “opened” when a compilation starts, or
+when the toplevel system is launched. Hence, it is possible to use
+unqualified identifiers to refer to the functions provided by the
+<span class="font-tt">Pervasives</span> module, without adding a <span class="font-tt">open Pervasives</span> directive.
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+
+<h1 class="chapter"><a name="htoc249">Chapter&nbsp;19</a>&nbsp;&nbsp;The core library</h1> <a name="c:corelib"></a>
+
+This chapter describes the Objective Caml core library, which is
+ composed of declarations for built-in types and exceptions, plus
+the module <span class="font-tt">Pervasives</span> that provides basic operations on these
+ built-in types. The <span class="font-tt">Pervasives</span> module is special in two
+ways:
+<ul class="itemize"><li class="li-itemize">
+It is automatically linked with the user's object code files by
+the <span class="font-tt">ocamlc</span> command (chapter&nbsp;<a href="manual022.html#c:camlc">8</a>).<br>
+<br>
+</li><li class="li-itemize">It is automatically “opened” when a compilation starts, or
+when the toplevel system is launched. Hence, it is possible to use
+unqualified identifiers to refer to the functions provided by the
+<span class="font-tt">Pervasives</span> module, without adding a <span class="font-tt">open Pervasives</span> directive.
+</li></ul>
+
+<h2 class="section">Conventions</h2>
+The declarations of the built-in types and the components of module
+<span class="font-tt">Pervasives</span> are printed one by one in typewriter font, followed by a
+short comment. All library modules and the components they provide are
+indexed at the end of this report.<br>
+<br>
+
+<h2 class="section"><a name="htoc250">19.1</a>&nbsp;&nbsp;Built-in types and predefined exceptions</h2>
+The following built-in types and predefined exceptions are always
+defined in the
+compilation environment, but are not part of any module. As a
+consequence, they can only be referred by their short names.<br>
+<br>
+
+<h3 class="subsection">Built-in types</h3>
+
+<pre> type int
+</pre>
+<a name="@manual9"></a>
+<blockquote class="quote">
+ The type of integer numbers.
+</blockquote>
+<pre> type char
+</pre>
+<a name="@manual10"></a>
+<blockquote class="quote">
+ The type of characters.
+</blockquote>
+<pre> type string
+</pre>
+<a name="@manual11"></a>
+<blockquote class="quote">
+ The type of character strings.
+</blockquote>
+<pre> type float
+</pre>
+<a name="@manual12"></a>
+<blockquote class="quote">
+ The type of floating-point numbers.
+</blockquote>
+<pre> type bool = false | true
+</pre>
+<a name="@manual13"></a>
+<blockquote class="quote">
+ The type of booleans (truth values).
+</blockquote>
+<pre> type unit = ()
+</pre>
+<a name="@manual14"></a>
+<blockquote class="quote">
+ The type of the unit value.
+</blockquote>
+<pre> type exn
+</pre>
+<a name="@manual15"></a>
+<blockquote class="quote">
+ The type of exception values.
+</blockquote>
+<pre> type 'a array
+</pre>
+<a name="@manual16"></a>
+<blockquote class="quote">
+ The type of arrays whose elements have type <span class="font-tt">'a</span>.
+</blockquote>
+<pre> type 'a list = [] | :: of 'a * 'a list
+</pre>
+<a name="@manual17"></a>
+<blockquote class="quote">
+ The type of lists whose elements have type <span class="font-tt">'a</span>.
+</blockquote>
+<pre>type 'a option = None | Some of 'a
+</pre>
+<a name="@manual18"></a>
+<blockquote class="quote">
+ The type of optional values of type <span class="font-tt">'a</span>. 
+</blockquote>
+<pre>type int32
+</pre>
+<a name="@manual19"></a>
+<blockquote class="quote">
+ The type of signed 32-bit integers. 
+ See the <span class="font-tt">Int32</span>[<span class="font-tt"><a href="api/Int32.html">Int32</a></span>] module.
+</blockquote>
+<pre>type int64
+</pre>
+<a name="@manual20"></a>
+<blockquote class="quote">
+ The type of signed 64-bit integers. 
+ See the <span class="font-tt">Int64</span>[<span class="font-tt"><a href="api/Int64.html">Int64</a></span>] module.
+</blockquote>
+<pre>type nativeint
+</pre>
+<a name="@manual21"></a>
+<blockquote class="quote">
+ The type of signed, platform-native integers (32 bits on 32-bit
+ processors, 64 bits on 64-bit processors).
+ See the <span class="font-tt">Nativeint</span>[<span class="font-tt"><a href="api/Nativeint.html">Nativeint</a></span>] module.
+</blockquote>
+<pre>type ('a, 'b, 'c, 'd) format4
+</pre>
+<a name="@manual22"></a>
+<blockquote class="quote">
+ The type of format strings. <span class="font-tt">'a</span> is the type of the parameters
+ of the format, <span class="font-tt">'d</span> is the result type for the <span class="font-tt">printf</span>-style
+ function, <span class="font-tt">'b</span> is the type of the first argument given to
+ <span class="font-tt">\%a</span> and <span class="font-tt">\%t</span> printing functions (see module <span class="font-tt">Printf</span>[<span class="font-tt"><a href="api/Printf.html">Printf</a></span>]),
+ and <span class="font-tt">'c</span> is the result type of these functions.
+</blockquote>
+<pre>type 'a lazy_t
+</pre>
+<a name="@manual23"></a>
+<blockquote class="quote">
+ This type is used to implement the <span class="font-tt">Lazy</span>[<span class="font-tt"><a href="api/Lazy.html">Lazy</a></span>] module.
+ It should not be used directly.
+</blockquote>
+
+<h3 class="subsection">Predefined exceptions</h3>
+
+<pre>exception Match_failure of (string * int * int)
+</pre>
+<a name="@manual24"></a>
+<blockquote class="quote">
+ Exception raised when none of the cases of a pattern-matching
+ apply. The arguments are the location of the <span class="font-tt">match</span> keyword
+ in the source code (file name, line number, column number).
+</blockquote>
+<pre>exception Assert_failure of (string * int * int)
+</pre>
+<a name="@manual25"></a>
+<blockquote class="quote">
+ Exception raised when an assertion fails. The arguments are
+ the location of the <span class="font-tt">assert</span> keyword in the source code
+ (file name, line number, column number).
+</blockquote>
+<pre>exception Invalid_argument of string
+</pre>
+<a name="@manual26"></a>
+<blockquote class="quote">
+ Exception raised by library functions to signal that the given
+ arguments do not make sense.
+</blockquote>
+<pre>exception Failure of string
+</pre>
+<a name="@manual27"></a>
+<blockquote class="quote">
+ Exception raised by library functions to signal that they are
+ undefined on the given arguments. 
+</blockquote>
+<pre>exception Not_found
+</pre>
+<a name="@manual28"></a>
+<blockquote class="quote">
+ Exception raised by search functions when the desired object
+ could not be found.
+</blockquote>
+<pre>exception Out_of_memory
+</pre>
+<a name="@manual29"></a>
+<blockquote class="quote">
+ Exception raised by the garbage collector
+ when there is insufficient memory to complete the computation.
+</blockquote>
+<pre>exception Stack_overflow
+</pre>
+<a name="@manual30"></a>
+<blockquote class="quote">
+ Exception raised by the bytecode interpreter when the evaluation
+ stack reaches its maximal size. This often indicates infinite
+ or excessively deep recursion in the user's program.
+ (Not fully implemented by the native-code compiler;
+ see section&nbsp;<a href="manual025.html#s:compat-native-bytecode">11.5</a>.)
+</blockquote>
+<pre>exception Sys_error of string
+</pre>
+<a name="@manual31"></a>
+<blockquote class="quote">
+ Exception raised by the input/output functions to report
+ an operating system error.
+</blockquote>
+<pre>exception End_of_file
+</pre>
+<a name="@manual32"></a>
+<blockquote class="quote">
+ Exception raised by input functions to signal that the
+ end of file has been reached.
+</blockquote>
+<pre>exception Division_by_zero
+</pre>
+<a name="@manual33"></a>
+<blockquote class="quote">
+ Exception raised by division and remainder operations
+ when their second argument is null.
+ (Not fully implemented by the native-code compiler;
+ see section&nbsp;<a href="manual025.html#s:compat-native-bytecode">11.5</a>.)
+</blockquote>
+<pre>exception Sys_blocked_io
+</pre>
+<a name="@manual34"></a>
+<blockquote class="quote">
+ A special case of <span class="font-tt">Sys_error</span> raised when no I/O is possible
+ on a non-blocking I/O channel.
+</blockquote>
+<pre>exception Undefined_recursive_module of (string * int * int)
+</pre>
+<a name="@manual35"></a>
+<blockquote class="quote">
+ Exception raised when an ill-founded recursive module definition
+ is evaluated. (See section&nbsp;<a href="manual021.html#s-recursive-modules">7.9</a>.)
+ The arguments are the location of the definition in the source code
+ (file name, line number, column number).
+</blockquote>
+
+<h2 class="section"><a name="htoc251">19.2</a>&nbsp;&nbsp;Module <span class="font-tt">Pervasives</span>: the initially opened module</h2>
+
+<br>
+<a href="api/Pervasives.html"> Module <span class="font-tt">Pervasives</span>: the initially opened module</a>
+<br>
+<br>
+
+<br>
+<br>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual032.html">« with Objective Caml</a><a class="next" href="manual034.html">library »</a></div></section></div></body></html>

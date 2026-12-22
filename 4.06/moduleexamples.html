@@ -1,39 +1,42 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+
 <meta name="generator" content="hevea 2.18">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>Chapter&#XA0;2&#XA0;&#XA0;The module system</title>
-</head>
-<body>
-<a href="coreexamples.html"><img src="previous_motif.gif" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.gif" alt="Up"></a>
-<a href="objectexamples.html"><img src="next_motif.gif" alt="Next"></a>
-<hr>
-<h1 class="chapter" id="sec17">Chapter&#XA0;2&#XA0;&#XA0;The module system</h1>
+<title>OCaml - Chapter&nbsp;2&nbsp;&nbsp;The module system</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.06</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Chapter&nbsp;2&nbsp;&nbsp;The module system</a></li><li><a href="moduleexamples.html#sec18">2.1&nbsp;&nbsp;Structures</a>
+</li><li><a href="moduleexamples.html#sec19">2.2&nbsp;&nbsp;Signatures</a>
+</li><li><a href="moduleexamples.html#sec20">2.3&nbsp;&nbsp;Functors</a>
+</li><li><a href="moduleexamples.html#sec21">2.4&nbsp;&nbsp;Functors and type abstraction</a>
+</li><li><a href="moduleexamples.html#sec22">2.5&nbsp;&nbsp;Modules and separate compilation</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h1 class="chapter" id="sec17">Chapter&nbsp;2&nbsp;&nbsp;The module system</h1>
 <ul>
-<li><a href="moduleexamples.html#sec18">2.1&#XA0;&#XA0;Structures</a>
-</li><li><a href="moduleexamples.html#sec19">2.2&#XA0;&#XA0;Signatures</a>
-</li><li><a href="moduleexamples.html#sec20">2.3&#XA0;&#XA0;Functors</a>
-</li><li><a href="moduleexamples.html#sec21">2.4&#XA0;&#XA0;Functors and type abstraction</a>
-</li><li><a href="moduleexamples.html#sec22">2.5&#XA0;&#XA0;Modules and separate compilation</a>
+<li><a href="moduleexamples.html#sec18">2.1&nbsp;&nbsp;Structures</a>
+</li><li><a href="moduleexamples.html#sec19">2.2&nbsp;&nbsp;Signatures</a>
+</li><li><a href="moduleexamples.html#sec20">2.3&nbsp;&nbsp;Functors</a>
+</li><li><a href="moduleexamples.html#sec21">2.4&nbsp;&nbsp;Functors and type abstraction</a>
+</li><li><a href="moduleexamples.html#sec22">2.5&nbsp;&nbsp;Modules and separate compilation</a>
 </li></ul>
 <p> <a id="c:moduleexamples"></a>
 
 </p><p>This chapter introduces the module system of OCaml.</p>
-<h2 class="section" id="sec18">2.1&#XA0;&#XA0;Structures</h2>
+<h2 class="section" id="sec18">2.1&nbsp;&nbsp;Structures</h2>
 <p>A primary motivation for modules is to package together related
 definitions (such as the definitions of a data type and associated
 operations over that type) and enforce a consistent naming scheme for
 these definitions. This avoids running out of names or accidentally
 confusing names. Such a package is called a <em>structure</em> and
-is introduced by the <span class="c003">struct</span>&#X2026;<span class="c003">end</span> construct, which contains an
+is introduced by the <span class="font-tt">struct</span>…<span class="font-tt">end</span> construct, which contains an
 arbitrary sequence of definitions. The structure is usually given a
-name with the <span class="c003">module</span> binding. Here is for instance a structure
+name with the <span class="font-tt">module</span> binding. Here is for instance a structure
 packaging together a type of priority queues and their operations:
 </p><div class="caml-example">
-<pre><div class="caml-input"> module PrioQueue =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module PrioQueue =
     struct
       type priority = int
       type 'a queue = Empty | Node of priority * 'a * 'a queue * 'a queue
@@ -72,12 +75,12 @@ packaging together a type of priority queues and their operations:
 </div></pre>
 
 </div><p>Outside the structure, its components can be referred to using the
-&#X201C;dot notation&#X201D;, that is, identifiers qualified by a structure name.
-For instance, <span class="c003">PrioQueue.insert</span> is the function <span class="c003">insert</span> defined
-inside the structure <span class="c003">PrioQueue</span> and <span class="c003">PrioQueue.queue</span> is the type
-<span class="c003">queue</span> defined in <span class="c003">PrioQueue</span>.
+“dot notation”, that is, identifiers qualified by a structure name.
+For instance, <span class="font-tt">PrioQueue.insert</span> is the function <span class="font-tt">insert</span> defined
+inside the structure <span class="font-tt">PrioQueue</span> and <span class="font-tt">PrioQueue.queue</span> is the type
+<span class="font-tt">queue</span> defined in <span class="font-tt">PrioQueue</span>.
 </p><div class="caml-example">
-<pre><div class="caml-input"> PrioQueue.insert PrioQueue.empty 1 "hello";;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> PrioQueue.insert PrioQueue.empty 1 "hello";;
 </div><div class="caml-output ok">- : string PrioQueue.queue =
 PrioQueue.Node (1, "hello", PrioQueue.Empty, PrioQueue.Empty)
 </div></pre>
@@ -85,11 +88,11 @@ PrioQueue.Node (1, "hello", PrioQueue.Empty, PrioQueue.Empty)
 </div><p>Another possibility is to open the module, which brings all
 identifiers defined inside the module in the scope of the current
 structure.</p><div class="caml-example">
-<pre><div class="caml-input">   open PrioQueue;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>   open PrioQueue;;
 </div><div class="caml-output ok">
 </div></pre>
 
-<pre><div class="caml-input">   insert empty 1 "hello";;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>   insert empty 1 "hello";;
 </div><div class="caml-output ok">- : string PrioQueue.queue = Node (1, "hello", Empty, Empty)
 </div></pre>
 
@@ -98,12 +101,12 @@ cost of making it harder to identify in which module a identifier
 has been defined. In particular, opened modules can shadow
 identifiers present in the current scope, potentially leading
 to confusing errors:</p><div class="caml-example">
-<pre><div class="caml-input">   let empty = []
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>   let empty = []
     open PrioQueue;;
 </div><div class="caml-output ok">val empty : 'a list = []
 </div></pre>
 
-<pre><div class="caml-input">   let x = 1 :: <U>empty</U> ;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>   let x = 1 :: <u>empty</u> ;;
 </div><div class="caml-output error">Error: This expression has type 'a PrioQueue.queue
        but an expression was expected of type int list
 </div></pre>
@@ -111,18 +114,18 @@ to confusing errors:</p><div class="caml-example">
 </div><p>A partial solution to this conundrum is to open modules locally,
 making the components of the module available only in the
 concerned expression. This can also make the code easier to read
-&#X2013; the open statement is closer to where it is used&#X2013; and to refactor
-&#X2013; the code fragment is more self-contained.
+– the open statement is closer to where it is used– and to refactor
+– the code fragment is more self-contained.
 Two constructions are available for this purpose:
 </p><div class="caml-example">
-<pre><div class="caml-input">   let open PrioQueue in
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>   let open PrioQueue in
     insert empty 1 "hello";;
 </div><div class="caml-output ok">- : string PrioQueue.queue = Node (1, "hello", Empty, Empty)
 </div></pre>
 
 </div><p>and
 </p><div class="caml-example">
-<pre><div class="caml-input">   PrioQueue.(insert empty 1 "hello");;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>   PrioQueue.(insert empty 1 "hello");;
 </div><div class="caml-output ok">- : string PrioQueue.queue = Node (1, "hello", Empty, Empty)
 </div></pre>
 
@@ -130,31 +133,31 @@ Two constructions are available for this purpose:
 by parentheses, braces or bracket, the parentheses of the local open
 can be omitted. For instance,
 </p><div class="caml-example">
-<pre><div class="caml-input">   PrioQueue.[empty] = PrioQueue.([empty]);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>   PrioQueue.[empty] = PrioQueue.([empty]);;
 </div><div class="caml-output ok">- : bool = true
 </div></pre>
 
-<pre><div class="caml-input">   PrioQueue.[|empty|] = PrioQueue.([|empty|]);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>   PrioQueue.[|empty|] = PrioQueue.([|empty|]);;
 </div><div class="caml-output ok">- : bool = true
 </div></pre>
 
-<pre><div class="caml-input">    PrioQueue.{ contents = empty } = PrioQueue.({ contents = empty });;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>    PrioQueue.{ contents = empty } = PrioQueue.({ contents = empty });;
 </div><div class="caml-output ok">- : bool = true
 </div></pre>
 
 </div><p>becomes
 </p><div class="caml-example">
-<pre><div class="caml-input">   PrioQueue.[insert empty 1 "hello"];;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>   PrioQueue.[insert empty 1 "hello"];;
 </div><div class="caml-output ok">- : string PrioQueue.queue list = [Node (1, "hello", Empty, Empty)]
 </div></pre>
 
 </div><p>It is also possible to copy the components of a module inside
-another module by using an <span class="c003">include</span> statement. This can be
+another module by using an <span class="font-tt">include</span> statement. This can be
 particularly useful to extend existing modules. As an illustration,
 we could add functions that returns an optional value rather than
 an exception when the priority queue is empty.
 </p><div class="caml-example">
-<pre><div class="caml-input">   module PrioQueueOpt =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span>   module PrioQueueOpt =
     struct
       include PrioQueue
 
@@ -182,17 +185,17 @@ an exception when the priority queue is empty.
 </div></pre>
 
 </div>
-<h2 class="section" id="sec19">2.2&#XA0;&#XA0;Signatures</h2>
+<h2 class="section" id="sec19">2.2&nbsp;&nbsp;Signatures</h2>
 <p>Signatures are interfaces for structures. A signature specifies
 which components of a structure are accessible from the outside, and
 with which type. It can be used to hide some components of a structure
 (e.g. local function definitions) or export some components with a
 restricted type. For instance, the signature below specifies the three
-priority queue operations <span class="c003">empty</span>, <span class="c003">insert</span> and <span class="c003">extract</span>, but not the
-auxiliary function <span class="c003">remove_top</span>. Similarly, it makes the <span class="c003">queue</span> type
+priority queue operations <span class="font-tt">empty</span>, <span class="font-tt">insert</span> and <span class="font-tt">extract</span>, but not the
+auxiliary function <span class="font-tt">remove_top</span>. Similarly, it makes the <span class="font-tt">queue</span> type
 abstract (by not providing its actual representation as a concrete type).
 </p><div class="caml-example">
-<pre><div class="caml-input"> module type PRIOQUEUE =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module type PRIOQUEUE =
     sig
       type priority = int         (* still concrete *)
       type 'a queue               (* now abstract *)
@@ -212,20 +215,20 @@ abstract (by not providing its actual representation as a concrete type).
   end
 </div></pre>
 
-</div><p>Restricting the <span class="c003">PrioQueue</span> structure by this signature results in
-another view of the <span class="c003">PrioQueue</span> structure where the <span class="c003">remove_top</span>
+</div><p>Restricting the <span class="font-tt">PrioQueue</span> structure by this signature results in
+another view of the <span class="font-tt">PrioQueue</span> structure where the <span class="font-tt">remove_top</span>
 function is not accessible and the actual representation of priority
 queues is hidden:
 </p><div class="caml-example">
-<pre><div class="caml-input"> module AbstractPrioQueue = (PrioQueue : PRIOQUEUE);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module AbstractPrioQueue = (PrioQueue : PRIOQUEUE);;
 </div><div class="caml-output ok">module AbstractPrioQueue : PRIOQUEUE
 </div></pre>
 
-<pre><div class="caml-input"> <U>AbstractPrioQueue.remove_top</U> ;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> <u>AbstractPrioQueue.remove_top</u> ;;
 </div><div class="caml-output error">Error: Unbound value AbstractPrioQueue.remove_top
 </div></pre>
 
-<pre><div class="caml-input"> AbstractPrioQueue.insert AbstractPrioQueue.empty 1 "hello";;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> AbstractPrioQueue.insert AbstractPrioQueue.empty 1 "hello";;
 </div><div class="caml-output ok">- : string AbstractPrioQueue.queue = &lt;abstr&gt;
 </div></pre>
 
@@ -237,9 +240,9 @@ structure, as in
 </pre><p>
 Like for modules, it is possible to include a signature to copy
 its components inside the current signature. For instance, we
-can extend the PRIOQUEUE signature with the <span class="c003">extract_opt</span>
+can extend the PRIOQUEUE signature with the <span class="font-tt">extract_opt</span>
 function:</p><div class="caml-example">
-<pre><div class="caml-input"> module type PRIOQUEUE_WITH_OPT =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module type PRIOQUEUE_WITH_OPT =
     sig
       include PRIOQUEUE
       val extract_opt : 'a queue -&gt; (int * 'a * 'a queue) option
@@ -257,24 +260,24 @@ function:</p><div class="caml-example">
 </div></pre>
 
 </div>
-<h2 class="section" id="sec20">2.3&#XA0;&#XA0;Functors</h2>
-<p>Functors are &#X201C;functions&#X201D; from structures to structures. They are used to
-express parameterized structures: a structure <span class="c009">A</span> parameterized by a
-structure <span class="c009">B</span> is simply a functor <span class="c009">F</span> with a formal parameter
-<span class="c009">B</span> (along with the expected signature for <span class="c009">B</span>) which returns
-the actual structure <span class="c009">A</span> itself. The functor <span class="c009">F</span> can then be
-applied to one or several implementations <span class="c009">B</span><sub>1</sub> &#X2026;<span class="c009">B</span><sub><span class="c009">n</span></sub>
-of <span class="c009">B</span>, yielding the corresponding structures
-<span class="c009">A</span><sub>1</sub> &#X2026;<span class="c009">A</span><sub><span class="c009">n</span></sub>.</p><p>For instance, here is a structure implementing sets as sorted lists,
+<h2 class="section" id="sec20">2.3&nbsp;&nbsp;Functors</h2>
+<p>Functors are “functions” from structures to structures. They are used to
+express parameterized structures: a structure <span class="font-it">A</span> parameterized by a
+structure <span class="font-it">B</span> is simply a functor <span class="font-it">F</span> with a formal parameter
+<span class="font-it">B</span> (along with the expected signature for <span class="font-it">B</span>) which returns
+the actual structure <span class="font-it">A</span> itself. The functor <span class="font-it">F</span> can then be
+applied to one or several implementations <span class="font-it">B</span><sub>1</sub> …<span class="font-it">B</span><sub><span class="font-it">n</span></sub>
+of <span class="font-it">B</span>, yielding the corresponding structures
+<span class="font-it">A</span><sub>1</sub> …<span class="font-it">A</span><sub><span class="font-it">n</span></sub>.</p><p>For instance, here is a structure implementing sets as sorted lists,
 parameterized by a structure providing the type of the set elements
 and an ordering function over this type (used to keep the sets
 sorted):
 </p><div class="caml-example">
-<pre><div class="caml-input"> type comparison = Less | Equal | Greater;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type comparison = Less | Equal | Greater;;
 </div><div class="caml-output ok">type comparison = Less | Equal | Greater
 </div></pre>
 
-<pre><div class="caml-input"> module type ORDERED_TYPE =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module type ORDERED_TYPE =
     sig
       type t
       val compare: t -&gt; t -&gt; comparison
@@ -282,7 +285,7 @@ sorted):
 </div><div class="caml-output ok">module type ORDERED_TYPE = sig type t val compare : t -&gt; t -&gt; comparison end
 </div></pre>
 
-<pre><div class="caml-input"> module Set =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module Set =
     functor (Elt: ORDERED_TYPE) -&gt;
       struct
         type element = Elt.t
@@ -316,10 +319,10 @@ sorted):
     end
 </div></pre>
 
-</div><p>By applying the <span class="c003">Set</span> functor to a structure implementing an ordered
+</div><p>By applying the <span class="font-tt">Set</span> functor to a structure implementing an ordered
 type, we obtain set operations for this type:
 </p><div class="caml-example">
-<pre><div class="caml-input"> module OrderedString =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module OrderedString =
     struct
       type t = string
       let compare x y = if x = y then Equal else if x &lt; y then Less else Greater
@@ -328,7 +331,7 @@ type, we obtain set operations for this type:
   sig type t = string val compare : 'a -&gt; 'a -&gt; comparison end
 </div></pre>
 
-<pre><div class="caml-input"> module StringSet = Set(OrderedString);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module StringSet = Set(OrderedString);;
 </div><div class="caml-output ok">module StringSet :
   sig
     type element = OrderedString.t
@@ -339,20 +342,20 @@ type, we obtain set operations for this type:
   end
 </div></pre>
 
-<pre><div class="caml-input"> StringSet.member "bar" (StringSet.add "foo" StringSet.empty);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> StringSet.member "bar" (StringSet.add "foo" StringSet.empty);;
 </div><div class="caml-output ok">- : bool = false
 </div></pre>
 
 </div>
-<h2 class="section" id="sec21">2.4&#XA0;&#XA0;Functors and type abstraction</h2>
-<p>As in the <span class="c003">PrioQueue</span> example, it would be good style to hide the
-actual implementation of the type <span class="c003">set</span>, so that users of the
+<h2 class="section" id="sec21">2.4&nbsp;&nbsp;Functors and type abstraction</h2>
+<p>As in the <span class="font-tt">PrioQueue</span> example, it would be good style to hide the
+actual implementation of the type <span class="font-tt">set</span>, so that users of the
 structure will not rely on sets being lists, and we can switch later
 to another, more efficient representation of sets without breaking
-their code. This can be achieved by restricting <span class="c003">Set</span> by a suitable
+their code. This can be achieved by restricting <span class="font-tt">Set</span> by a suitable
 functor signature:
 </p><div class="caml-example">
-<pre><div class="caml-input"> module type SETFUNCTOR =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module type SETFUNCTOR =
     functor (Elt: ORDERED_TYPE) -&gt;
       sig
         type element = Elt.t      (* concrete *)
@@ -372,11 +375,11 @@ functor signature:
     end
 </div></pre>
 
-<pre><div class="caml-input"> module AbstractSet = (Set : SETFUNCTOR);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module AbstractSet = (Set : SETFUNCTOR);;
 </div><div class="caml-output ok">module AbstractSet : SETFUNCTOR
 </div></pre>
 
-<pre><div class="caml-input"> module AbstractStringSet = AbstractSet(OrderedString);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module AbstractStringSet = AbstractSet(OrderedString);;
 </div><div class="caml-output ok">module AbstractStringSet :
   sig
     type element = OrderedString.t
@@ -387,7 +390,7 @@ functor signature:
   end
 </div></pre>
 
-<pre><div class="caml-input"> AbstractStringSet.add "gee" AbstractStringSet.empty;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> AbstractStringSet.add "gee" AbstractStringSet.empty;;
 </div><div class="caml-output ok">- : AbstractStringSet.set = &lt;abstr&gt;
 </div></pre>
 
@@ -395,7 +398,7 @@ functor signature:
 one may wish to name the signature of the structure
 returned by the functor, then use that signature in the constraint:
 </p><div class="caml-example">
-<pre><div class="caml-input"> module type SET =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module type SET =
     sig
       type element
       type set
@@ -413,11 +416,11 @@ returned by the functor, then use that signature in the constraint:
   end
 </div></pre>
 
-<pre><div class="caml-input"> module WrongSet = (Set : functor(Elt: ORDERED_TYPE) -&gt; SET);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module WrongSet = (Set : functor(Elt: ORDERED_TYPE) -&gt; SET);;
 </div><div class="caml-output ok">module WrongSet : functor (Elt : ORDERED_TYPE) -&gt; SET
 </div></pre>
 
-<pre><div class="caml-input"> module WrongStringSet = WrongSet(OrderedString);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module WrongStringSet = WrongSet(OrderedString);;
 </div><div class="caml-output ok">module WrongStringSet :
   sig
     type element = WrongSet(OrderedString).element
@@ -428,24 +431,24 @@ returned by the functor, then use that signature in the constraint:
   end
 </div></pre>
 
-<pre><div class="caml-input"> WrongStringSet.add <U>"gee"</U> WrongStringSet.empty ;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> WrongStringSet.add <u>"gee"</u> WrongStringSet.empty ;;
 </div><div class="caml-output error">Error: This expression has type string but an expression was expected of type
          WrongStringSet.element = WrongSet(OrderedString).element
 </div></pre>
 
-</div><p>The problem here is that <span class="c003">SET</span> specifies the type <span class="c003">element</span>
-abstractly, so that the type equality between <span class="c003">element</span> in the result
-of the functor and <span class="c003">t</span> in its argument is forgotten. Consequently,
-<span class="c003">WrongStringSet.element</span> is not the same type as <span class="c003">string</span>, and the
-operations of <span class="c003">WrongStringSet</span> cannot be applied to strings.
-As demonstrated above, it is important that the type <span class="c003">element</span> in the
-signature <span class="c003">SET</span> be declared equal to <span class="c003">Elt.t</span>; unfortunately, this is
-impossible above since <span class="c003">SET</span> is defined in a context where <span class="c003">Elt</span> does
+</div><p>The problem here is that <span class="font-tt">SET</span> specifies the type <span class="font-tt">element</span>
+abstractly, so that the type equality between <span class="font-tt">element</span> in the result
+of the functor and <span class="font-tt">t</span> in its argument is forgotten. Consequently,
+<span class="font-tt">WrongStringSet.element</span> is not the same type as <span class="font-tt">string</span>, and the
+operations of <span class="font-tt">WrongStringSet</span> cannot be applied to strings.
+As demonstrated above, it is important that the type <span class="font-tt">element</span> in the
+signature <span class="font-tt">SET</span> be declared equal to <span class="font-tt">Elt.t</span>; unfortunately, this is
+impossible above since <span class="font-tt">SET</span> is defined in a context where <span class="font-tt">Elt</span> does
 not exist. To overcome this difficulty, OCaml provides a
-<span class="c003">with type</span> construct over signatures that allows enriching a signature
+<span class="font-tt">with type</span> construct over signatures that allows enriching a signature
 with extra type equalities:
 </p><div class="caml-example">
-<pre><div class="caml-input"> module AbstractSet2 =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module AbstractSet2 =
     (Set : functor(Elt: ORDERED_TYPE) -&gt; (SET with type element = Elt.t));;
 </div><div class="caml-output ok">module AbstractSet2 :
   functor (Elt : ORDERED_TYPE) -&gt;
@@ -467,10 +470,10 @@ Abstracting a type component in a functor result is a powerful
 technique that provides a high degree of type safety, as we now
 illustrate. Consider an ordering over character strings that is
 different from the standard ordering implemented in the
-<span class="c003">OrderedString</span> structure. For instance, we compare strings without
+<span class="font-tt">OrderedString</span> structure. For instance, we compare strings without
 distinguishing upper and lower case.
 </p><div class="caml-example">
-<pre><div class="caml-input"> module NoCaseString =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module NoCaseString =
     struct
       type t = string
       let compare s1 s2 =
@@ -480,7 +483,7 @@ distinguishing upper and lower case.
   sig type t = string val compare : string -&gt; string -&gt; comparison end
 </div></pre>
 
-<pre><div class="caml-input"> module NoCaseStringSet = AbstractSet(NoCaseString);;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module NoCaseStringSet = AbstractSet(NoCaseString);;
 </div><div class="caml-output ok">module NoCaseStringSet :
   sig
     type element = NoCaseString.t
@@ -491,24 +494,24 @@ distinguishing upper and lower case.
   end
 </div></pre>
 
-<pre><div class="caml-input"> NoCaseStringSet.add "FOO" <U>AbstractStringSet.empty</U> ;;
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> NoCaseStringSet.add "FOO" <u>AbstractStringSet.empty</u> ;;
 </div><div class="caml-output error">Error: This expression has type
          AbstractStringSet.set = AbstractSet(OrderedString).set
        but an expression was expected of type
          NoCaseStringSet.set = AbstractSet(NoCaseString).set
 </div></pre>
 
-</div><p>Note that the two types <span class="c003">AbstractStringSet.set</span> and
-<span class="c003">NoCaseStringSet.set</span> are not compatible, and values of these
+</div><p>Note that the two types <span class="font-tt">AbstractStringSet.set</span> and
+<span class="font-tt">NoCaseStringSet.set</span> are not compatible, and values of these
 two types do not match. This is the correct behavior: even though both
 set types contain elements of the same type (strings), they are built
 upon different orderings of that type, and different invariants need
 to be maintained by the operations (being strictly increasing for the
 standard ordering and for the case-insensitive ordering). Applying
-operations from <span class="c003">AbstractStringSet</span> to values of type
-<span class="c003">NoCaseStringSet.set</span> could give incorrect results, or build
-lists that violate the invariants of <span class="c003">NoCaseStringSet</span>.</p>
-<h2 class="section" id="sec22">2.5&#XA0;&#XA0;Modules and separate compilation</h2>
+operations from <span class="font-tt">AbstractStringSet</span> to values of type
+<span class="font-tt">NoCaseStringSet.set</span> could give incorrect results, or build
+lists that violate the invariants of <span class="font-tt">NoCaseStringSet</span>.</p>
+<h2 class="section" id="sec22">2.5&nbsp;&nbsp;Modules and separate compilation</h2>
 <p>All examples of modules so far have been given in the context of the
 interactive system. However, modules are most useful for large,
 batch-compiled programs. For these programs, it is a practical
@@ -516,30 +519,29 @@ necessity to split the source into several files, called compilation
 units, that can be compiled separately, thus minimizing recompilation
 after changes.</p><p>In OCaml, compilation units are special cases of structures
 and signatures, and the relationship between the units can be
-explained easily in terms of the module system. A compilation unit <span class="c009">A</span>
+explained easily in terms of the module system. A compilation unit <span class="font-it">A</span>
 comprises two files:
 </p><ul class="itemize"><li class="li-itemize">
-the implementation file <span class="c009">A</span><span class="c003">.ml</span>, which contains a sequence
-of definitions, analogous to the inside of a <span class="c003">struct</span>&#X2026;<span class="c003">end</span>
+the implementation file <span class="font-it">A</span><span class="font-tt">.ml</span>, which contains a sequence
+of definitions, analogous to the inside of a <span class="font-tt">struct</span>…<span class="font-tt">end</span>
 construct;
-</li><li class="li-itemize">the interface file <span class="c009">A</span><span class="c003">.mli</span>, which contains a sequence of
-specifications, analogous to the inside of a <span class="c003">sig</span>&#X2026;<span class="c003">end</span>
+</li><li class="li-itemize">the interface file <span class="font-it">A</span><span class="font-tt">.mli</span>, which contains a sequence of
+specifications, analogous to the inside of a <span class="font-tt">sig</span>…<span class="font-tt">end</span>
 construct.
 </li></ul><p>
-These two files together define a structure named <span class="c009">A</span> as if
+These two files together define a structure named <span class="font-it">A</span> as if
 the following definition was entered at top-level:
-</p><pre>
-module <span class="c009">A</span>: sig (* contents of file <span class="c009">A</span>.mli *) end
-        = struct (* contents of file <span class="c009">A</span>.ml *) end;;
+</p><pre>module <span class="font-it">A</span>: sig (* contents of file <span class="font-it">A</span>.mli *) end
+        = struct (* contents of file <span class="font-it">A</span>.ml *) end;;
 </pre><p>
 The files that define the compilation units can be compiled separately
-using the <span class="c003">ocamlc -c</span> command (the <span class="c003">-c</span> option means &#X201C;compile only, do
-not try to link&#X201D;); this produces compiled interface files (with
-extension <span class="c003">.cmi</span>) and compiled object code files (with extension
-<span class="c003">.cmo</span>). When all units have been compiled, their <span class="c003">.cmo</span> files are
-linked together using the <span class="c003">ocamlc</span> command. For instance, the following
+using the <span class="font-tt">ocamlc -c</span> command (the <span class="font-tt">-c</span> option means “compile only, do
+not try to link”); this produces compiled interface files (with
+extension <span class="font-tt">.cmi</span>) and compiled object code files (with extension
+<span class="font-tt">.cmo</span>). When all units have been compiled, their <span class="font-tt">.cmo</span> files are
+linked together using the <span class="font-tt">ocamlc</span> command. For instance, the following
 commands compile and link a program composed of two compilation units
-<span class="c003">Aux</span> and <span class="c003">Main</span>:
+<span class="font-tt">Aux</span> and <span class="font-tt">Main</span>:
 </p><pre>$ ocamlc -c Aux.mli                     # produces aux.cmi
 $ ocamlc -c Aux.ml                      # produces aux.cmo
 $ ocamlc -c Main.mli                    # produces main.cmi
@@ -547,28 +549,28 @@ $ ocamlc -c Main.ml                     # produces main.cmo
 $ ocamlc -o theprogram Aux.cmo Main.cmo
 </pre><p>The program behaves exactly as if the following phrases were entered
 at top-level:
-</p><pre>
-module Aux: sig (* contents of Aux.mli *) end
+</p><pre>module Aux: sig (* contents of Aux.mli *) end
           = struct (* contents of Aux.ml *) end;;
 module Main: sig (* contents of Main.mli *) end
            = struct (* contents of Main.ml *) end;;
 </pre><p>
-In particular, <span class="c003">Main</span> can refer to <span class="c003">Aux</span>: the definitions and
-declarations contained in <span class="c003">Main.ml</span> and <span class="c003">Main.mli</span> can refer to
-definition in <span class="c003">Aux.ml</span>, using the <span class="c003">Aux.</span><span class="c009">ident</span> notation, provided
-these definitions are exported in <span class="c003">Aux.mli</span>.</p><p>The order in which the <span class="c003">.cmo</span> files are given to <span class="c003">ocamlc</span> during the
+In particular, <span class="font-tt">Main</span> can refer to <span class="font-tt">Aux</span>: the definitions and
+declarations contained in <span class="font-tt">Main.ml</span> and <span class="font-tt">Main.mli</span> can refer to
+definition in <span class="font-tt">Aux.ml</span>, using the <span class="font-tt">Aux.</span><span class="font-it">ident</span> notation, provided
+these definitions are exported in <span class="font-tt">Aux.mli</span>.</p><p>The order in which the <span class="font-tt">.cmo</span> files are given to <span class="font-tt">ocamlc</span> during the
 linking phase determines the order in which the module definitions
-occur. Hence, in the example above, <span class="c003">Aux</span> appears first and <span class="c003">Main</span> can
-refer to it, but <span class="c003">Aux</span> cannot refer to <span class="c003">Main</span>.</p><p>Note that only top-level structures can be mapped to
+occur. Hence, in the example above, <span class="font-tt">Aux</span> appears first and <span class="font-tt">Main</span> can
+refer to it, but <span class="font-tt">Aux</span> cannot refer to <span class="font-tt">Main</span>.</p><p>Note that only top-level structures can be mapped to
 separately-compiled files, but neither functors nor module types.
 However, all module-class objects can appear as components of a
 structure, so the solution is to put the functor or module type
 inside a structure, which can then be mapped to a file.
 
 </p>
-<hr>
-<a href="coreexamples.html"><img src="previous_motif.gif" alt="Previous"></a>
-<a href="index.html"><img src="contents_motif.gif" alt="Up"></a>
-<a href="objectexamples.html"><img src="next_motif.gif" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="coreexamples.html">« language</a><a class="next" href="objectexamples.html">OCaml »</a></div></section></div></body></html>

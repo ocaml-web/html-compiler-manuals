@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+
+
+<meta name="GENERATOR" content="hevea 1.08">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - The unix library: Unix system calls</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.09</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">The unix library: Unix system calls</a></li><li><a href="api/Unix.html"> Module <span class="font-tt">Unix</span>: Unix system calls</a></li><li><a href="api/UnixLabels.html"> Module <span class="font-tt">UnixLabels</span>: Labeled Unix system calls</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+
+<h1 class="chapter"><a name="htoc253">Chapter&nbsp;21</a>&nbsp;&nbsp;The unix library: Unix system calls</h1>
+
+The <span class="font-tt">unix</span> library makes many Unix
+system calls and system-related library functions available to
+Objective Caml programs. This chapter describes briefly the functions
+provided. Refer to sections 2&nbsp;and&nbsp;3 of the Unix manual for more
+details on the behavior of these functions.<br>
+<br>
+Not all functions are provided by all Unix variants. If some functions
+are not available, they will raise <span class="font-tt">Invalid_arg</span> when called.<br>
+<br>
+Programs that use the <span class="font-tt">unix</span> library must be linked as follows:
+<pre>        ocamlc <span class="font-it">other options</span> unix.cma <span class="font-it">other files</span>
+        ocamlopt <span class="font-it">other options</span> unix.cmxa <span class="font-it">other files</span>
+</pre>
+For interactive use of the <span class="font-tt">unix</span> library, do:
+<pre>        ocamlmktop -o mytop unix.cma
+        ./mytop
+</pre>
+or (if dynamic linking of C libraries is supported on your platform),
+start <span class="font-tt">ocaml</span> and type <span class="font-tt">#load "unix.cma";;</span>.<br>
+<br>
+
+&nbsp;&nbsp;<span>Windows:</span>
+<blockquote class="quote">
+A fairly complete emulation of the Unix system calls is provided in
+the Windows version of Objective Caml. The end of this chapter gives
+more information on the functions that are not supported under Windows.
+</blockquote>
+
+<ul>
+<li><a href="api/Unix.html"> Module <span class="font-tt">Unix</span>: Unix system calls</a></li>
+<li><a href="api/UnixLabels.html"> Module <span class="font-tt">UnixLabels</span>: Labeled Unix system calls</a></li>
+</ul>
+<br>
+<br>
+
+&nbsp;&nbsp;<span>Windows:</span>
+<blockquote class="quote">
+The Cygwin port of Objective Caml fully implements all functions from
+the Unix module. The native Win32 ports implement a subset of them.
+Below is a list of the functions that are not implemented, or only
+partially implemented, by the Win32 ports. Functions not mentioned are
+fully implemented and behave as described previously in this chapter.<br>
+<br>
+<div class="center"><table border="1" cellspacing="0" cellpadding="1" width="80%">
+<tbody><tr><td align="center" nowrap=""><span class="font-bold">Functions</span></td>
+<td align="center" nowrap=""><span class="font-bold">Comment</span></td>
+</tr>
+<tr><td valign="top" align="left" nowrap="">
+<span class="font-tt">fork</span></td>
+<td valign="top" align="left">not implemented, use <span class="font-tt">create_process</span> or threads</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">wait</span></td>
+<td valign="top" align="left">not implemented, use <span class="font-tt">waitpid</span></td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">waitpid</span></td>
+<td valign="top" align="left">can only wait for a given PID, not any child process</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">getppid</span></td>
+<td valign="top" align="left">not implemented (meaningless under Windows)</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">nice</span></td>
+<td valign="top" align="left">not implemented</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">in_channel_of_descr</span></td>
+<td valign="top" align="left">does not work on sockets under Windows
+95, 98, ME; works fine under NT, 2000, XP</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">out_channel_of_descr</span></td>
+<td valign="top" align="left">ditto</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">truncate</span>, <span class="font-tt">ftruncate</span></td>
+<td valign="top" align="left">not implemented</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">lstat</span>, <span class="font-tt">fstat</span></td>
+<td valign="top" align="left">not implemented</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">link</span>, <span class="font-tt">symlink</span>, <span class="font-tt">readlink</span></td>
+<td valign="top" align="left">not implemented (no links under
+Windows)</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">fchmod</span></td>
+<td valign="top" align="left">not implemented</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">chown</span>, <span class="font-tt">fchown</span></td>
+<td valign="top" align="left">not implemented (make no sense on a DOS
+file system)</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">umask</span></td>
+<td valign="top" align="left">not implemented</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">set_nonblock</span>, <span class="font-tt">clear_nonblock</span></td>
+<td valign="top" align="left">implemented as dummy
+functions; use threads instead of non-blocking I/O</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">rewinddir</span></td>
+<td valign="top" align="left">not implemented; re-open the directory instead</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">mkfifo</span></td>
+<td valign="top" align="left">not implemented</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">select</span></td>
+<td valign="top" align="left">implemented, but works only for sockets; use threads
+ if you need to wait on other kinds of file descriptors</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">lockf</span></td>
+<td valign="top" align="left">not implemented</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">kill</span>, <span class="font-tt">pause</span></td>
+<td valign="top" align="left">not implemented (no inter-process signals in Windows)</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">alarm</span>, <span class="font-tt">times</span></td>
+<td valign="top" align="left">not implemented</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">getitimer</span>, <span class="font-tt">setitimer</span></td>
+<td valign="top" align="left">not implemented</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">getuid</span>, <span class="font-tt">getgid</span></td>
+<td valign="top" align="left">always return 1</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">getgid</span>, <span class="font-tt">getegid</span>, <span class="font-tt">getgroups</span></td>
+<td valign="top" align="left">not implemented</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">setuid</span>, <span class="font-tt">setgid</span></td>
+<td valign="top" align="left">not implemented</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">getpwnam</span>, <span class="font-tt">getpwuid</span></td>
+<td valign="top" align="left">always raise <span class="font-tt">Not_found</span></td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">getgrnam</span>, <span class="font-tt">getgrgid</span></td>
+<td valign="top" align="left">always raise <span class="font-tt">Not_found</span></td>
+</tr>
+<tr><td valign="top" align="left" nowrap="">type <span class="font-tt">socket_domain</span></td>
+<td valign="top" align="left">the domain <span class="font-tt">PF_UNIX</span> is not supported;
+<span class="font-tt">PF_INET</span> is fully supported</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">open_connection</span></td>
+<td valign="top" align="left">does not work under Windows
+95, 98, ME; works fine under NT, 2000, XP</td>
+</tr>
+<tr><td valign="top" align="left" nowrap=""><span class="font-tt">establish_server</span></td>
+<td valign="top" align="left">not implemented; use threads</td>
+</tr>
+<tr><td valign="top" align="left" nowrap="">terminal functions (<span class="font-tt">tc*</span>)</td>
+<td valign="top" align="left">not implemented</td>
+</tr></tbody></table></div></blockquote>
+
+
+
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual034.html">« library</a><a class="next" href="manual036.html">library: arbitrary-precision rational arithmetic »</a></div></section></div></body></html>

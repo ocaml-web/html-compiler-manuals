@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"><html><head><meta charset="UTF-8">
+
+
+<meta name="GENERATOR" content="hevea 1.09">
+<link rel="stylesheet" type="text/css" href="manual.css">
+<title>OCaml - Values</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>Caml language</nav><ul id="part-menu"><li><a href="manual008.html">Caml language</a></li><li><a href="manual021.html">extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 3.10</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Values</a></li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h2 class="section"><a name="htoc53">6.2</a>&nbsp;&nbsp;Values</h2><p>This section describes the kinds of values that are manipulated by
+Objective Caml programs.</p><h3 class="subsection"><a name="htoc54">6.2.1</a>&nbsp;&nbsp;Base values</h3><h4 class="subsubsection">Integer numbers</h4><p>Integer values are integer numbers from −2<sup>30</sup> to 2<sup>30</sup>−1, that
+is −1073741824 to 1073741823. The implementation may support a
+wider range of integer values: on 64-bit platforms, the current
+implementation supports integers ranging from −2<sup>62</sup> to 2<sup>62</sup>−1.</p><h4 class="subsubsection">Floating-point numbers</h4><p>Floating-point values are numbers in floating-point representation.
+The current implementation uses double-precision floating-point
+numbers conforming to the IEEE 754 standard, with 53 bits of mantissa
+and an exponent ranging from −1022 to 1023.</p><h4 class="subsubsection">Characters</h4><p>Character values are represented as 8-bit integers between 0 and 255.
+Character codes between 0 and 127 are interpreted following the ASCII
+standard. The current implementation interprets character codes
+between 128 and 255 following the ISO 8859-1 standard.</p><h4 class="subsubsection">Character strings</h4><p> <a name="s:string-val"></a></p><p>String values are finite sequences of characters. The current
+implementation supports strings containing up to 2<sup>24</sup> − 5
+characters (16777211 characters); on 64-bit platforms, the limit is
+2<sup>57</sup> − 9.</p><h3 class="subsection"><a name="htoc55">6.2.2</a>&nbsp;&nbsp;Tuples</h3><p>Tuples of values are written (<span class="font-it">v</span><sub>1</sub>, …, <span class="font-it">v<sub>n</sub></span>), standing for the
+<span class="font-it">n</span>-tuple of values <span class="font-it">v</span><sub>1</sub> to <span class="font-it">v<sub>n</sub></span>. The current implementation
+supports tuple of up to 2<sup>22</sup> − 1 elements (4194303 elements).</p><h3 class="subsection"><a name="htoc56">6.2.3</a>&nbsp;&nbsp;Records</h3><p>Record values are labeled tuples of values. The record value written
+{ <span class="font-it">field</span><sub>1</sub> = <span class="font-it">v</span><sub>1</sub>; …; <span class="font-it">field<sub>n</sub></span> = <span class="font-it">v<sub>n</sub></span> } associates the value
+<span class="font-it">v<sub>i</sub></span> to the record field <span class="font-it">field<sub>i</sub></span>, for <span class="font-it">i</span> = 1 … <span class="font-it">n</span>. The current
+implementation supports records with up to 2<sup>22</sup> − 1 fields
+(4194303 fields).</p><h3 class="subsection"><a name="htoc57">6.2.4</a>&nbsp;&nbsp;Arrays</h3><p>Arrays are finite, variable-sized sequences of values of the same
+type. The current implementation supports arrays containing up to
+2<sup>22</sup> − 1 elements (4194303 elements) unless the elements are
+floating-point numbers (2097151 elements in this case); on 64-bit
+platforms, the limit is 2<sup>54</sup> − 1 for all arrays.</p><h3 class="subsection"><a name="htoc58">6.2.5</a>&nbsp;&nbsp;Variant values</h3><p>Variant values are either a constant constructor, or a pair of a
+non-constant constructor and a value. The former case is written
+<span class="font-it">constr</span>; the latter case is written <span class="font-it">constr</span>(<span class="font-it">v</span>), where <span class="font-it">v</span> is said
+to be the argument of the non-constant constructor <span class="font-it">constr</span>.</p><p>The following constants are treated like built-in constant
+constructors:
+</p><div class="center"><table border="1" cellspacing="0" cellpadding="1" width="80%"><tbody><tr><td align="center" nowrap=""><span class="font-bold">Constant</span></td><td align="center" nowrap=""><span class="font-bold">Constructor</span></td></tr>
+<tr><td align="left" nowrap="">
+<span class="font-tt">false</span></td><td align="left" nowrap="">the boolean false</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">true</span></td><td align="left" nowrap="">the boolean true</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">()</span></td><td align="left" nowrap="">the “unit” value</td></tr>
+<tr><td align="left" nowrap=""><span class="font-tt">[]</span></td><td align="left" nowrap="">the empty list</td></tr>
+</tbody></table></div><p>The current implementation limits each variant type to have at most
+246 non-constant constructors.</p><h3 class="subsection"><a name="htoc59">6.2.6</a>&nbsp;&nbsp;Polymorphic variants</h3><p>Polymorphic variants are an alternate form of variant values, not
+belonging explicitly to a predefined variant type, and following
+specific typing rules. They can be either constant, written
+<span class="syntax-token"><span class="font-tt">`</span></span><span class="font-it"><a href="manual011.html#tag-name"><span class="nonterminal">tag-name</span></a></span>, or non-constant, written <span class="syntax-token"><span class="font-tt">`</span></span><span class="font-it"><a href="manual011.html#tag-name"><span class="nonterminal">tag-name</span></a></span>(<span class="font-it">v</span>).</p><h3 class="subsection"><a name="htoc60">6.2.7</a>&nbsp;&nbsp;Functions</h3><p>Functional values are mappings from values to values.</p><h3 class="subsection"><a name="htoc61">6.2.8</a>&nbsp;&nbsp;Objects</h3><p>Objects are composed of a hidden internal state which is a
+record of instance variables, and a set of methods for accessing and
+modifying these variables. The structure of an object is described by
+the toplevel class that created it.</p>
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="lex.html">« conventions</a><a class="next" href="manual011.html">6.3&nbsp;&nbsp;Names »</a></div></section></div></body></html>

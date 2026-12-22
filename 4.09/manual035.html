@@ -1,279 +1,278 @@
-<!DOCTYPE html>
-<html>
-<head>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
 
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="generator" content="hevea 2.32">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>8.13  Attributes</title>
-</head>
-<body>
-<a href="manual034.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="manual036.html"><img src="next_motif.svg" alt="Next"></a>
-<hr>
-<h2 class="section" id="sec264">8.13  Attributes</h2>
+<title>OCaml - 8.13&nbsp;&nbsp;Attributes</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>language</nav><ul id="part-menu"><li><a href="language.html">language</a></li><li><a href="extn.html">extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.09</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">8.13&nbsp;&nbsp;Attributes</a></li><li><a href="manual035.html#sec265">8.13.1&nbsp;&nbsp;Built-in attributes</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h2 class="section" id="sec264">8.13&nbsp;&nbsp;Attributes</h2>
 <ul>
-<li><a href="manual035.html#sec265">8.13.1  Built-in attributes</a>
+<li><a href="manual035.html#sec265">8.13.1&nbsp;&nbsp;Built-in attributes</a>
 </li></ul>
 <p><a id="s:attributes"></a></p><p><a id="hevea_manual.kwd228"></a></p><p>(Introduced in OCaml 4.02,
 infix notations for constructs other than expressions added in 4.03)</p><p>Attributes are “decorations” of the syntax tree which are mostly
 ignored by the type-checker but can be used by external tools. An
 attribute is made of an identifier and a payload, which can be a
-structure, a type expression (prefixed with <span class="c003">:</span>), a signature
-(prefixed with <span class="c003">:</span>) or a pattern (prefixed with <span class="c003">?</span>) optionally
-followed by a <span class="c003">when</span> clause:</p><div class="syntax"><table class="display dcenter"><tr class="c019"><td class="dcell"><table class="c001 cellpading0"><tr><td class="c018">
-<a class="syntax" id="attr-id"><span class="c010">attr-id</span></a></td><td class="c015">::=</td><td class="c017">
-<a class="syntax" href="lex.html#lowercase-ident"><span class="c010">lowercase-ident</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017">  <a class="syntax" href="lex.html#capitalized-ident"><span class="c010">capitalized-ident</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017">  <a class="syntax" href="#attr-id"><span class="c010">attr-id</span></a> <span class="c004">.</span>  <a class="syntax" href="#attr-id"><span class="c010">attr-id</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" id="attr-payload"><span class="c010">attr-payload</span></a></td><td class="c015">::=</td><td class="c017">
-[ <a class="syntax" href="modules.html#module-items"><span class="c010">module-items</span></a> ]
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017">  <span class="c004">:</span> <a class="syntax" href="types.html#typexpr"><span class="c010">typexpr</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017">  <span class="c004">:</span> [ <a class="syntax" href="modtypes.html#specification"><span class="c010">specification</span></a> ]
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017">  <span class="c004">?</span> <a class="syntax" href="patterns.html#pattern"><span class="c010">pattern</span></a>  [<span class="c004">when</span> <a class="syntax" href="expr.html#expr"><span class="c010">expr</span></a>]
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-</table></td></tr>
-</table></div><p>The first form of attributes is attached with a postfix notation on
-“algebraic” categories:</p><div class="syntax"><table class="display dcenter"><tr class="c019"><td class="dcell"><table class="c001 cellpading0"><tr><td class="c018">
-<a class="syntax" id="attribute"><span class="c010">attribute</span></a></td><td class="c015">::=</td><td class="c017">
-<span class="c004">[@</span> <a class="syntax" href="#attr-id"><span class="c010">attr-id</span></a>  <a class="syntax" href="#attr-payload"><span class="c010">attr-payload</span></a> <span class="c004">]</span>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="expr.html#expr"><span class="c010">expr</span></a></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="expr.html#expr"><span class="c010">expr</span></a>  <a class="syntax" href="#attribute"><span class="c010">attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="types.html#typexpr"><span class="c010">typexpr</span></a></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="types.html#typexpr"><span class="c010">typexpr</span></a>  <a class="syntax" href="#attribute"><span class="c010">attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="patterns.html#pattern"><span class="c010">pattern</span></a></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="patterns.html#pattern"><span class="c010">pattern</span></a>  <a class="syntax" href="#attribute"><span class="c010">attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a>  <a class="syntax" href="#attribute"><span class="c010">attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a>  <a class="syntax" href="#attribute"><span class="c010">attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">class-expr</span></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="classes.html#class-expr"><span class="c010">class-expr</span></a>  <a class="syntax" href="#attribute"><span class="c010">attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">class-type</span></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="classes.html#class-type"><span class="c010">class-type</span></a>  <a class="syntax" href="#attribute"><span class="c010">attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-</table></td></tr>
-</table></div><p>This form of attributes can also be inserted after the <span class="c004">`</span><a class="syntax" href="names.html#tag-name"><span class="c010">tag-name</span></a>
-in polymorphic variant type expressions (<a class="syntax" href="types.html#tag-spec-first"><span class="c010">tag-spec-first</span></a>, <a class="syntax" href="types.html#tag-spec"><span class="c010">tag-spec</span></a>,
-<a class="syntax" href="types.html#tag-spec-full"><span class="c010">tag-spec-full</span></a>) or after the <a class="syntax" href="names.html#method-name"><span class="c010">method-name</span></a> in <a class="syntax" href="types.html#method-type"><span class="c010">method-type</span></a>.</p><p>The same syntactic form is also used to attach attributes to labels and
-constructors in type declarations:</p><div class="syntax"><table class="display dcenter"><tr class="c019"><td class="dcell"><table class="c001 cellpading0"><tr><td class="c018">
-<span class="c010">field-decl</span></td><td class="c015">::=</td><td class="c017">
-[<span class="c004">mutable</span>] <a class="syntax" href="names.html#field-name"><span class="c010">field-name</span></a> <span class="c004">:</span>  <a class="syntax" href="types.html#poly-typexpr"><span class="c010">poly-typexpr</span></a>  {<a class="syntax" href="#attribute"><span class="c010">attribute</span></a>}
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="typedecl.html#constr-decl"><span class="c010">constr-decl</span></a></td><td class="c015">::=</td><td class="c017">
-(<a class="syntax" href="names.html#constr-name"><span class="c010">constr-name</span></a> ∣  <span class="c004">()</span>) [ <span class="c004">of</span> <a class="syntax" href="typedecl.html#constr-args"><span class="c010">constr-args</span></a> ]  {<a class="syntax" href="#attribute"><span class="c010">attribute</span></a>}
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-</table></td></tr>
-</table></div><p>Note: when a label declaration is followed by a semi-colon, attributes
+structure, a type expression (prefixed with <span class="font-tt">:</span>), a signature
+(prefixed with <span class="font-tt">:</span>) or a pattern (prefixed with <span class="font-tt">?</span>) optionally
+followed by a <span class="font-tt">when</span> clause:</p><div class="syntax"><table class="display dcenter"><tbody><tr class="hevea-c019"><td class="dcell"><table class="cellpading0 hevea-c001"><tbody><tr><td class="hevea-c018">
+<a class="syntax" id="attr-id"><span class="nonterminal">attr-id</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
+<a class="syntax" href="lex.html#lowercase-ident"><span class="nonterminal">lowercase-ident</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;&nbsp;<a class="syntax" href="lex.html#capitalized-ident"><span class="nonterminal">capitalized-ident</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;&nbsp;<a class="syntax" href="#attr-id"><span class="nonterminal">attr-id</span></a>&nbsp;<span class="syntax-token">.</span>&nbsp;&nbsp;<a class="syntax" href="#attr-id"><span class="nonterminal">attr-id</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" id="attr-payload"><span class="nonterminal">attr-payload</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
+[&nbsp;<a class="syntax" href="modules.html#module-items"><span class="nonterminal">module-items</span></a>&nbsp;]
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;&nbsp;<span class="syntax-token">:</span>&nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;&nbsp;<span class="syntax-token">:</span>&nbsp;[&nbsp;<a class="syntax" href="modtypes.html#specification"><span class="nonterminal">specification</span></a>&nbsp;]
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;&nbsp;<span class="syntax-token">?</span>&nbsp;<a class="syntax" href="patterns.html#pattern"><span class="nonterminal">pattern</span></a>&nbsp;&nbsp;[<span class="syntax-token">when</span>&nbsp;<a class="syntax" href="expr.html#expr"><span class="nonterminal">expr</span></a>]
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table></div><p>The first form of attributes is attached with a postfix notation on
+“algebraic” categories:</p><div class="syntax"><table class="display dcenter"><tbody><tr class="hevea-c019"><td class="dcell"><table class="cellpading0 hevea-c001"><tbody><tr><td class="hevea-c018">
+<a class="syntax" id="attribute"><span class="nonterminal">attribute</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
+<span class="syntax-token">[@</span>&nbsp;<a class="syntax" href="#attr-id"><span class="nonterminal">attr-id</span></a>&nbsp;&nbsp;<a class="syntax" href="#attr-payload"><span class="nonterminal">attr-payload</span></a>&nbsp;<span class="syntax-token">]</span>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="expr.html#expr"><span class="nonterminal">expr</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="expr.html#expr"><span class="nonterminal">expr</span></a>&nbsp;&nbsp;<a class="syntax" href="#attribute"><span class="nonterminal">attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>&nbsp;&nbsp;<a class="syntax" href="#attribute"><span class="nonterminal">attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="patterns.html#pattern"><span class="nonterminal">pattern</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="patterns.html#pattern"><span class="nonterminal">pattern</span></a>&nbsp;&nbsp;<a class="syntax" href="#attribute"><span class="nonterminal">attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a>&nbsp;&nbsp;<a class="syntax" href="#attribute"><span class="nonterminal">attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>&nbsp;&nbsp;<a class="syntax" href="#attribute"><span class="nonterminal">attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">class-expr</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="classes.html#class-expr"><span class="nonterminal">class-expr</span></a>&nbsp;&nbsp;<a class="syntax" href="#attribute"><span class="nonterminal">attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">class-type</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="classes.html#class-type"><span class="nonterminal">class-type</span></a>&nbsp;&nbsp;<a class="syntax" href="#attribute"><span class="nonterminal">attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table></div><p>This form of attributes can also be inserted after the <span class="syntax-token">`</span><a class="syntax" href="names.html#tag-name"><span class="nonterminal">tag-name</span></a>
+in polymorphic variant type expressions (<a class="syntax" href="types.html#tag-spec-first"><span class="nonterminal">tag-spec-first</span></a>, <a class="syntax" href="types.html#tag-spec"><span class="nonterminal">tag-spec</span></a>,
+<a class="syntax" href="types.html#tag-spec-full"><span class="nonterminal">tag-spec-full</span></a>) or after the <a class="syntax" href="names.html#method-name"><span class="nonterminal">method-name</span></a> in <a class="syntax" href="types.html#method-type"><span class="nonterminal">method-type</span></a>.</p><p>The same syntactic form is also used to attach attributes to labels and
+constructors in type declarations:</p><div class="syntax"><table class="display dcenter"><tbody><tr class="hevea-c019"><td class="dcell"><table class="cellpading0 hevea-c001"><tbody><tr><td class="hevea-c018">
+<span class="nonterminal">field-decl</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">
+[<span class="syntax-token">mutable</span>]&nbsp;<a class="syntax" href="names.html#field-name"><span class="nonterminal">field-name</span></a>&nbsp;<span class="syntax-token">:</span>&nbsp;&nbsp;<a class="syntax" href="types.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a>&nbsp;&nbsp;{<a class="syntax" href="#attribute"><span class="nonterminal">attribute</span></a>}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="typedecl.html#constr-decl"><span class="nonterminal">constr-decl</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
+(<a class="syntax" href="names.html#constr-name"><span class="nonterminal">constr-name</span></a>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token">()</span>)&nbsp;[&nbsp;<span class="syntax-token">of</span>&nbsp;<a class="syntax" href="typedecl.html#constr-args"><span class="nonterminal">constr-args</span></a>&nbsp;]&nbsp;&nbsp;{<a class="syntax" href="#attribute"><span class="nonterminal">attribute</span></a>}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table></div><p>Note: when a label declaration is followed by a semi-colon, attributes
 can also be put after the semi-colon (in which case they are merged to
 those specified before).</p><p>The second form of attributes are attached to “blocks” such as type
-declarations, class fields, etc:</p><div class="syntax"><table class="display dcenter"><tr class="c019"><td class="dcell"><table class="c001 cellpading0"><tr><td class="c018">
-<a class="syntax" id="item-attribute"><span class="c010">item-attribute</span></a></td><td class="c015">::=</td><td class="c017">
-<span class="c004">[@@</span> <a class="syntax" href="#attr-id"><span class="c010">attr-id</span></a>  <a class="syntax" href="#attr-payload"><span class="c010">attr-payload</span></a> <span class="c004">]</span>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">typedef</span></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="typedecl.html#typedef"><span class="c010">typedef</span></a>  <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">exception-definition</span></td><td class="c015">::=</td><td class="c017">
-<span class="c004">exception</span> <a class="syntax" href="typedecl.html#constr-decl"><span class="c010">constr-decl</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">exception</span> <a class="syntax" href="names.html#constr-name"><span class="c010">constr-name</span></a> <span class="c004">=</span>  <a class="syntax" href="names.html#constr"><span class="c010">constr</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">module-items</span></td><td class="c015">::=</td><td class="c017">
-[<span class="c004">;;</span>] ( <a class="syntax" href="modules.html#definition"><span class="c010">definition</span></a> ∣  <a class="syntax" href="expr.html#expr"><span class="c010">expr</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> } )  { [<span class="c004">;;</span>] <a class="syntax" href="modules.html#definition"><span class="c010">definition</span></a> ∣  <span class="c004">;;</span> <a class="syntax" href="expr.html#expr"><span class="c010">expr</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> } }  [<span class="c004">;;</span>]
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">class-binding</span></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="classes.html#class-binding"><span class="c010">class-binding</span></a>  <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">class-spec</span></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="classes.html#class-spec"><span class="c010">class-spec</span></a>  <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">classtype-def</span></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="classes.html#classtype-def"><span class="c010">classtype-def</span></a>  <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="modules.html#definition"><span class="c010">definition</span></a></td><td class="c015">::=</td><td class="c017">
-<span class="c004">let</span> [<span class="c004">rec</span>] <a class="syntax" href="expr.html#let-binding"><span class="c010">let-binding</span></a>  { <span class="c004">and</span> <a class="syntax" href="expr.html#let-binding"><span class="c010">let-binding</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">external</span> <a class="syntax" href="names.html#value-name"><span class="c010">value-name</span></a> <span class="c004">:</span>  <a class="syntax" href="types.html#typexpr"><span class="c010">typexpr</span></a> <span class="c004">=</span>  <a class="syntax" href="intfc.html#external-declaration"><span class="c010">external-declaration</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="typedecl.html#type-definition"><span class="c010">type-definition</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="typedecl.html#exception-definition"><span class="c010">exception-definition</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="classes.html#class-definition"><span class="c010">class-definition</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="classes.html#classtype-definition"><span class="c010">classtype-definition</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">module</span> <a class="syntax" href="names.html#module-name"><span class="c010">module-name</span></a>  { <span class="c004">(</span> <a class="syntax" href="names.html#module-name"><span class="c010">module-name</span></a> <span class="c004">:</span>  <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a> <span class="c004">)</span> }
- [ <span class="c004">:</span> <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a> ]  <span class="c004">=</span>  <a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">module</span> <span class="c004">type</span> <a class="syntax" href="names.html#modtype-name"><span class="c010">modtype-name</span></a> <span class="c004">=</span>  <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">open</span> <a class="syntax" href="names.html#module-path"><span class="c010">module-path</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">include</span> <a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">module</span> <span class="c004">rec</span> <a class="syntax" href="names.html#module-name"><span class="c010">module-name</span></a> <span class="c004">:</span>  <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a> <span class="c004">=</span> 
- <a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> } 
- { <span class="c004">and</span> <a class="syntax" href="names.html#module-name"><span class="c010">module-name</span></a> <span class="c004">:</span>  <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a> <span class="c004">=</span>  <a class="syntax" href="modules.html#module-expr"><span class="c010">module-expr</span></a> 
- { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> } }
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="modtypes.html#specification"><span class="c010">specification</span></a></td><td class="c015">::=</td><td class="c017">
-<span class="c004">val</span> <a class="syntax" href="names.html#value-name"><span class="c010">value-name</span></a> <span class="c004">:</span>  <a class="syntax" href="types.html#typexpr"><span class="c010">typexpr</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">external</span> <a class="syntax" href="names.html#value-name"><span class="c010">value-name</span></a> <span class="c004">:</span>  <a class="syntax" href="types.html#typexpr"><span class="c010">typexpr</span></a> <span class="c004">=</span>  <a class="syntax" href="intfc.html#external-declaration"><span class="c010">external-declaration</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="typedecl.html#type-definition"><span class="c010">type-definition</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">exception</span> <a class="syntax" href="typedecl.html#constr-decl"><span class="c010">constr-decl</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="classes.html#class-specification"><span class="c010">class-specification</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="classes.html#classtype-definition"><span class="c010">classtype-definition</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">module</span> <a class="syntax" href="names.html#module-name"><span class="c010">module-name</span></a> <span class="c004">:</span>  <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">module</span> <a class="syntax" href="names.html#module-name"><span class="c010">module-name</span></a>  { <span class="c004">(</span> <a class="syntax" href="names.html#module-name"><span class="c010">module-name</span></a> <span class="c004">:</span>  <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a> <span class="c004">)</span> }
-<span class="c004">:</span>  <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">module</span> <span class="c004">type</span> <a class="syntax" href="names.html#modtype-name"><span class="c010">modtype-name</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">module</span> <span class="c004">type</span> <a class="syntax" href="names.html#modtype-name"><span class="c010">modtype-name</span></a> <span class="c004">=</span>  <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">open</span> <a class="syntax" href="names.html#module-path"><span class="c010">module-path</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <span class="c004">include</span> <a class="syntax" href="modtypes.html#module-type"><span class="c010">module-type</span></a>  { <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a> }
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">class-field-spec</span></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="classes.html#class-field-spec"><span class="c010">class-field-spec</span></a>  <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="classes.html#class-field"><span class="c010">class-field</span></a></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="classes.html#class-field"><span class="c010">class-field</span></a>  <a class="syntax" href="#item-attribute"><span class="c010">item-attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-</table></td></tr>
-</table></div><p>A third form of attributes appears as stand-alone structure or
+declarations, class fields, etc:</p><div class="syntax"><table class="display dcenter"><tbody><tr class="hevea-c019"><td class="dcell"><table class="cellpading0 hevea-c001"><tbody><tr><td class="hevea-c018">
+<a class="syntax" id="item-attribute"><span class="nonterminal">item-attribute</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
+<span class="syntax-token">[@@</span>&nbsp;<a class="syntax" href="#attr-id"><span class="nonterminal">attr-id</span></a>&nbsp;&nbsp;<a class="syntax" href="#attr-payload"><span class="nonterminal">attr-payload</span></a>&nbsp;<span class="syntax-token">]</span>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">typedef</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="typedecl.html#typedef"><span class="nonterminal">typedef</span></a>&nbsp;&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">exception-definition</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">
+<span class="syntax-token">exception</span>&nbsp;<a class="syntax" href="typedecl.html#constr-decl"><span class="nonterminal">constr-decl</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">exception</span>&nbsp;<a class="syntax" href="names.html#constr-name"><span class="nonterminal">constr-name</span></a>&nbsp;<span class="syntax-token">=</span>&nbsp;&nbsp;<a class="syntax" href="names.html#constr"><span class="nonterminal">constr</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">module-items</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">
+[<span class="syntax-token">;;</span>]&nbsp;(&nbsp;<a class="syntax" href="modules.html#definition"><span class="nonterminal">definition</span></a>&nbsp;∣&nbsp;&nbsp;<a class="syntax" href="expr.html#expr"><span class="nonterminal">expr</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}&nbsp;)&nbsp;&nbsp;{&nbsp;[<span class="syntax-token">;;</span>]&nbsp;<a class="syntax" href="modules.html#definition"><span class="nonterminal">definition</span></a>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token">;;</span>&nbsp;<a class="syntax" href="expr.html#expr"><span class="nonterminal">expr</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}&nbsp;}&nbsp;&nbsp;[<span class="syntax-token">;;</span>]
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">class-binding</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="classes.html#class-binding"><span class="nonterminal">class-binding</span></a>&nbsp;&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">class-spec</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="classes.html#class-spec"><span class="nonterminal">class-spec</span></a>&nbsp;&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">classtype-def</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="classes.html#classtype-def"><span class="nonterminal">classtype-def</span></a>&nbsp;&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="modules.html#definition"><span class="nonterminal">definition</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
+<span class="syntax-token">let</span>&nbsp;[<span class="syntax-token">rec</span>]&nbsp;<a class="syntax" href="expr.html#let-binding"><span class="nonterminal">let-binding</span></a>&nbsp;&nbsp;{&nbsp;<span class="syntax-token">and</span>&nbsp;<a class="syntax" href="expr.html#let-binding"><span class="nonterminal">let-binding</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">external</span>&nbsp;<a class="syntax" href="names.html#value-name"><span class="nonterminal">value-name</span></a>&nbsp;<span class="syntax-token">:</span>&nbsp;&nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>&nbsp;<span class="syntax-token">=</span>&nbsp;&nbsp;<a class="syntax" href="intfc.html#external-declaration"><span class="nonterminal">external-declaration</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="typedecl.html#type-definition"><span class="nonterminal">type-definition</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="typedecl.html#exception-definition"><span class="nonterminal">exception-definition</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="classes.html#class-definition"><span class="nonterminal">class-definition</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="classes.html#classtype-definition"><span class="nonterminal">classtype-definition</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">module</span>&nbsp;<a class="syntax" href="names.html#module-name"><span class="nonterminal">module-name</span></a>&nbsp;&nbsp;{&nbsp;<span class="syntax-token">(</span>&nbsp;<a class="syntax" href="names.html#module-name"><span class="nonterminal">module-name</span></a>&nbsp;<span class="syntax-token">:</span>&nbsp;&nbsp;<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>&nbsp;<span class="syntax-token">)</span>&nbsp;}
+&nbsp;[&nbsp;<span class="syntax-token">:</span>&nbsp;<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>&nbsp;]&nbsp;&nbsp;<span class="syntax-token">=</span>&nbsp;&nbsp;<a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">module</span>&nbsp;<span class="syntax-token">type</span>&nbsp;<a class="syntax" href="names.html#modtype-name"><span class="nonterminal">modtype-name</span></a>&nbsp;<span class="syntax-token">=</span>&nbsp;&nbsp;<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">open</span>&nbsp;<a class="syntax" href="names.html#module-path"><span class="nonterminal">module-path</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">include</span>&nbsp;<a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">module</span>&nbsp;<span class="syntax-token">rec</span>&nbsp;<a class="syntax" href="names.html#module-name"><span class="nonterminal">module-name</span></a>&nbsp;<span class="syntax-token">:</span>&nbsp;&nbsp;<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>&nbsp;<span class="syntax-token">=</span>&nbsp;
+&nbsp;<a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}&nbsp;
+&nbsp;{&nbsp;<span class="syntax-token">and</span>&nbsp;<a class="syntax" href="names.html#module-name"><span class="nonterminal">module-name</span></a>&nbsp;<span class="syntax-token">:</span>&nbsp;&nbsp;<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>&nbsp;<span class="syntax-token">=</span>&nbsp;&nbsp;<a class="syntax" href="modules.html#module-expr"><span class="nonterminal">module-expr</span></a>&nbsp;
+&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="modtypes.html#specification"><span class="nonterminal">specification</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
+<span class="syntax-token">val</span>&nbsp;<a class="syntax" href="names.html#value-name"><span class="nonterminal">value-name</span></a>&nbsp;<span class="syntax-token">:</span>&nbsp;&nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">external</span>&nbsp;<a class="syntax" href="names.html#value-name"><span class="nonterminal">value-name</span></a>&nbsp;<span class="syntax-token">:</span>&nbsp;&nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>&nbsp;<span class="syntax-token">=</span>&nbsp;&nbsp;<a class="syntax" href="intfc.html#external-declaration"><span class="nonterminal">external-declaration</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="typedecl.html#type-definition"><span class="nonterminal">type-definition</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">exception</span>&nbsp;<a class="syntax" href="typedecl.html#constr-decl"><span class="nonterminal">constr-decl</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="classes.html#class-specification"><span class="nonterminal">class-specification</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="classes.html#classtype-definition"><span class="nonterminal">classtype-definition</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">module</span>&nbsp;<a class="syntax" href="names.html#module-name"><span class="nonterminal">module-name</span></a>&nbsp;<span class="syntax-token">:</span>&nbsp;&nbsp;<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">module</span>&nbsp;<a class="syntax" href="names.html#module-name"><span class="nonterminal">module-name</span></a>&nbsp;&nbsp;{&nbsp;<span class="syntax-token">(</span>&nbsp;<a class="syntax" href="names.html#module-name"><span class="nonterminal">module-name</span></a>&nbsp;<span class="syntax-token">:</span>&nbsp;&nbsp;<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>&nbsp;<span class="syntax-token">)</span>&nbsp;}
+<span class="syntax-token">:</span>&nbsp;&nbsp;<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">module</span>&nbsp;<span class="syntax-token">type</span>&nbsp;<a class="syntax" href="names.html#modtype-name"><span class="nonterminal">modtype-name</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">module</span>&nbsp;<span class="syntax-token">type</span>&nbsp;<a class="syntax" href="names.html#modtype-name"><span class="nonterminal">modtype-name</span></a>&nbsp;<span class="syntax-token">=</span>&nbsp;&nbsp;<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">open</span>&nbsp;<a class="syntax" href="names.html#module-path"><span class="nonterminal">module-path</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<span class="syntax-token">include</span>&nbsp;<a class="syntax" href="modtypes.html#module-type"><span class="nonterminal">module-type</span></a>&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">class-field-spec</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="classes.html#class-field-spec"><span class="nonterminal">class-field-spec</span></a>&nbsp;&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="classes.html#class-field"><span class="nonterminal">class-field</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="classes.html#class-field"><span class="nonterminal">class-field</span></a>&nbsp;&nbsp;<a class="syntax" href="#item-attribute"><span class="nonterminal">item-attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table></div><p>A third form of attributes appears as stand-alone structure or
 signature items in the module or class sub-languages. They are not
-attached to any specific node in the syntax tree:</p><div class="syntax"><table class="display dcenter"><tr class="c019"><td class="dcell"><table class="c001 cellpading0"><tr><td class="c018">
-<a class="syntax" id="floating-attribute"><span class="c010">floating-attribute</span></a></td><td class="c015">::=</td><td class="c017">
-<span class="c004">[@@@</span> <a class="syntax" href="#attr-id"><span class="c010">attr-id</span></a>  <a class="syntax" href="#attr-payload"><span class="c010">attr-payload</span></a> <span class="c004">]</span>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="modules.html#definition"><span class="c010">definition</span></a></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="#floating-attribute"><span class="c010">floating-attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="modtypes.html#specification"><span class="c010">specification</span></a></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="#floating-attribute"><span class="c010">floating-attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<span class="c010">class-field-spec</span></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="#floating-attribute"><span class="c010">floating-attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-<tr><td class="c018">
-<a class="syntax" href="classes.html#class-field"><span class="c010">class-field</span></a></td><td class="c015">::=</td><td class="c017"> ...
- </td></tr>
-<tr><td class="c018">&nbsp;</td><td class="c015">∣</td><td class="c017"> <a class="syntax" href="#floating-attribute"><span class="c010">floating-attribute</span></a>
- </td></tr>
-<tr><td class="c018">&nbsp;</td></tr>
-</table></td></tr>
-</table></div><p>(Note: contrary to what the grammar above describes, <span class="c010">item-attributes</span>
-cannot be attached to these floating attributes in <a class="syntax" href="classes.html#class-field-spec"><span class="c010">class-field-spec</span></a>
-and <a class="syntax" href="classes.html#class-field"><span class="c010">class-field</span></a>.)</p><p>It is also possible to specify attributes using an infix syntax. For instance:</p><pre>let[@foo] x = 2 in x + 1          === (let x = 2 [@@foo] in x + 1)
+attached to any specific node in the syntax tree:</p><div class="syntax"><table class="display dcenter"><tbody><tr class="hevea-c019"><td class="dcell"><table class="cellpading0 hevea-c001"><tbody><tr><td class="hevea-c018">
+<a class="syntax" id="floating-attribute"><span class="nonterminal">floating-attribute</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">
+<span class="syntax-token">[@@@</span>&nbsp;<a class="syntax" href="#attr-id"><span class="nonterminal">attr-id</span></a>&nbsp;&nbsp;<a class="syntax" href="#attr-payload"><span class="nonterminal">attr-payload</span></a>&nbsp;<span class="syntax-token">]</span>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="modules.html#definition"><span class="nonterminal">definition</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="#floating-attribute"><span class="nonterminal">floating-attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="modtypes.html#specification"><span class="nonterminal">specification</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="#floating-attribute"><span class="nonterminal">floating-attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<span class="nonterminal">class-field-spec</span></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="#floating-attribute"><span class="nonterminal">floating-attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+<tr><td class="hevea-c018">
+<a class="syntax" href="classes.html#class-field"><span class="nonterminal">class-field</span></a></td><td class="hevea-c015">::=</td><td class="hevea-c017">&nbsp;...
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td><td class="hevea-c015">∣</td><td class="hevea-c017">&nbsp;<a class="syntax" href="#floating-attribute"><span class="nonterminal">floating-attribute</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c018">&nbsp;</td></tr>
+</tbody></table></td></tr>
+</tbody></table></div><p>(Note: contrary to what the grammar above describes, <span class="nonterminal">item-attributes</span>
+cannot be attached to these floating attributes in <a class="syntax" href="classes.html#class-field-spec"><span class="nonterminal">class-field-spec</span></a>
+and <a class="syntax" href="classes.html#class-field"><span class="nonterminal">class-field</span></a>.)</p><p>It is also possible to specify attributes using an infix syntax. For instance:</p><pre>let[@foo] x = 2 in x + 1          === (let x = 2 [@@foo] in x + 1)
 begin[@foo][@bar x] ... end       === (begin ... end)[@foo][@@bar x]
 module[@foo] M = ...              === module M = ... [@@foo]
 type[@foo] t = T                  === type t = T [@@foo]
 method[@foo] m = ...              === method m = ... [@@foo]
 </pre><p>
-For <span class="c003">let</span>, the attributes are applied to each bindings:</p><pre>let[@foo] x = 2 and y = 3 in x + y === (let x = 2 [@@foo] and y = 3 in x + y)
+For <span class="font-tt">let</span>, the attributes are applied to each bindings:</p><pre>let[@foo] x = 2 and y = 3 in x + y === (let x = 2 [@@foo] and y = 3 in x + y)
 let[@foo] x = 2
 and[@bar] y = 3 in x + y           === (let x = 2 [@@foo] and y = 3 [@bar] in x + y)
 </pre>
-<h3 class="subsection" id="sec265">8.13.1  Built-in attributes</h3>
+<h3 class="subsection" id="sec265">8.13.1&nbsp;&nbsp;Built-in attributes</h3>
 <p>
 <a id="ss:builtin-attributes"></a></p><p>Some attributes are understood by the type-checker:
 </p><ul class="itemize"><li class="li-itemize">
 “ocaml.warning” or “warning”, with a string literal payload.
 This can be used as floating attributes in a
 signature/structure/object/object type. The string is parsed and has
-the same effect as the <span class="c003">-w</span> command-line option, in the scope between
+the same effect as the <span class="font-tt">-w</span> command-line option, in the scope between
 the attribute and the end of the current
 signature/structure/object/object type. The attribute can also be
 attached to any kind of syntactic item which support attributes
@@ -283,8 +282,8 @@ Note that it is not well-defined which scope is used for a specific
 warning. This is implementation dependent and can change between versions.
 Some warnings are even completely outside the control of “ocaml.warning”
 (for instance, warnings 1, 2, 14, 29 and 50).</li><li class="li-itemize">“ocaml.warnerror” or “warnerror”, with a string literal payload.
-Same as “ocaml.warning”, for the <span class="c003">-warn-error</span> command-line option.</li><li class="li-itemize">“ocaml.alert” or “alert”: see section <a href="manual044.html#s%3Aalerts">8.22</a>.</li><li class="li-itemize">“ocaml.deprecated” or “deprecated”: alias for the
-“deprecated” alert, see section <a href="manual044.html#s%3Aalerts">8.22</a>.
+Same as “ocaml.warning”, for the <span class="font-tt">-warn-error</span> command-line option.</li><li class="li-itemize">“ocaml.alert” or “alert”: see section&nbsp;<a href="manual044.html#s%3Aalerts">8.22</a>.</li><li class="li-itemize">“ocaml.deprecated” or “deprecated”: alias for the
+“deprecated” alert, see section&nbsp;<a href="manual044.html#s%3Aalerts">8.22</a>.
 </li><li class="li-itemize">“ocaml.deprecated_mutable” or “deprecated_mutable”.
 Can be applied to a mutable record label. If the label is later
 used to modify the field (with “expr.l &lt;- expr”), the “deprecated” alert
@@ -324,7 +323,7 @@ having a non-pointer implementation (e.g. “int”, “bool”, “char” or
 enumerated types). Mutation of these immediate types does not activate the
 garbage collector’s write barrier, which can significantly boost performance in
 programs relying heavily on mutable state.
-</li><li class="li-itemize"><span class="c003">ocaml.unboxed</span> or <span class="c003">unboxed</span> can be used on a type definition if the
+</li><li class="li-itemize"><span class="font-tt">ocaml.unboxed</span> or <span class="font-tt">unboxed</span> can be used on a type definition if the
 type is a single-field record or a concrete type with a single
 constructor that has a single argument. It tells the compiler to
 optimize the representation of the type by removing the block that
@@ -334,29 +333,29 @@ additional restriction applies: the argument must not be an
 existential variable, represented by an existential type variable,
 or an abstract type constructor applied to an existential type
 variable.
-</li><li class="li-itemize"><span class="c003">ocaml.boxed</span> or <span class="c003">boxed</span> can be used on type definitions to mean
-the opposite of <span class="c003">ocaml.unboxed</span>: keep the unoptimized
+</li><li class="li-itemize"><span class="font-tt">ocaml.boxed</span> or <span class="font-tt">boxed</span> can be used on type definitions to mean
+the opposite of <span class="font-tt">ocaml.unboxed</span>: keep the unoptimized
 representation of the type. When there is no annotation, the
-default is currently <span class="c003">boxed</span> but it may change in the future.
-</li><li class="li-itemize"><span class="c003">ocaml.local</span> or <span class="c003">local</span> take either <span class="c003">never</span>, <span class="c003">always</span>, <span class="c003">maybe</span> or
+default is currently <span class="font-tt">boxed</span> but it may change in the future.
+</li><li class="li-itemize"><span class="font-tt">ocaml.local</span> or <span class="font-tt">local</span> take either <span class="font-tt">never</span>, <span class="font-tt">always</span>, <span class="font-tt">maybe</span> or
 nothing as payload on a function definition. If no payload is
-provided, the default is <span class="c003">always</span>. The attribute controls an
+provided, the default is <span class="font-tt">always</span>. The attribute controls an
 optimization which consists in compiling a function into a static
 continuation. Contrary to inlining, this optimization does not
 duplicate the function’s body. This is possible when all
 references to the function are full applications, all sharing the
 same continuation (for instance, the returned value of several
-branches of a pattern matching). <span class="c003">never</span> disables the optimization,
-<span class="c003">always</span> asserts that the optimization applies (otherwise a warning
-55 is emitted) and <span class="c003">maybe</span> lets the optimization apply when
+branches of a pattern matching). <span class="font-tt">never</span> disables the optimization,
+<span class="font-tt">always</span> asserts that the optimization applies (otherwise a warning
+55 is emitted) and <span class="font-tt">maybe</span> lets the optimization apply when
 possible (this is the default behavior when the attribute is not
 specified). The optimization is implicitly disabled when using the
 bytecode compiler in debug mode (-g), and for functions marked with
-an <span class="c003">ocaml.inline always</span> or <span class="c003">ocaml.unrolled</span> attribute which
-supersede <span class="c003">ocaml.local</span>.
+an <span class="font-tt">ocaml.inline always</span> or <span class="font-tt">ocaml.unrolled</span> attribute which
+supersede <span class="font-tt">ocaml.local</span>.
 </li></ul><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> module X = struct
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module X = struct
    [@@@warning "+9"]  (* locally enable warning 9 in this structure *)
    …
  end
@@ -372,8 +371,8 @@ supersede <span class="c003">ocaml.local</span>.
 
 </div><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> let fires_warning_22 x =
-   assert (x &gt;= 0) [@ppwarning <U>"TODO: remove this later"</U>]
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let fires_warning_22 x =
+   assert (x &gt;= 0) [@ppwarning <u>"TODO: remove this later"</u>]
 </div>
 <div class="caml-output warn">Warning 22: TODO: remove this later
 </div></pre>
@@ -381,13 +380,13 @@ supersede <span class="c003">ocaml.local</span>.
 
 </div><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> let rec is_a_tail_call = function
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let rec is_a_tail_call = function
    | [] -&gt; ()
    | _ :: q -&gt; (is_a_tail_call[@tailcall]) q
 
  let rec not_a_tail_call = function
    | [] -&gt; []
-   | x :: q -&gt; x :: <U>(not_a_tail_call[@tailcall]) q</U>
+   | x :: q -&gt; x :: <u>(not_a_tail_call[@tailcall]) q</u>
 </div>
 <div class="caml-output warn">Warning 51: expected tailcall
 </div></pre>
@@ -395,7 +394,7 @@ supersede <span class="c003">ocaml.local</span>.
 
 </div><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> let f x = x [@@inline]
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let f x = x [@@inline]
 
  let () = (f[@inlined]) ()
 </div>
@@ -404,7 +403,7 @@ supersede <span class="c003">ocaml.local</span>.
 
 </div><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> type fragile =
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> type fragile =
    | Int of int [@warn_on_literal_pattern]
    | String of string [@warn_on_literal_pattern]
 </div>
@@ -413,8 +412,8 @@ supersede <span class="c003">ocaml.local</span>.
 
 </div><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> let fragile_match_1 = function
- | Int <U>0</U> -&gt; ()
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let fragile_match_1 = function
+ | Int <u>0</u> -&gt; ()
  | _ -&gt; ()
 </div><div class="caml-output warn">Warning 52: Code should not depend on the actual values of
 this constructor's arguments. They are only for information
@@ -425,8 +424,8 @@ val fragile_match_1 : fragile -&gt; unit = &lt;fun&gt;
 
 </div><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> let fragile_match_2 = function
- | String <U>"constant"</U> -&gt; ()
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> let fragile_match_2 = function
+ | String <u>"constant"</u> -&gt; ()
  | _ -&gt; ()
 </div><div class="caml-output warn">Warning 52: Code should not depend on the actual values of
 this constructor's arguments. They are only for information
@@ -437,7 +436,7 @@ val fragile_match_2 : fragile -&gt; unit = &lt;fun&gt;
 
 </div><div class="caml-example verbatim">
 
-<pre><div class="caml-input"> module Immediate: sig
+<pre><div class="caml-input"><span class="ocamlprompt">#</span> module Immediate: sig
    type t [@@immediate]
    val x: t ref
  end = struct
@@ -449,9 +448,10 @@ val fragile_match_2 : fragile -&gt; unit = &lt;fun&gt;
 
 
 </div>
-<hr>
-<a href="manual034.html"><img src="previous_motif.svg" alt="Previous"></a>
-<a href="extn.html"><img src="contents_motif.svg" alt="Up"></a>
-<a href="manual036.html"><img src="next_motif.svg" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="manual034.html">« for Bigarray access</a><a class="next" href="manual036.html">nodes »</a></div></section></div></body></html>

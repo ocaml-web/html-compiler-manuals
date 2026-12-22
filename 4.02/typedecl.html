@@ -1,102 +1,102 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+
 <meta name="generator" content="hevea 2.18">
 <link rel="stylesheet" type="text/css" href="manual.css">
-<title>Type and exception definitions</title>
-</head>
-<body>
-<a href="expr.html"><img src="previous_motif.gif" alt="Previous"></a>
-<a href="language.html"><img src="contents_motif.gif" alt="Up"></a>
-<a href="classes.html"><img src="next_motif.gif" alt="Next"></a>
-<hr>
-<h2 class="section" id="sec149">6.8&#XA0;&#XA0;Type and exception definitions</h2>
+<title>OCaml - Type and exception definitions</title>
+<script src="scroll.js"></script><script src="navigation.js"></script><link href="favicon.ico" type="image/x-icon" rel="shortcut icon"></head>
+<body><div class="manual content"><div id="sidebar-button"><span>☰</span></div><nav id="part-title"><span>☰</span>language</nav><ul id="part-menu"><li><a href="language.html">language</a></li><li><a href="extn.html">extensions</a></li></ul><header id="sidebar"><nav class="toc brand"><a class="brand" href="https://ocaml.org/"><img src="colour-logo.svg" class="svg" alt="OCaml"></a></nav><nav class="toc"><div class="toc_version"><a id="version-select" href="https://ocaml.org/releases/">Version 4.02</a></div><div class="toc_title"><a href="index.html">&lt; The OCaml Manual</a></div><ul><li class="top"><a href="#">Type and exception definitions</a></li><li><a href="typedecl.html#sec150">Type definitions</a>
+</li><li><a href="typedecl.html#sec151">Exception definitions</a>
+</li></ul></nav></header><a id="start-section"></a><section id="section">
+
+
+
+
+<h2 class="section" id="sec149">6.8&nbsp;&nbsp;Type and exception definitions</h2>
 <ul>
 <li><a href="typedecl.html#sec150">Type definitions</a>
 </li><li><a href="typedecl.html#sec151">Exception definitions</a>
 </li></ul>
 
-<h3 class="subsection" id="sec150">6.8.1&#XA0;&#XA0;Type definitions</h3>
+<h3 class="subsection" id="sec150">6.8.1&nbsp;&nbsp;Type definitions</h3>
 <p>
 <a id="s:type-defs"></a></p><p>Type definitions bind type constructors to data types: either
 variant types, record types, type abbreviations, or abstract data
 types. They also bind the value constructors and record fields
-associated with the definition.</p><p><a id="hevea_manual.kwd53"></a></p><table class="display dcenter"><tr class="c026"><td class="dcell"><table class="c002 cellpading0"><tr><td class="c025">
-<a class="syntax" id="type-definition"><span class="c014">type-definition</span></a></td><td class="c022">::=</td><td class="c024">
-<span class="c008">type</span>&#XA0;<a class="syntax" href="#typedef"><span class="c014">typedef</span></a>&#XA0;&#XA0;{&#XA0;<span class="c008">and</span>&#XA0;<a class="syntax" href="#typedef"><span class="c014">typedef</span></a>&#XA0;}
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td></tr>
-<tr><td class="c025">
-<a class="syntax" id="typedef"><span class="c014">typedef</span></a></td><td class="c022">::=</td><td class="c024">
-[<a class="syntax" href="#type-params"><span class="c014">type-params</span></a>]&#XA0;&#XA0;<a class="syntax" href="names.html#typeconstr-name"><span class="c014">typeconstr-name</span></a>&#XA0;&#XA0;<a class="syntax" href="#type-information"><span class="c014">type-information</span></a>
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td></tr>
-<tr><td class="c025">
-<a class="syntax" id="type-information"><span class="c014">type-information</span></a></td><td class="c022">::=</td><td class="c024">
-[<a class="syntax" href="#type-equation"><span class="c014">type-equation</span></a>]&#XA0;&#XA0;[<a class="syntax" href="#type-representation"><span class="c014">type-representation</span></a>]&#XA0;&#XA0;{&#XA0;<a class="syntax" href="#type-constraint"><span class="c014">type-constraint</span></a>&#XA0;}
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td></tr>
-<tr><td class="c025">
-<a class="syntax" id="type-equation"><span class="c014">type-equation</span></a></td><td class="c022">::=</td><td class="c024">
-<span class="c008">=</span>&#XA0;<a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a>
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td></tr>
-<tr><td class="c025">
-<a class="syntax" id="type-representation"><span class="c014">type-representation</span></a></td><td class="c022">::=</td><td class="c024">
-<span class="c008">=</span>&#XA0;[<span class="c008">|</span>]&#XA0;<a class="syntax" href="#constr-decl"><span class="c014">constr-decl</span></a>&#XA0;&#XA0;{&#XA0;<span class="c008">|</span>&#XA0;<a class="syntax" href="#constr-decl"><span class="c014">constr-decl</span></a>&#XA0;}
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td><td class="c022">&#X2223;</td><td class="c024">&#XA0;<span class="c008">=</span>&#XA0;<span class="c008">{</span>&#XA0;<a class="syntax" href="#field-decl"><span class="c014">field-decl</span></a>&#XA0;&#XA0;{&#XA0;<span class="c008">;</span>&#XA0;<a class="syntax" href="#field-decl"><span class="c014">field-decl</span></a>&#XA0;}&#XA0;&#XA0;[<span class="c008">;</span>]&#XA0;<span class="c008">}</span>
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td></tr>
-<tr><td class="c025">
-<a class="syntax" id="type-params"><span class="c014">type-params</span></a></td><td class="c022">::=</td><td class="c024">
-<a class="syntax" href="#type-param"><span class="c014">type-param</span></a>
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td><td class="c022">&#X2223;</td><td class="c024">&#XA0;<span class="c008">(</span>&#XA0;<a class="syntax" href="#type-param"><span class="c014">type-param</span></a>&#XA0;&#XA0;{&#XA0;<span class="c008">,</span>&#XA0;<a class="syntax" href="#type-param"><span class="c014">type-param</span></a>&#XA0;}&#XA0;<span class="c008">)</span>
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td></tr>
-<tr><td class="c025">
-<a class="syntax" id="type-param"><span class="c014">type-param</span></a></td><td class="c022">::=</td><td class="c024">
-[<a class="syntax" href="#variance"><span class="c014">variance</span></a>]&#XA0;<span class="c008">'</span>&#XA0;&#XA0;<a class="syntax" href="lex.html#ident"><span class="c014">ident</span></a>
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td></tr>
-<tr><td class="c025">
-<a class="syntax" id="variance"><span class="c014">variance</span></a></td><td class="c022">::=</td><td class="c024">
-<span class="c008">+</span>
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td><td class="c022">&#X2223;</td><td class="c024">&#XA0;<span class="c008">-</span>
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td></tr>
-<tr><td class="c025">
-<a class="syntax" id="constr-decl"><span class="c014">constr-decl</span></a></td><td class="c022">::=</td><td class="c024">
-(<a class="syntax" href="names.html#constr-name"><span class="c014">constr-name</span></a>&#XA0;&#X2223;&#XA0;&#XA0;<span class="c008">()</span>)&#XA0;[&#XA0;<span class="c008">of</span>&#XA0;<a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a>&#XA0;&#XA0;{&#XA0;<span class="c008">*</span>&#XA0;<a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a>&#XA0;}&#XA0;]
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td></tr>
-<tr><td class="c025">
-<a class="syntax" id="field-decl"><span class="c014">field-decl</span></a></td><td class="c022">::=</td><td class="c024">
-[<span class="c008">mutable</span>]&#XA0;<a class="syntax" href="names.html#field-name"><span class="c014">field-name</span></a>&#XA0;<span class="c008">:</span>&#XA0;&#XA0;<a class="syntax" href="types.html#poly-typexpr"><span class="c014">poly-typexpr</span></a>
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td></tr>
-<tr><td class="c025">
-<a class="syntax" id="type-constraint"><span class="c014">type-constraint</span></a></td><td class="c022">::=</td><td class="c024">
-<span class="c008">constraint</span>&#XA0;<span class="c008">'</span>&#XA0;<a class="syntax" href="lex.html#ident"><span class="c014">ident</span></a>&#XA0;<span class="c008">=</span>&#XA0;&#XA0;<a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a>
+associated with the definition.</p><p><a id="hevea_manual.kwd53"></a></p><table class="display dcenter"><tbody><tr class="hevea-c026"><td class="dcell"><table class="cellpading0 hevea-c002"><tbody><tr><td class="hevea-c025">
+<a class="syntax" id="type-definition"><span class="nonterminal">type-definition</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+<span class="syntax-token">type</span>&nbsp;<a class="syntax" href="#typedef"><span class="nonterminal">typedef</span></a>&nbsp;&nbsp;{&nbsp;<span class="syntax-token">and</span>&nbsp;<a class="syntax" href="#typedef"><span class="nonterminal">typedef</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td></tr>
+<tr><td class="hevea-c025">
+<a class="syntax" id="typedef"><span class="nonterminal">typedef</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+[<a class="syntax" href="#type-params"><span class="nonterminal">type-params</span></a>]&nbsp;&nbsp;<a class="syntax" href="names.html#typeconstr-name"><span class="nonterminal">typeconstr-name</span></a>&nbsp;&nbsp;<a class="syntax" href="#type-information"><span class="nonterminal">type-information</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td></tr>
+<tr><td class="hevea-c025">
+<a class="syntax" id="type-information"><span class="nonterminal">type-information</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+[<a class="syntax" href="#type-equation"><span class="nonterminal">type-equation</span></a>]&nbsp;&nbsp;[<a class="syntax" href="#type-representation"><span class="nonterminal">type-representation</span></a>]&nbsp;&nbsp;{&nbsp;<a class="syntax" href="#type-constraint"><span class="nonterminal">type-constraint</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td></tr>
+<tr><td class="hevea-c025">
+<a class="syntax" id="type-equation"><span class="nonterminal">type-equation</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+<span class="syntax-token">=</span>&nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td></tr>
+<tr><td class="hevea-c025">
+<a class="syntax" id="type-representation"><span class="nonterminal">type-representation</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+<span class="syntax-token">=</span>&nbsp;[<span class="syntax-token">|</span>]&nbsp;<a class="syntax" href="#constr-decl"><span class="nonterminal">constr-decl</span></a>&nbsp;&nbsp;{&nbsp;<span class="syntax-token">|</span>&nbsp;<a class="syntax" href="#constr-decl"><span class="nonterminal">constr-decl</span></a>&nbsp;}
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td><td class="hevea-c022">∣</td><td class="hevea-c024">&nbsp;<span class="syntax-token">=</span>&nbsp;<span class="syntax-token">{</span>&nbsp;<a class="syntax" href="#field-decl"><span class="nonterminal">field-decl</span></a>&nbsp;&nbsp;{&nbsp;<span class="syntax-token">;</span>&nbsp;<a class="syntax" href="#field-decl"><span class="nonterminal">field-decl</span></a>&nbsp;}&nbsp;&nbsp;[<span class="syntax-token">;</span>]&nbsp;<span class="syntax-token">}</span>
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td></tr>
+<tr><td class="hevea-c025">
+<a class="syntax" id="type-params"><span class="nonterminal">type-params</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+<a class="syntax" href="#type-param"><span class="nonterminal">type-param</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td><td class="hevea-c022">∣</td><td class="hevea-c024">&nbsp;<span class="syntax-token">(</span>&nbsp;<a class="syntax" href="#type-param"><span class="nonterminal">type-param</span></a>&nbsp;&nbsp;{&nbsp;<span class="syntax-token">,</span>&nbsp;<a class="syntax" href="#type-param"><span class="nonterminal">type-param</span></a>&nbsp;}&nbsp;<span class="syntax-token">)</span>
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td></tr>
+<tr><td class="hevea-c025">
+<a class="syntax" id="type-param"><span class="nonterminal">type-param</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+[<a class="syntax" href="#variance"><span class="nonterminal">variance</span></a>]&nbsp;<span class="syntax-token">'</span>&nbsp;&nbsp;<a class="syntax" href="lex.html#ident"><span class="nonterminal">ident</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td></tr>
+<tr><td class="hevea-c025">
+<a class="syntax" id="variance"><span class="nonterminal">variance</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+<span class="syntax-token">+</span>
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td><td class="hevea-c022">∣</td><td class="hevea-c024">&nbsp;<span class="syntax-token">-</span>
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td></tr>
+<tr><td class="hevea-c025">
+<a class="syntax" id="constr-decl"><span class="nonterminal">constr-decl</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+(<a class="syntax" href="names.html#constr-name"><span class="nonterminal">constr-name</span></a>&nbsp;∣&nbsp;&nbsp;<span class="syntax-token">()</span>)&nbsp;[&nbsp;<span class="syntax-token">of</span>&nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>&nbsp;&nbsp;{&nbsp;<span class="syntax-token">*</span>&nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>&nbsp;}&nbsp;]
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td></tr>
+<tr><td class="hevea-c025">
+<a class="syntax" id="field-decl"><span class="nonterminal">field-decl</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+[<span class="syntax-token">mutable</span>]&nbsp;<a class="syntax" href="names.html#field-name"><span class="nonterminal">field-name</span></a>&nbsp;<span class="syntax-token">:</span>&nbsp;&nbsp;<a class="syntax" href="types.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a>
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td></tr>
+<tr><td class="hevea-c025">
+<a class="syntax" id="type-constraint"><span class="nonterminal">type-constraint</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+<span class="syntax-token">constraint</span>&nbsp;<span class="syntax-token">'</span>&nbsp;<a class="syntax" href="lex.html#ident"><span class="nonterminal">ident</span></a>&nbsp;<span class="syntax-token">=</span>&nbsp;&nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>
 </td></tr>
-</table></td></tr>
-</table><p>
+</tbody></table></td></tr>
+</tbody></table><p>
 <a id="hevea_manual.kwd54"></a>
-<a id="hevea_manual.kwd55"></a></p><p>Type definitions are introduced by the <span class="c007">type</span> keyword, and
+<a id="hevea_manual.kwd55"></a></p><p>Type definitions are introduced by the <span class="font-tt">type</span> keyword, and
 consist in one or several simple definitions, possibly mutually
-recursive, separated by the <span class="c007">and</span> keyword. Each simple definition
+recursive, separated by the <span class="font-tt">and</span> keyword. Each simple definition
 defines one type constructor.</p><p>A simple definition consists in a lowercase identifier, possibly
 preceded by one or several type parameters, and followed by an
 optional type equation, then an optional type representation, and then
 a constraint clause. The identifier is the name of the type
-constructor being defined.</p><p>The optional type parameters are either one type variable <span class="c008">'</span> <a class="syntax" href="lex.html#ident"><span class="c014">ident</span></a>,
+constructor being defined.</p><p>The optional type parameters are either one type variable <span class="syntax-token">'</span> <a class="syntax" href="lex.html#ident"><span class="nonterminal">ident</span></a>,
 for type constructors with one parameter, or a list of type variables
-<span class="c008">('</span><a class="syntax" href="lex.html#ident"><span class="c014">ident</span></a><sub>1</sub>,&#X2026;,<span class="c008">'</span>&#XA0;<a class="syntax" href="lex.html#ident"><span class="c014">ident</span></a><sub><span class="c013">n</span></sub><span class="c008">)</span>, for type constructors with several
+<span class="syntax-token">('</span><a class="syntax" href="lex.html#ident"><span class="nonterminal">ident</span></a><sub>1</sub>,…,<span class="syntax-token">'</span>&nbsp;<a class="syntax" href="lex.html#ident"><span class="nonterminal">ident</span></a><sub><span class="font-it">n</span></sub><span class="syntax-token">)</span>, for type constructors with several
 parameters. Each type parameter may be prefixed by a variance
-constraint <span class="c008">+</span> (resp. <span class="c008">-</span>) indicating that the parameter is
+constraint <span class="syntax-token">+</span> (resp. <span class="syntax-token">-</span>) indicating that the parameter is
 covariant (resp. contravariant). These type parameters can appear in
 the type expressions of the right-hand side of the definition,
 optionally restricted by a variance constraint ; <em>i.e.</em> a
@@ -109,8 +109,8 @@ type constraint to a constructed type), its variance constraint is
 checked but subtyping <em>etc.</em> will use the inferred variance of the
 parameter, which may be less restrictive; otherwise (<em>i.e.</em> for abstract
 types or non-free parameters), the variance must be given explicitly,
-and the parameter is invariant if no variance is given.</p><p>The optional type equation <span class="c008">=</span> <a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a> makes the defined type
-equivalent to the type expression <a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a>:
+and the parameter is invariant if no variance is given.</p><p>The optional type equation <span class="syntax-token">=</span> <a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a> makes the defined type
+equivalent to the type expression <a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>:
 one can be substituted for the other during typing.
 If no type equation is given, a new type is generated: the defined type
 is incompatible with any other type.</p><p>The optional type representation describes the data structure
@@ -118,21 +118,21 @@ representing the defined type, by giving the list of associated
 constructors (if it is a variant type) or associated fields (if it is
 a record type). If no type representation is given, nothing is
 assumed on the structure of the type besides what is stated in the
-optional type equation.</p><p>The type representation <span class="c008">=</span> [<span class="c008">|</span>] <a class="syntax" href="#constr-decl"><span class="c014">constr-decl</span></a> &#XA0;{ <span class="c008">|</span> <a class="syntax" href="#constr-decl"><span class="c014">constr-decl</span></a> }
+optional type equation.</p><p>The type representation <span class="syntax-token">=</span> [<span class="syntax-token">|</span>] <a class="syntax" href="#constr-decl"><span class="nonterminal">constr-decl</span></a> &nbsp;{ <span class="syntax-token">|</span> <a class="syntax" href="#constr-decl"><span class="nonterminal">constr-decl</span></a> }
 describes a variant type. The constructor declarations
-<a class="syntax" href="#constr-decl"><span class="c014">constr-decl</span></a><sub>1</sub>, &#X2026;, &#XA0;<a class="syntax" href="#constr-decl"><span class="c014">constr-decl</span></a><sub><span class="c013">n</span></sub> describe the constructors
+<a class="syntax" href="#constr-decl"><span class="nonterminal">constr-decl</span></a><sub>1</sub>, …, &nbsp;<a class="syntax" href="#constr-decl"><span class="nonterminal">constr-decl</span></a><sub><span class="font-it">n</span></sub> describe the constructors
 associated to this variant type. The constructor
-declaration <a class="syntax" href="names.html#constr-name"><span class="c014">constr-name</span></a> <span class="c008">of</span> &#XA0;<a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a><sub>1</sub> <span class="c008">*</span> &#X2026; <span class="c008">*</span> &#XA0;<a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a><sub><span class="c013">n</span></sub>
-declares the name <a class="syntax" href="names.html#constr-name"><span class="c014">constr-name</span></a> as a non-constant constructor, whose
-arguments have types <a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a><sub>1</sub> &#X2026;<a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a><sub><span class="c013">n</span></sub>.
-The constructor declaration <a class="syntax" href="names.html#constr-name"><span class="c014">constr-name</span></a>
-declares the name <a class="syntax" href="names.html#constr-name"><span class="c014">constr-name</span></a> as a constant
-constructor. Constructor names must be capitalized.</p><p>The type representation <span class="c005"><span class="c007">=</span> <span class="c007">{</span></span> <a class="syntax" href="#field-decl"><span class="c014">field-decl</span></a> &#XA0;{ <span class="c008">;</span> <a class="syntax" href="#field-decl"><span class="c014">field-decl</span></a> } &#XA0;[<span class="c008">;</span>] <span class="c008">}</span>
-describes a record type. The field declarations <a class="syntax" href="#field-decl"><span class="c014">field-decl</span></a><sub>1</sub>, &#X2026;,
-&#XA0;<a class="syntax" href="#field-decl"><span class="c014">field-decl</span></a><sub><span class="c013">n</span></sub> describe the fields associated to this record type.
-The field declaration <a class="syntax" href="names.html#field-name"><span class="c014">field-name</span></a> <span class="c008">:</span> &#XA0;<a class="syntax" href="types.html#poly-typexpr"><span class="c014">poly-typexpr</span></a> declares
-<a class="syntax" href="names.html#field-name"><span class="c014">field-name</span></a> as a field whose argument has type <a class="syntax" href="types.html#poly-typexpr"><span class="c014">poly-typexpr</span></a>.
-The field declaration <span class="c008">mutable</span> <a class="syntax" href="names.html#field-name"><span class="c014">field-name</span></a> <span class="c008">:</span> &#XA0;<a class="syntax" href="types.html#poly-typexpr"><span class="c014">poly-typexpr</span></a>
+declaration <a class="syntax" href="names.html#constr-name"><span class="nonterminal">constr-name</span></a> <span class="syntax-token">of</span> &nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a><sub>1</sub> <span class="syntax-token">*</span> … <span class="syntax-token">*</span> &nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a><sub><span class="font-it">n</span></sub>
+declares the name <a class="syntax" href="names.html#constr-name"><span class="nonterminal">constr-name</span></a> as a non-constant constructor, whose
+arguments have types <a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a><sub>1</sub> …<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a><sub><span class="font-it">n</span></sub>.
+The constructor declaration <a class="syntax" href="names.html#constr-name"><span class="nonterminal">constr-name</span></a>
+declares the name <a class="syntax" href="names.html#constr-name"><span class="nonterminal">constr-name</span></a> as a constant
+constructor. Constructor names must be capitalized.</p><p>The type representation <span class="legacy-blue"><span class="font-tt">=</span> <span class="font-tt">{</span></span> <a class="syntax" href="#field-decl"><span class="nonterminal">field-decl</span></a> &nbsp;{ <span class="syntax-token">;</span> <a class="syntax" href="#field-decl"><span class="nonterminal">field-decl</span></a> } &nbsp;[<span class="syntax-token">;</span>] <span class="syntax-token">}</span>
+describes a record type. The field declarations <a class="syntax" href="#field-decl"><span class="nonterminal">field-decl</span></a><sub>1</sub>, …,
+&nbsp;<a class="syntax" href="#field-decl"><span class="nonterminal">field-decl</span></a><sub><span class="font-it">n</span></sub> describe the fields associated to this record type.
+The field declaration <a class="syntax" href="names.html#field-name"><span class="nonterminal">field-name</span></a> <span class="syntax-token">:</span> &nbsp;<a class="syntax" href="types.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a> declares
+<a class="syntax" href="names.html#field-name"><span class="nonterminal">field-name</span></a> as a field whose argument has type <a class="syntax" href="types.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a>.
+The field declaration <span class="syntax-token">mutable</span> <a class="syntax" href="names.html#field-name"><span class="nonterminal">field-name</span></a> <span class="syntax-token">:</span> &nbsp;<a class="syntax" href="types.html#poly-typexpr"><span class="nonterminal">poly-typexpr</span></a>
 <a id="hevea_manual.kwd56"></a>
 behaves similarly; in addition, it allows physical modification of
 this field.
@@ -143,17 +143,17 @@ a record value is created or modified. Extracted values may have their
 types instantiated.</p><p>The two components of a type definition, the optional equation and the
 optional representation, can be combined independently, giving
 rise to four typical situations:</p><dl class="description"><dt class="dt-description">
-<span class="c019">Abstract type: no equation, no representation.</span></dt><dd class="dd-description"> &#XA0;<br>
+<span class="font-bold">Abstract type: no equation, no representation.</span></dt><dd class="dd-description"> &nbsp;<br>
 When appearing in a module signature, this definition specifies
 nothing on the type constructor, besides its number of parameters:
 its representation is hidden and it is assumed incompatible with any
-other type.</dd><dt class="dt-description"><span class="c019">Type abbreviation: an equation, no representation.</span></dt><dd class="dd-description"> &#XA0;<br>
+other type.</dd><dt class="dt-description"><span class="font-bold">Type abbreviation: an equation, no representation.</span></dt><dd class="dd-description"> &nbsp;<br>
 This defines the type constructor as an abbreviation for the type
-expression on the right of the <span class="c008">=</span> sign.</dd><dt class="dt-description"><span class="c019">New variant type or record type: no equation, a representation.</span></dt><dd class="dd-description"> &#XA0;<br>
+expression on the right of the <span class="syntax-token">=</span> sign.</dd><dt class="dt-description"><span class="font-bold">New variant type or record type: no equation, a representation.</span></dt><dd class="dd-description"> &nbsp;<br>
 This generates a new type constructor and defines associated
 constructors or fields, through which values of that type can be
-directly built or inspected.</dd><dt class="dt-description"><span class="c019">Re-exported variant type or record type: an equation,
-a representation.</span></dt><dd class="dd-description"> &#XA0;<br>
+directly built or inspected.</dd><dt class="dt-description"><span class="font-bold">Re-exported variant type or record type: an equation,
+a representation.</span></dt><dd class="dd-description"> &nbsp;<br>
 In this case, the type constructor is defined as an abbreviation for
 the type expression given in the equation, but in addition the
 constructors or fields given in the representation remain attached to
@@ -162,49 +162,50 @@ must agree with the representation: it must be of the same kind
 (record or variant) and have exactly the same constructors or fields,
 in the same order, with the same arguments.
 </dd></dl><p>The type variables appearing as type parameters can optionally be
-prefixed by <span class="c007">+</span> or <span class="c007">-</span> to indicate that the type constructor is
+prefixed by <span class="font-tt">+</span> or <span class="font-tt">-</span> to indicate that the type constructor is
 covariant or contravariant with respect to this parameter. This
 variance information is used to decide subtyping relations when
-checking the validity of <span class="c008">:&gt;</span> coercions (see section <a href="expr.html#s%3Acoercions">6.7.6</a>).</p><p>For instance, <span class="c007">type +'a t</span> declares <span class="c007">t</span> as an abstract type that is
-covariant in its parameter; this means that if the type &#X3C4; is a
-subtype of the type &#X3C3;, then &#X3C4; <span class="c009"> t</span> is a subtype of &#X3C3;
-<span class="c009"> t</span>. Similarly, <span class="c007">type -'a t</span> declares that the abstract type <span class="c007">t</span> is
-contravariant in its parameter: if &#X3C4; is a subtype of &#X3C3;, then
-&#X3C3; <span class="c009"> t</span> is a subtype of &#X3C4; <span class="c009"> t</span>. If no <span class="c007">+</span> or <span class="c007">-</span> variance
+checking the validity of <span class="syntax-token">:&gt;</span> coercions (see section <a href="expr.html#s%3Acoercions">6.7.6</a>).</p><p>For instance, <span class="font-tt">type +'a t</span> declares <span class="font-tt">t</span> as an abstract type that is
+covariant in its parameter; this means that if the type τ is a
+subtype of the type σ, then τ <span class="font-tt font-it"> t</span> is a subtype of σ
+<span class="font-tt font-it"> t</span>. Similarly, <span class="font-tt">type -'a t</span> declares that the abstract type <span class="font-tt">t</span> is
+contravariant in its parameter: if τ is a subtype of σ, then
+σ <span class="font-tt font-it"> t</span> is a subtype of τ <span class="font-tt font-it"> t</span>. If no <span class="font-tt">+</span> or <span class="font-tt">-</span> variance
 annotation is given, the type constructor is assumed non-variant in the
 corresponding parameter. For instance, the abstract type declaration
-<span class="c007">type 'a t</span> means that &#X3C4; <span class="c009"> t</span> is neither a subtype nor a
-supertype of &#X3C3; <span class="c009"> t</span> if &#X3C4; is subtype of &#X3C3;.</p><p>The variance indicated by the <span class="c007">+</span> and <span class="c007">-</span> annotations on parameters
+<span class="font-tt">type 'a t</span> means that τ <span class="font-tt font-it"> t</span> is neither a subtype nor a
+supertype of σ <span class="font-tt font-it"> t</span> if τ is subtype of σ.</p><p>The variance indicated by the <span class="font-tt">+</span> and <span class="font-tt">-</span> annotations on parameters
 are required only for abstract types. For abbreviations, variant
 types or record types, the variance properties of the type constructor
 are inferred from its definition, and the variance annotations are
 only checked for conformance with the definition.</p><p><a id="hevea_manual.kwd57"></a>
-The construct  <span class="c005"><span class="c007">constraint</span> <span class="c007">'</span></span> <a class="syntax" href="lex.html#ident"><span class="c014">ident</span></a> <span class="c008">=</span> &#XA0;<a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a>  allows the
+The construct  <span class="legacy-blue"><span class="font-tt">constraint</span> <span class="font-tt">'</span></span> <a class="syntax" href="lex.html#ident"><span class="nonterminal">ident</span></a> <span class="syntax-token">=</span> &nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>  allows the
 specification of
 type parameters. Any actual type argument corresponding to the type
-parameter <a class="syntax" href="lex.html#ident"><span class="c014">ident</span></a> has to be an instance of <a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a> (more precisely,
-<a class="syntax" href="lex.html#ident"><span class="c014">ident</span></a> and <a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a> are unified). Type variables of <a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a> can
+parameter <a class="syntax" href="lex.html#ident"><span class="nonterminal">ident</span></a> has to be an instance of <a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a> (more precisely,
+<a class="syntax" href="lex.html#ident"><span class="nonterminal">ident</span></a> and <a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a> are unified). Type variables of <a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a> can
 appear in the type equation and the type declaration.</p>
-<h3 class="subsection" id="sec151">6.8.2&#XA0;&#XA0;Exception definitions</h3>
+<h3 class="subsection" id="sec151">6.8.2&nbsp;&nbsp;Exception definitions</h3>
 <p> <a id="s:excdef"></a>
-<a id="hevea_manual.kwd58"></a></p><table class="display dcenter"><tr class="c026"><td class="dcell"><table class="c002 cellpading0"><tr><td class="c025">
-<a class="syntax" id="exception-definition"><span class="c014">exception-definition</span></a></td><td class="c022">::=</td><td class="c024">
-<span class="c008">exception</span>&#XA0;<a class="syntax" href="names.html#constr-name"><span class="c014">constr-name</span></a>&#XA0;&#XA0;[&#XA0;<span class="c008">of</span>&#XA0;<a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a>&#XA0;&#XA0;{&#XA0;<span class="c008">*</span>&#XA0;<a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a>&#XA0;}&#XA0;]
-&#XA0;</td></tr>
-<tr><td class="c025">&nbsp;</td><td class="c022">&#X2223;</td><td class="c024">&#XA0;<span class="c008">exception</span>&#XA0;<a class="syntax" href="names.html#constr-name"><span class="c014">constr-name</span></a>&#XA0;<span class="c008">=</span>&#XA0;&#XA0;<a class="syntax" href="names.html#constr"><span class="c014">constr</span></a>
+<a id="hevea_manual.kwd58"></a></p><table class="display dcenter"><tbody><tr class="hevea-c026"><td class="dcell"><table class="cellpading0 hevea-c002"><tbody><tr><td class="hevea-c025">
+<a class="syntax" id="exception-definition"><span class="nonterminal">exception-definition</span></a></td><td class="hevea-c022">::=</td><td class="hevea-c024">
+<span class="syntax-token">exception</span>&nbsp;<a class="syntax" href="names.html#constr-name"><span class="nonterminal">constr-name</span></a>&nbsp;&nbsp;[&nbsp;<span class="syntax-token">of</span>&nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>&nbsp;&nbsp;{&nbsp;<span class="syntax-token">*</span>&nbsp;<a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>&nbsp;}&nbsp;]
+&nbsp;</td></tr>
+<tr><td class="hevea-c025">&nbsp;</td><td class="hevea-c022">∣</td><td class="hevea-c024">&nbsp;<span class="syntax-token">exception</span>&nbsp;<a class="syntax" href="names.html#constr-name"><span class="nonterminal">constr-name</span></a>&nbsp;<span class="syntax-token">=</span>&nbsp;&nbsp;<a class="syntax" href="names.html#constr"><span class="nonterminal">constr</span></a>
 </td></tr>
-</table></td></tr>
-</table><p>Exception definitions add new constructors to the built-in variant
+</tbody></table></td></tr>
+</tbody></table><p>Exception definitions add new constructors to the built-in variant
 type <code>exn</code> of exception values. The constructors are declared as
-for a definition of a variant type.</p><p>The form <span class="c008">exception</span> <a class="syntax" href="names.html#constr-name"><span class="c014">constr-name</span></a> &#XA0;[<span class="c008">of</span> <a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a> &#XA0;{<span class="c008">*</span> <a class="syntax" href="types.html#typexpr"><span class="c014">typexpr</span></a>}]
+for a definition of a variant type.</p><p>The form <span class="syntax-token">exception</span> <a class="syntax" href="names.html#constr-name"><span class="nonterminal">constr-name</span></a> &nbsp;[<span class="syntax-token">of</span> <a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a> &nbsp;{<span class="syntax-token">*</span> <a class="syntax" href="types.html#typexpr"><span class="nonterminal">typexpr</span></a>}]
 generates a new exception, distinct from all other exceptions in the system.
-The form <span class="c008">exception</span> <a class="syntax" href="names.html#constr-name"><span class="c014">constr-name</span></a> <span class="c008">=</span> &#XA0;<a class="syntax" href="names.html#constr"><span class="c014">constr</span></a>
+The form <span class="syntax-token">exception</span> <a class="syntax" href="names.html#constr-name"><span class="nonterminal">constr-name</span></a> <span class="syntax-token">=</span> &nbsp;<a class="syntax" href="names.html#constr"><span class="nonterminal">constr</span></a>
 gives an alternate name to an existing exception.
 
 </p>
-<hr>
-<a href="expr.html"><img src="previous_motif.gif" alt="Previous"></a>
-<a href="language.html"><img src="contents_motif.gif" alt="Up"></a>
-<a href="classes.html"><img src="next_motif.gif" alt="Next"></a>
-</body>
-</html>
+
+
+
+
+
+
+<div class="bottom-navigation"><a class="previous" href="expr.html">« 6.7&nbsp;&nbsp;Expressions</a><a class="next" href="classes.html">6.9&nbsp;&nbsp;Classes »</a></div></section></div></body></html>

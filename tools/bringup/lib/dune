@@ -1,0 +1,3 @@
+(library
+ (name bringup_lib)
+ (libraries lambdasoup markup str unix))
